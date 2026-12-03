@@ -1,0 +1,244 @@
+{
+  "slug": "gen-pre-anaesthetic-checkup",
+  "title": "Pre-anaesthetic check-up (PAC)",
+  "description": "Institute-wide pre-anaesthetic assessment for any surgical department.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "82dee818-51c1-57b8-a2ab-be9ced330ab7",
+      "link_id": "asa_group",
+      "text": "ASA physical status",
+      "type": "group",
+      "questions": [
+        {
+          "id": "cc43a8fb-7868-5038-905a-7eb7a1af2f48",
+          "link_id": "asa",
+          "text": "ASA class",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "I"
+            },
+            {
+              "value": "II"
+            },
+            {
+              "value": "III"
+            },
+            {
+              "value": "IV"
+            },
+            {
+              "value": "V"
+            },
+            {
+              "value": "VI"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "7fa7e2e8-307e-50d5-bb12-b8a5a224eac6",
+          "link_id": "asa_emergency",
+          "text": "Emergency (E)",
+          "type": "boolean"
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "d4f07434-e24c-5be5-8175-2224774cccac",
+      "link_id": "airway",
+      "text": "Airway",
+      "type": "group",
+      "questions": [
+        {
+          "id": "090f2727-6f02-5b9c-8abe-d06f8f3328ab",
+          "link_id": "mallampati",
+          "text": "Mallampati class",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "I"
+            },
+            {
+              "value": "II"
+            },
+            {
+              "value": "III"
+            },
+            {
+              "value": "IV"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "e36adca0-e2dc-5402-aaba-34f161358d49",
+          "link_id": "mouth_opening",
+          "text": "Mouth opening (cm)",
+          "type": "decimal"
+        },
+        {
+          "id": "80c2e84a-a876-5930-8d7f-e2e3a4356f1b",
+          "link_id": "neck_movement",
+          "text": "Neck movement",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Full"
+            },
+            {
+              "value": "Restricted"
+            }
+          ]
+        },
+        {
+          "id": "7bf1320c-4a8c-5e05-9827-f1bf302a1d36",
+          "link_id": "dentition",
+          "text": "Dentition",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Normal"
+            },
+            {
+              "value": "Loose teeth"
+            },
+            {
+              "value": "Dentures"
+            },
+            {
+              "value": "Missing teeth"
+            },
+            {
+              "value": "Prominent incisors"
+            }
+          ],
+          "repeats": true
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "5b5c016f-9fcd-5c38-90b0-12676e38f119",
+      "link_id": "past_history",
+      "text": "Past history",
+      "type": "group",
+      "questions": [
+        {
+          "id": "abe7afbd-36c9-50bb-b0fe-27551715578b",
+          "link_id": "past_conditions",
+          "text": "Known conditions",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Diabetes mellitus"
+            },
+            {
+              "value": "Hypertension"
+            },
+            {
+              "value": "Coronary artery disease"
+            },
+            {
+              "value": "Asthma / COPD"
+            },
+            {
+              "value": "Tuberculosis"
+            },
+            {
+              "value": "Thyroid disease"
+            },
+            {
+              "value": "Epilepsy"
+            },
+            {
+              "value": "Chronic kidney disease"
+            },
+            {
+              "value": "None"
+            }
+          ],
+          "repeats": true
+        },
+        {
+          "id": "3b7239d3-25b5-5591-91d2-24aa76928878",
+          "link_id": "past_other",
+          "text": "Other past history / surgeries",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "c8ca3bb7-b439-5516-9694-c174492fe113",
+      "link_id": "fasting",
+      "text": "Fasting status",
+      "type": "string",
+      "templates": [
+        {
+          "name": "NPO",
+          "content": "Nil by mouth for 6 hours for solids, 2 hours for clear fluids."
+        }
+      ]
+    },
+    {
+      "id": "3e0d32e1-43ae-556a-8894-cc3aa421ee9c",
+      "link_id": "investigations",
+      "text": "Investigations reviewed",
+      "type": "text"
+    },
+    {
+      "id": "58b4c9e2-32aa-5012-9fb5-d65fc88adf01",
+      "link_id": "plan",
+      "text": "Anaesthesia plan",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "General anaesthesia"
+        },
+        {
+          "value": "Regional"
+        },
+        {
+          "value": "Monitored anaesthesia care"
+        },
+        {
+          "value": "Local"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "0beeacdc-d7a8-580c-86cb-095c1bbce740",
+      "link_id": "risk_notes",
+      "text": "Risk notes",
+      "type": "text"
+    },
+    {
+      "id": "65535c19-5282-525e-8ba0-46284a364483",
+      "link_id": "fitness",
+      "text": "Fit for surgery",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Fit"
+        },
+        {
+          "value": "Fit with risk"
+        },
+        {
+          "value": "Optimisation needed"
+        },
+        {
+          "value": "Unfit"
+        }
+      ],
+      "required": true
+    }
+  ]
+}

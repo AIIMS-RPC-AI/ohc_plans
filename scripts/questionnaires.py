@@ -10,12 +10,14 @@ the CARE API. Question ids are uuid5(slug:link_id), so a reload updates in place
 
 General questionnaires are facility-wide (auth_context "facility"): with the vg/core
 downward-inheritance change every department and unit of the facility sees them.
-Department material (the eye IOP form) is owned by --dept-org.
+Department material is owned by an organization: a spec's "owner" key is resolved from --org key=<uuid>
+(--dept-org is the `eye` owner). Neurosurgery notes (ns-*) are owned by `neurosurgery`.
 """
 
 import argparse
 import json
 import pathlib
+import sys
 import urllib.error
 import urllib.request
 import uuid
@@ -398,7 +400,7 @@ def eye_iop():
         "title": "Intraocular pressure (per eye)",
         "description": "Eye-specific LOINC codes, so trends stay per eye.",
         "subject_type": "encounter",
-        "dept": True,
+        "owner": "eye",
         "questions": [
             obs(s, "iop_od", "IOP right eye (OD)", "79892-6", "Right eye Intraocular pressure", "mm[Hg]", "integer", collect_time=True),
             obs(s, "iop_os", "IOP left eye (OS)", "79893-4", "Left eye Intraocular pressure", "mm[Hg]", "integer", collect_time=True),
@@ -410,6 +412,13 @@ def eye_iop():
 
 ALL = [opd_consultation, ipd_admission, ipd_progress, discharge_note,
        phq9, gad7, gcs, who_surgical_safety, eye_iop]
+
+# Imported last: the module needs the helpers above. Alias keeps `python questionnaires.py` from
+# importing this file twice.
+sys.modules.setdefault("questionnaires", sys.modules[__name__])
+from questionnaires_neurosurgery import ALL as _NS  # noqa: E402
+
+ALL += _NS
 
 
 # --- loading ---------------------------------------------------------------------
@@ -428,10 +437,10 @@ def api(base, token, method, path, body=None):
 
 
 def load(args, spec):
-    dept = spec.pop("dept", False)
+    owner = spec.pop("owner", None)
     body = {**spec, "status": "active", "version": "1.0"}
-    if dept:
-        body.update(auth_context="facility_organization", facility_organization=args.dept_org)
+    if owner:
+        body.update(auth_context="facility_organization", facility_organization=args.orgs[owner])
     else:
         body.update(auth_context="facility", facility=args.facility)
     status, found = api(args.api, args.token, "GET",
@@ -454,9 +463,13 @@ def main():
     p.add_argument("--api", default="http://127.0.0.1:9000")
     p.add_argument("--token")
     p.add_argument("--facility")
-    p.add_argument("--dept-org")
+    p.add_argument("--dept-org", help="owner organization of the eye specs (same as --org eye=<uuid>)")
+    p.add_argument("--org", action="append", default=[], metavar="KEY=UUID", help="owner organization, repeatable")
     p.add_argument("--only", help="comma-separated slugs")
     args = p.parse_args()
+    args.orgs = dict(o.split("=", 1) for o in args.org)
+    if args.dept_org:
+        args.orgs.setdefault("eye", args.dept_org)
     OUT.mkdir(parents=True, exist_ok=True)
     only = set(args.only.split(",")) if args.only else None
     ok = True
@@ -464,7 +477,7 @@ def main():
         spec = make()
         if only and spec["slug"] not in only:
             continue
-        (OUT / f"{spec['slug']}.json").write_text(json.dumps({k: v for k, v in spec.items() if k != "dept"}, indent=2) + "\n")
+        (OUT / f"{spec['slug']}.json").write_text(json.dumps({k: v for k, v in spec.items() if k != "owner"}, indent=2) + "\n")
         if args.load:
             ok &= load(args, spec)
     raise SystemExit(0 if ok else 1)

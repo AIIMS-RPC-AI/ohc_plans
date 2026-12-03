@@ -1,0 +1,629 @@
+{
+  "slug": "ns-admission-note",
+  "title": "Neurosurgery admission note",
+  "description": "Neurosurgery admission clerking: history, GCS, pupils, vitals, provisional diagnosis and plan.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "ae7f9132-585b-54c6-8791-df368f1d54d0",
+      "link_id": "presenting_complaint",
+      "text": "Presenting complaint",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "9d24151b-7425-58b9-97b5-2fd7cd9532a5",
+      "link_id": "admission_mode",
+      "text": "Mode of admission",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "OPD"
+        },
+        {
+          "value": "Emergency"
+        },
+        {
+          "value": "Referral"
+        },
+        {
+          "value": "Transfer"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "9af01229-bb57-5efc-ac64-5296819f92cc",
+      "link_id": "history",
+      "text": "History",
+      "type": "group",
+      "questions": [
+        {
+          "id": "c1427bc9-5b2f-5f39-bc94-f5d4818a7327",
+          "link_id": "headache",
+          "text": "Headache",
+          "type": "boolean"
+        },
+        {
+          "id": "10c6a432-2ec5-5367-b0d5-5831802e5de7",
+          "link_id": "headache_detail",
+          "text": "Headache - details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "headache",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "2a9f01b5-f73f-5379-aee6-a6bc9c235321",
+          "link_id": "seizures",
+          "text": "Seizures",
+          "type": "boolean"
+        },
+        {
+          "id": "591fd1ec-24f1-52c3-9f2f-96c4ddd5af7d",
+          "link_id": "seizure_type",
+          "text": "Seizure type",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Focal"
+            },
+            {
+              "value": "Generalised tonic-clonic"
+            },
+            {
+              "value": "Absence"
+            },
+            {
+              "value": "Other"
+            }
+          ],
+          "enable_when": [
+            {
+              "question": "seizures",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "0dde6741-1b2d-55b8-8896-b91dedc3afd4",
+          "link_id": "seizure_last",
+          "text": "Last seizure episode",
+          "type": "dateTime",
+          "enable_when": [
+            {
+              "question": "seizures",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "992a40f1-74e4-5d84-a089-fad19be0e084",
+          "link_id": "vomiting",
+          "text": "Vomiting",
+          "type": "boolean"
+        },
+        {
+          "id": "1bb47f9b-5580-55d8-b0fc-04b665541c00",
+          "link_id": "vomiting_detail",
+          "text": "Vomiting - details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "vomiting",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "4cc8bb4e-7562-55c0-be65-e44d0efdd8b5",
+          "link_id": "visual_disturbance",
+          "text": "Visual disturbance",
+          "type": "boolean"
+        },
+        {
+          "id": "4598dd6d-5eb6-5ba6-a543-344eec8c2bc5",
+          "link_id": "visual_disturbance_detail",
+          "text": "Visual disturbance - details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "visual_disturbance",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "73c87103-e447-5733-98e0-601893ea1af9",
+          "link_id": "weakness",
+          "text": "Weakness",
+          "type": "boolean"
+        },
+        {
+          "id": "7ff63eaf-e952-5bd2-b08d-7417981015eb",
+          "link_id": "weakness_detail",
+          "text": "Weakness - details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "weakness",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "e3b4827f-9887-572d-9f13-3d9fe8779d79",
+          "link_id": "trauma",
+          "text": "History of trauma",
+          "type": "boolean"
+        },
+        {
+          "id": "fca2e28b-2822-5a0b-abc2-cac065f35009",
+          "link_id": "trauma_mechanism",
+          "text": "Mechanism of injury",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "trauma",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "07acfbef-7230-541c-83e6-f065c3223fc4",
+          "link_id": "trauma_time",
+          "text": "Time of injury",
+          "type": "dateTime",
+          "enable_when": [
+            {
+              "question": "trauma",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "a0c15789-e0d7-56fd-87a7-6159a02907ea",
+          "link_id": "trauma_loc",
+          "text": "Loss of consciousness duration (minutes)",
+          "type": "integer",
+          "enable_when": [
+            {
+              "question": "trauma",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "7ab0508a-382d-57ba-822d-9ec04c4c7091",
+          "link_id": "hpi",
+          "text": "History of present illness",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "9a3c1042-a0ae-59a4-9aed-e3d6f4f30478",
+      "link_id": "past_history",
+      "text": "Past history",
+      "type": "group",
+      "questions": [
+        {
+          "id": "c451b900-ec5a-5c0f-ae77-f490e4c01ef2",
+          "link_id": "past_conditions",
+          "text": "Known conditions",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Diabetes mellitus"
+            },
+            {
+              "value": "Hypertension"
+            },
+            {
+              "value": "Coronary artery disease"
+            },
+            {
+              "value": "Asthma / COPD"
+            },
+            {
+              "value": "Tuberculosis"
+            },
+            {
+              "value": "Thyroid disease"
+            },
+            {
+              "value": "Epilepsy"
+            },
+            {
+              "value": "Chronic kidney disease"
+            },
+            {
+              "value": "None"
+            }
+          ],
+          "repeats": true
+        },
+        {
+          "id": "66261b67-b339-50be-abae-54eeb6d5091e",
+          "link_id": "past_other",
+          "text": "Other past history / surgeries",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "64e436c7-771e-5e68-8df5-6b944d1220fe",
+      "link_id": "allergies",
+      "text": "Allergies",
+      "type": "structured",
+      "structured_type": "allergy_intolerance"
+    },
+    {
+      "id": "748ad850-c57c-5d5d-a8e2-cc2c2ddb1e03",
+      "link_id": "current_meds",
+      "text": "Current medications",
+      "type": "structured",
+      "structured_type": "medication_statement"
+    },
+    {
+      "id": "3212d3b6-1750-560c-8d91-c33de48f0df4",
+      "link_id": "vitals",
+      "text": "Vitals",
+      "type": "group",
+      "questions": [
+        {
+          "id": "ed6a9ae4-44ba-5b89-a518-1b30b1edbddb",
+          "link_id": "pulse",
+          "text": "Pulse",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8867-4",
+            "display": "Heart rate"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "/min",
+            "display": "/min"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "fbc95921-3017-5fd1-a5cd-b0d300c298fc",
+          "link_id": "sbp",
+          "text": "Systolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6",
+            "display": "Systolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "016c5c87-e8e3-59e0-87dc-edfddf1e5f49",
+          "link_id": "dbp",
+          "text": "Diastolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4",
+            "display": "Diastolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "200eb0a9-341f-5e84-a9f4-04609d99152b",
+          "link_id": "rr",
+          "text": "Respiratory rate",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9279-1",
+            "display": "Respiratory rate"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "/min",
+            "display": "/min"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "b7ffd2c6-9c0e-5bdb-ae46-f009fb243dc2",
+          "link_id": "temp",
+          "text": "Temperature",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8310-5",
+            "display": "Body temperature"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel",
+            "display": "Cel"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "9ed1b79b-2caa-55e9-86bc-b6b67ef4a65d",
+          "link_id": "spo2",
+          "text": "SpO2",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "59408-5",
+            "display": "Oxygen saturation by pulse oximetry"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "%",
+            "display": "%"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "0cbfb687-79e8-54ce-a82f-98eb7c68e182",
+          "link_id": "weight",
+          "text": "Weight",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7",
+            "display": "Body weight"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "kg",
+            "display": "kg"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "994c3a5a-f3cc-578c-842c-477612a5e43a",
+          "link_id": "height",
+          "text": "Height",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8302-2",
+            "display": "Body height"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "cm",
+            "display": "cm"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "ab3f3d35-a472-53c0-9277-d8050da0aa44",
+          "link_id": "bmi",
+          "text": "BMI (calculated)",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "39156-5",
+            "display": "Body mass index"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2",
+            "display": "kg/m2"
+          },
+          "is_observation": true,
+          "formula": "round(weight / ((height / 100) * (height / 100)) * 10) / 10",
+          "read_only": true
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-4"
+      }
+    },
+    {
+      "id": "f590bd34-f72f-54f4-b057-e7c04dd5c19f",
+      "link_id": "gcs",
+      "text": "Glasgow Coma Scale",
+      "type": "group",
+      "questions": [
+        {
+          "id": "abb88fdb-5cee-53e0-abf3-189a1944f3c7",
+          "link_id": "gcs_eye",
+          "text": "Eye opening",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "4",
+              "display": "Spontaneous"
+            },
+            {
+              "value": "3",
+              "display": "To sound"
+            },
+            {
+              "value": "2",
+              "display": "To pressure"
+            },
+            {
+              "value": "1",
+              "display": "None"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "994bc35e-9ad5-5adf-8840-ac80248524dc",
+          "link_id": "gcs_verbal",
+          "text": "Verbal response",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "5",
+              "display": "Oriented"
+            },
+            {
+              "value": "4",
+              "display": "Confused"
+            },
+            {
+              "value": "3",
+              "display": "Words"
+            },
+            {
+              "value": "2",
+              "display": "Sounds"
+            },
+            {
+              "value": "1",
+              "display": "None"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "5c5b9582-ad32-5f51-a0f6-cc4313c43184",
+          "link_id": "gcs_motor",
+          "text": "Motor response",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "6",
+              "display": "Obeys commands"
+            },
+            {
+              "value": "5",
+              "display": "Localising"
+            },
+            {
+              "value": "4",
+              "display": "Normal flexion"
+            },
+            {
+              "value": "3",
+              "display": "Abnormal flexion"
+            },
+            {
+              "value": "2",
+              "display": "Extension"
+            },
+            {
+              "value": "1",
+              "display": "None"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "a6f3447c-853a-5831-abb4-6d0c713119a3",
+          "link_id": "gcs_total",
+          "text": "GCS total",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9269-2",
+            "display": "Glasgow coma score total"
+          },
+          "is_observation": true,
+          "read_only": true,
+          "formula": "gcs_eye + gcs_verbal + gcs_motor"
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-4"
+      }
+    },
+    {
+      "id": "994492ef-7482-56d2-a937-059ee29ee2f8",
+      "link_id": "pupils",
+      "text": "Pupils",
+      "type": "group",
+      "questions": [
+        {
+          "id": "fb5e7eaf-033f-5c7b-910e-1bc499efe679",
+          "link_id": "pupil_r_size",
+          "text": "Right pupil size (mm)",
+          "type": "decimal"
+        },
+        {
+          "id": "4a733600-dbef-5ff9-a6de-0226a23ce022",
+          "link_id": "pupil_r_react",
+          "text": "Right pupil reaction",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Brisk"
+            },
+            {
+              "value": "Sluggish"
+            },
+            {
+              "value": "Fixed"
+            }
+          ]
+        },
+        {
+          "id": "36e41b0e-a09f-5cda-a4f5-0271b6dc3d41",
+          "link_id": "pupil_l_size",
+          "text": "Left pupil size (mm)",
+          "type": "decimal"
+        },
+        {
+          "id": "aa1fb583-4282-5528-93f3-58cd687a2520",
+          "link_id": "pupil_l_react",
+          "text": "Left pupil reaction",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Brisk"
+            },
+            {
+              "value": "Sluggish"
+            },
+            {
+              "value": "Fixed"
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "9017f791-7099-513a-9581-f9759c03681d",
+      "link_id": "diagnosis",
+      "text": "Provisional diagnosis",
+      "type": "structured",
+      "structured_type": "diagnosis"
+    },
+    {
+      "id": "3c9982ff-0004-5d62-acbd-9c830cc84ebd",
+      "link_id": "plan",
+      "text": "Plan",
+      "type": "text"
+    }
+  ]
+}

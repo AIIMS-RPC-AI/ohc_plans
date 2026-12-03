@@ -1,0 +1,261 @@
+{
+  "slug": "gen-recovery-pacu",
+  "title": "Recovery room (PACU) record",
+  "description": "Institute-wide post-anaesthesia recovery record with modified Aldrete score. Drugs are charted in the HMIS.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "eaab72ec-bf70-5470-b32e-bb3eee09e502",
+      "link_id": "arrival_time",
+      "text": "Arrival time",
+      "type": "dateTime",
+      "required": true
+    },
+    {
+      "id": "cd6f519c-f92e-58d0-8bae-535929f57522",
+      "link_id": "aldrete",
+      "text": "Modified Aldrete score",
+      "type": "group",
+      "questions": [
+        {
+          "id": "4f4cea29-2fdf-5010-8954-6ac8759bc401",
+          "link_id": "aldrete_activity",
+          "text": "Activity",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "2",
+              "display": "Moves all four limbs"
+            },
+            {
+              "value": "1",
+              "display": "Moves two limbs"
+            },
+            {
+              "value": "0",
+              "display": "Unable to move"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "14ccc6fe-8b27-5f01-997d-b26252d5fb9a",
+          "link_id": "aldrete_respiration",
+          "text": "Respiration",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "2",
+              "display": "Breathes deeply and coughs"
+            },
+            {
+              "value": "1",
+              "display": "Dyspnoea or limited breathing"
+            },
+            {
+              "value": "0",
+              "display": "Apnoeic"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "0e4178ec-ac02-501b-ba34-99ddea134340",
+          "link_id": "aldrete_circulation",
+          "text": "Circulation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "2",
+              "display": "BP within 20% of pre-anaesthetic"
+            },
+            {
+              "value": "1",
+              "display": "BP 20-50% of pre-anaesthetic"
+            },
+            {
+              "value": "0",
+              "display": "BP more than 50% off"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "1da6fd54-7bbc-5a33-96b5-4c436cfcbc27",
+          "link_id": "aldrete_consciousness",
+          "text": "Consciousness",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "2",
+              "display": "Fully awake"
+            },
+            {
+              "value": "1",
+              "display": "Arousable on calling"
+            },
+            {
+              "value": "0",
+              "display": "Not responding"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "8ae8df92-c5bd-5dc4-b5bc-4400b89ff453",
+          "link_id": "aldrete_spo2_score",
+          "text": "SpO2",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "2",
+              "display": "More than 92% on room air"
+            },
+            {
+              "value": "1",
+              "display": "Needs oxygen to keep above 90%"
+            },
+            {
+              "value": "0",
+              "display": "Below 90% with oxygen"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "7ab6911f-b540-593d-9006-c8a23021dc9d",
+          "link_id": "aldrete_total",
+          "text": "Aldrete total (10 = ready)",
+          "type": "integer",
+          "read_only": true,
+          "formula": "sum(aldrete_activity, aldrete_respiration, aldrete_circulation, aldrete_consciousness, aldrete_spo2_score)"
+        }
+      ]
+    },
+    {
+      "id": "325aaac5-7aaa-5625-b81b-40d4cb4de7bb",
+      "link_id": "pain_score",
+      "text": "Pain score (0-10)",
+      "type": "integer"
+    },
+    {
+      "id": "82e0773e-7e66-531d-bbc2-125b320497f1",
+      "link_id": "ponv",
+      "text": "Post-operative nausea or vomiting",
+      "type": "boolean"
+    },
+    {
+      "id": "b05d3df5-4376-568c-8863-0b230332c4b8",
+      "link_id": "vitals_snapshot",
+      "text": "Vitals",
+      "type": "group",
+      "questions": [
+        {
+          "id": "dd8214d9-e8f8-550b-80c2-1217e1e04410",
+          "link_id": "pulse",
+          "text": "Pulse",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8867-4",
+            "display": "Heart rate"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "/min",
+            "display": "/min"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "02da8bad-76d5-5a95-b2b8-2bd31d8bfc7d",
+          "link_id": "sbp",
+          "text": "Systolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6",
+            "display": "Systolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "0b1b7063-7f3e-5c8e-85d7-6d8660a43a8a",
+          "link_id": "dbp",
+          "text": "Diastolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4",
+            "display": "Diastolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "beb41fa1-6979-506f-a063-ae915a7b6480",
+          "link_id": "spo2",
+          "text": "SpO2",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "59408-5",
+            "display": "Oxygen saturation by pulse oximetry"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "%",
+            "display": "%"
+          },
+          "is_observation": true
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-4"
+      }
+    },
+    {
+      "id": "3d63743a-662b-5988-be69-d89f88ce6947",
+      "link_id": "discharge_criteria_met",
+      "text": "PACU discharge criteria met",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "fc4d9784-fa96-54af-8557-9541dcc8d996",
+      "link_id": "discharge_time",
+      "text": "Time discharged from PACU",
+      "type": "dateTime",
+      "enable_when": [
+        {
+          "question": "discharge_criteria_met",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "69ec7429-bf2c-54b9-b475-590df5bc7758",
+      "link_id": "handover_to",
+      "text": "Handover to",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Ward"
+        },
+        {
+          "value": "ICU"
+        }
+      ]
+    }
+  ]
+}

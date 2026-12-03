@@ -1,0 +1,170 @@
+{
+  "slug": "ns-discharge-note",
+  "title": "Neurosurgery discharge note",
+  "description": "Neurosurgery discharge: diagnosis, procedures, outcome scales, medications and advice.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "04334071-ae73-587e-932a-e24d72eac158",
+      "link_id": "final_diagnosis",
+      "text": "Final diagnosis",
+      "type": "structured",
+      "structured_type": "diagnosis"
+    },
+    {
+      "id": "2265527b-3fec-5689-99ef-9ed34efe35ba",
+      "link_id": "procedures",
+      "text": "Procedures done",
+      "type": "structured",
+      "structured_type": "procedure"
+    },
+    {
+      "id": "66467206-aea9-5041-8875-d2fda18187ef",
+      "link_id": "course",
+      "text": "Course in hospital",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "be9f3ce4-0e31-5684-9c68-d137cba5f02f",
+      "link_id": "condition",
+      "text": "Condition at discharge",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Improved"
+        },
+        {
+          "value": "Same"
+        },
+        {
+          "value": "Worse"
+        },
+        {
+          "value": "Left against medical advice"
+        },
+        {
+          "value": "Referred"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "2b17b3de-5e8a-5918-93cb-54bfb2ecfcd9",
+      "link_id": "gcs_discharge",
+      "text": "GCS at discharge",
+      "type": "integer",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "9269-2",
+        "display": "Glasgow coma score total"
+      },
+      "is_observation": true
+    },
+    {
+      "id": "ad7fbbc2-2cba-5609-bcb6-5177ce7c6eba",
+      "link_id": "gos",
+      "text": "Glasgow Outcome Scale",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "5",
+          "display": "5 Good recovery"
+        },
+        {
+          "value": "4",
+          "display": "4 Moderate disability"
+        },
+        {
+          "value": "3",
+          "display": "3 Severe disability"
+        },
+        {
+          "value": "2",
+          "display": "2 Persistent vegetative state"
+        },
+        {
+          "value": "1",
+          "display": "1 Dead"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "ad8d2530-e52d-5bf1-82d8-8c5f4264629c",
+      "link_id": "mrs",
+      "text": "Modified Rankin Scale",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "0 No symptoms"
+        },
+        {
+          "value": "1",
+          "display": "1 No significant disability"
+        },
+        {
+          "value": "2",
+          "display": "2 Slight disability"
+        },
+        {
+          "value": "3",
+          "display": "3 Moderate disability"
+        },
+        {
+          "value": "4",
+          "display": "4 Moderately severe disability"
+        },
+        {
+          "value": "5",
+          "display": "5 Severe disability"
+        },
+        {
+          "value": "6",
+          "display": "6 Dead"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "8d48d9e1-d04a-571e-bfdb-f602ba26d289",
+      "link_id": "suture_removal_date",
+      "text": "Wound / suture removal date",
+      "type": "date"
+    },
+    {
+      "id": "073838e9-4346-51ad-9b07-d26bf6b3517b",
+      "link_id": "discharge_rx",
+      "text": "Discharge medications",
+      "type": "structured",
+      "structured_type": "medication_request"
+    },
+    {
+      "id": "de09d444-7b2e-50cb-954b-321235219429",
+      "link_id": "advice",
+      "text": "Advice on discharge",
+      "type": "text",
+      "templates": [
+        {
+          "name": "Seizure precautions",
+          "content": "Take antiepileptics regularly. No driving, swimming or working at heights until cleared."
+        },
+        {
+          "name": "Wound care",
+          "content": "Keep the wound clean and dry. Do not apply anything on the wound."
+        },
+        {
+          "name": "Red flags",
+          "content": "Return immediately for fever, wound discharge, severe headache, repeated vomiting, seizure, drowsiness or new weakness."
+        }
+      ]
+    },
+    {
+      "id": "d1e62070-d76f-52cd-94c0-1941022f98dd",
+      "link_id": "follow_up_date",
+      "text": "Follow-up date",
+      "type": "date"
+    }
+  ]
+}

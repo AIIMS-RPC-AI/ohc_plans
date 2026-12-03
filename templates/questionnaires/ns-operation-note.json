@@ -1,0 +1,254 @@
+{
+  "slug": "ns-operation-note",
+  "title": "Neurosurgery operation note",
+  "description": "Operative note. Anaesthesia drugs are on the anaesthesia chart; orders are in the HMIS.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "fe321b31-61d5-5213-b42f-c68aa7e643fd",
+      "link_id": "procedure",
+      "text": "Procedure performed",
+      "type": "structured",
+      "structured_type": "procedure"
+    },
+    {
+      "id": "d426f5a1-bd34-591d-8d4f-39ea5e2da88b",
+      "link_id": "preop_dx",
+      "text": "Pre-operative diagnosis",
+      "type": "text"
+    },
+    {
+      "id": "ba7283db-a256-502a-92e4-0ce50c4f416a",
+      "link_id": "postop_dx",
+      "text": "Post-operative diagnosis",
+      "type": "structured",
+      "structured_type": "diagnosis"
+    },
+    {
+      "id": "cdd07317-7039-576b-b50b-e1a8213f263e",
+      "link_id": "team",
+      "text": "Team",
+      "type": "group",
+      "questions": [
+        {
+          "id": "d3a7ae5a-6b47-5c9a-b003-b663e59bfa1c",
+          "link_id": "surgeon",
+          "text": "Surgeon",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "8a38890a-7a1a-573d-9799-f8f2dfbdddb6",
+          "link_id": "assistant",
+          "text": "Assistant",
+          "type": "string"
+        },
+        {
+          "id": "b8efa6d6-2d45-501d-9642-5c2af8be1920",
+          "link_id": "anaesthetist",
+          "text": "Anaesthetist",
+          "type": "string"
+        },
+        {
+          "id": "3954f55e-2343-5dcf-9801-33361f733ecb",
+          "link_id": "anaesthesia_type",
+          "text": "Anaesthesia type",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "General"
+            },
+            {
+              "value": "Spinal"
+            },
+            {
+              "value": "Epidural"
+            },
+            {
+              "value": "Regional block"
+            },
+            {
+              "value": "MAC"
+            },
+            {
+              "value": "Local"
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "3fc1edb5-5d1b-5545-b124-1fbef1538e1f",
+      "link_id": "position",
+      "text": "Position",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Supine"
+        },
+        {
+          "value": "Prone"
+        },
+        {
+          "value": "Lateral"
+        },
+        {
+          "value": "Park bench"
+        },
+        {
+          "value": "Sitting"
+        }
+      ]
+    },
+    {
+      "id": "8b14e2f2-08fb-56ae-96dc-338dfa24670d",
+      "link_id": "approach",
+      "text": "Approach and incision",
+      "type": "text"
+    },
+    {
+      "id": "ab5ce7fe-4ef0-5012-9ee0-8107d066d21a",
+      "link_id": "findings",
+      "text": "Findings",
+      "type": "text",
+      "templates": [
+        {
+          "name": "Dura tense",
+          "content": "Dura tense and non-pulsatile."
+        },
+        {
+          "name": "Dura lax",
+          "content": "Dura lax and pulsatile."
+        },
+        {
+          "name": "Brain relaxed",
+          "content": "Brain relaxed after CSF release."
+        }
+      ]
+    },
+    {
+      "id": "e71600f3-8cba-5a24-a621-93a47d0939e9",
+      "link_id": "details",
+      "text": "Procedure details",
+      "type": "text"
+    },
+    {
+      "id": "6b649412-26d9-5b05-b1a7-de44b95e8b8f",
+      "link_id": "implants",
+      "text": "Implants (type, size, lot)",
+      "type": "text"
+    },
+    {
+      "id": "d82ec933-ad73-5006-ae01-a22ed761d3a6",
+      "link_id": "haemostasis",
+      "text": "Haemostasis",
+      "type": "text",
+      "templates": [
+        {
+          "name": "Secured",
+          "content": "Meticulous haemostasis secured."
+        }
+      ]
+    },
+    {
+      "id": "3dbd85a5-6a86-5156-af17-5a9e9135985c",
+      "link_id": "drain",
+      "text": "Drain placed",
+      "type": "boolean"
+    },
+    {
+      "id": "2a9c2f6f-97cf-5c6a-930c-ee9674194dec",
+      "link_id": "drain_details",
+      "text": "Drain details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "drain",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "210d8ee2-61d5-5519-8a61-38a1e128011d",
+      "link_id": "closure",
+      "text": "Closure",
+      "type": "text",
+      "templates": [
+        {
+          "name": "Layered",
+          "content": "Closed in layers. Skin closed with sutures."
+        }
+      ]
+    },
+    {
+      "id": "c256889c-5c06-5a45-9db3-3b14b5ee60d7",
+      "link_id": "ebl",
+      "text": "Estimated blood loss (mL)",
+      "type": "integer"
+    },
+    {
+      "id": "e14e757f-6f03-5e6c-9127-baa4d92cde2a",
+      "link_id": "specimen",
+      "text": "Specimens sent",
+      "type": "boolean"
+    },
+    {
+      "id": "01d516d4-a64f-50c7-bce0-dacce8126d5b",
+      "link_id": "specimen_details",
+      "text": "Specimen details",
+      "type": "text",
+      "enable_when": [
+        {
+          "question": "specimen",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "411b14dc-55a1-52e6-8669-6cbcd1e55370",
+      "link_id": "complications",
+      "text": "Complications",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "None"
+        },
+        {
+          "value": "Yes"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "9cb33ee0-32b1-5b93-87df-953ea20c95ae",
+      "link_id": "complication_details",
+      "text": "Complication details",
+      "type": "text",
+      "enable_when": [
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Yes"
+        }
+      ]
+    },
+    {
+      "id": "5eae6905-ada2-51bb-b845-2e5bc8e1b1f7",
+      "link_id": "postop_instructions",
+      "text": "Post-operative instructions",
+      "type": "text"
+    },
+    {
+      "id": "4afd4658-d3b2-598d-83ed-e096414959ca",
+      "link_id": "postop_rx",
+      "text": "Post-operative prescription",
+      "type": "structured",
+      "structured_type": "medication_request"
+    }
+  ]
+}

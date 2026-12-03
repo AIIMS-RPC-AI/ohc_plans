@@ -358,6 +358,22 @@ the Keycloak session. A forged callback is refused.
 | `inst-who-surgical-safety` | facility | checklist (R6) in three phases. Check WHO's reuse terms before publishing outside the institute |
 | `eye-iop` | Eye Centre department | per-eye IOP LOINC `79892-6` / `79893-4`, `mm[Hg]`, measurement time, method |
 
+**Neurosurgery set** (`scripts/questionnaires_neurosurgery.py`; owner keys via `--org neurosurgery=<org uuid>`):
+
+| Slug | Owner | Content |
+| --- | --- | --- |
+| `ns-admission-note` | Neuro Surgery | headache, seizures, trauma (mechanism, LOC; conditional), vitals, GCS with total, pupils per eye, provisional diagnosis |
+| `ns-neuro-examination` | Neuro Surgery | higher functions, cranial nerves I–XII in a 3-column grid, tone, MRC power per limb, reflexes and plantars per side, sensory, cerebellar, gait, spine, meningism |
+| `ns-preop-assessment` | Neuro Surgery | indication, procedure, side and spinal level, consent (required), site marked, imaging, blood, ASA |
+| `ns-operation-note` | Neuro Surgery | procedure (structured), diagnoses, team, position, approach, findings, implants, drains, closure, blood loss, specimens, complications, post-op Rx |
+| `ns-postop-progress` | Neuro Surgery | post-op day, GCS, pupils, power, wound, drain, CSF leak, seizures |
+| `ns-discharge-note` | Neuro Surgery | final diagnosis, procedures, GCS, Glasgow Outcome Scale, modified Rankin Scale, suture removal, advice snippets |
+| `gen-pre-anaesthetic-checkup` | facility | ASA (with E), Mallampati and airway, fasting, plan, fitness |
+| `gen-anaesthesia-record` | facility | type, airway device, key times, monitoring, vitals snapshot, fluids, blood loss, urine, events. Drugs stay on the anaesthesia chart (MAR is out of scope) |
+| `gen-recovery-pacu` | facility | modified Aldrete score with calculated total, pain, PONV, discharge criteria, handover |
+
+LOINC is used only where certain (vitals, GCS total `9269-2`, urine output); EtCO2, pain score, GCS components and blood loss are uncoded numbers until checked.
+
 No orders: investigations are free text ("orders are placed in the HMIS").
 
 **Filled live, as the SSO user `demo.eye.doctor`,** on a synthetic OPD encounter in the Eye Centre:

@@ -1,0 +1,156 @@
+{
+  "slug": "ns-preop-assessment",
+  "title": "Neurosurgery pre-operative assessment",
+  "description": "Surgical pre-op checklist: indication, planned procedure, laterality, consent, imaging, blood and fitness.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "9de8ab03-e35d-5fec-a954-63d608ce0718",
+      "link_id": "indication",
+      "text": "Indication for surgery",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "1ac45229-7b2d-5e69-8529-262cc2aa9f05",
+      "link_id": "planned_procedure",
+      "text": "Planned procedure",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "b3576fd3-6d60-5588-94fd-57d6539720fb",
+      "link_id": "laterality",
+      "text": "Side",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Left"
+        },
+        {
+          "value": "Right"
+        },
+        {
+          "value": "Bilateral"
+        },
+        {
+          "value": "Midline"
+        }
+      ]
+    },
+    {
+      "id": "11e67cde-c744-5440-a018-c0d0e0ad2da8",
+      "link_id": "spinal_level",
+      "text": "Spinal level",
+      "type": "string"
+    },
+    {
+      "id": "b9d0fbbf-3c24-5cc3-ac52-25fad73f7400",
+      "link_id": "consent",
+      "text": "Informed consent obtained",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "26eaa3cd-879e-546c-bbf2-1325f1c2b051",
+      "link_id": "site_marked",
+      "text": "Surgical site marked",
+      "type": "boolean"
+    },
+    {
+      "id": "9938c5ea-0687-56a7-a071-af2ae61a0c58",
+      "link_id": "imaging_reviewed",
+      "text": "Imaging reviewed",
+      "type": "text",
+      "templates": [
+        {
+          "name": "Reviewed",
+          "content": "CT/MRI films reviewed and correlated with clinical findings."
+        }
+      ]
+    },
+    {
+      "id": "664cd256-d838-5585-b58a-a66bd1b8fc3e",
+      "link_id": "blood",
+      "text": "Blood",
+      "type": "group",
+      "questions": [
+        {
+          "id": "bbc675f9-a660-5194-bdd3-daca934e08d2",
+          "link_id": "blood_arranged",
+          "text": "Blood arranged",
+          "type": "boolean"
+        },
+        {
+          "id": "6badced4-22f1-540f-a1c7-a2eafade7e29",
+          "link_id": "blood_units",
+          "text": "Units arranged",
+          "type": "integer",
+          "enable_when": [
+            {
+              "question": "blood_arranged",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "d1e69b72-e4f1-5280-83f4-029d4c372e51",
+      "link_id": "fitness",
+      "text": "Fitness for surgery",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Fit"
+        },
+        {
+          "value": "Fit with risk"
+        },
+        {
+          "value": "Optimisation needed"
+        },
+        {
+          "value": "Unfit"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "0bc6a6c9-c711-5274-a2fe-4f318d4acfe0",
+      "link_id": "asa",
+      "text": "ASA class",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "I"
+        },
+        {
+          "value": "II"
+        },
+        {
+          "value": "III"
+        },
+        {
+          "value": "IV"
+        },
+        {
+          "value": "V"
+        },
+        {
+          "value": "VI"
+        }
+      ]
+    },
+    {
+      "id": "ac8cded6-d808-59cb-97d2-68c722255a8e",
+      "link_id": "notes",
+      "text": "Notes",
+      "type": "text"
+    }
+  ]
+}

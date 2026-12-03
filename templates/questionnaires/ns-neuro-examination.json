@@ -1,0 +1,1166 @@
+{
+  "slug": "ns-neuro-examination",
+  "title": "Neurological examination",
+  "description": "Detailed bedside neurological examination: mental status, cranial nerves, motor, reflexes, sensory, cerebellar, gait, spine and meningeal signs.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "d6449558-bb2e-5d90-8afd-b11cf2961c95",
+      "link_id": "higher_functions",
+      "text": "Higher mental functions",
+      "type": "group",
+      "questions": [
+        {
+          "id": "3cede1b1-5f4a-5c58-a61f-9fe2c771ef0b",
+          "link_id": "orientation",
+          "text": "Orientation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Oriented to time, place and person"
+            },
+            {
+              "value": "Disoriented"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "2a251f4b-6629-59cd-997e-35a6e09e4349",
+          "link_id": "memory",
+          "text": "Memory",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Normal"
+            },
+            {
+              "value": "Abnormal"
+            }
+          ]
+        },
+        {
+          "id": "1d68f24f-0d8f-5602-8fbd-899bb62015af",
+          "link_id": "attention",
+          "text": "Attention and concentration",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Normal"
+            },
+            {
+              "value": "Abnormal"
+            }
+          ]
+        },
+        {
+          "id": "2bbb5853-b617-5164-86a5-c282c9c192cd",
+          "link_id": "hmf_notes",
+          "text": "Notes",
+          "type": "text",
+          "templates": [
+            {
+              "name": "Normal",
+              "content": "Conscious, alert, oriented to time, place and person. Memory and attention intact."
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "e4e83c1e-bde3-5037-9c7b-e7291c0b5550",
+      "link_id": "speech",
+      "text": "Speech",
+      "type": "group",
+      "questions": [
+        {
+          "id": "1c07bf1b-068f-5f39-be50-52d567a9d924",
+          "link_id": "speech_type",
+          "text": "Speech",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Normal"
+            },
+            {
+              "value": "Dysarthria"
+            },
+            {
+              "value": "Expressive aphasia"
+            },
+            {
+              "value": "Receptive aphasia"
+            },
+            {
+              "value": "Global aphasia"
+            },
+            {
+              "value": "Mute"
+            }
+          ]
+        },
+        {
+          "id": "d2e175a1-7c59-5093-bed9-c161a65bcb9d",
+          "link_id": "speech_notes",
+          "text": "Notes",
+          "type": "string"
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "09376c67-d709-56d4-ace4-aabbe9a655ec",
+      "link_id": "cranial_nerves",
+      "text": "Cranial nerves",
+      "type": "group",
+      "questions": [
+        {
+          "id": "57c4e472-c5f2-5b81-b473-e43d3b4f9ec7",
+          "link_id": "cn1",
+          "text": "I Olfactory",
+          "type": "group",
+          "questions": [
+            {
+              "id": "71e7072c-6a86-5fa4-904c-b63ccd255e8f",
+              "link_id": "cn1_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "6772a420-095d-5a05-aa5f-07ffb9ace2e6",
+              "link_id": "cn1_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn1_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "3df8da18-348c-5cbd-9ace-069f3ac8e447",
+          "link_id": "cn2",
+          "text": "II Optic",
+          "type": "group",
+          "questions": [
+            {
+              "id": "fab67e2d-cb0e-557a-b702-5e06786d30fa",
+              "link_id": "cn2_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "ece26d2a-ecfb-5f39-a786-df49907ebf19",
+              "link_id": "cn2_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn2_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "5ba59062-eae6-59d5-a8b7-5511be9ee274",
+          "link_id": "cn3",
+          "text": "III Oculomotor",
+          "type": "group",
+          "questions": [
+            {
+              "id": "852e47de-3de8-5412-b0eb-8ff815ce3293",
+              "link_id": "cn3_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "24c09c27-0c69-5865-bd29-8344cca8426d",
+              "link_id": "cn3_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn3_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "9191a164-535e-500f-865a-9c038037e23f",
+          "link_id": "cn4",
+          "text": "IV Trochlear",
+          "type": "group",
+          "questions": [
+            {
+              "id": "178df8fd-b0dd-5ac4-88ba-406a3fe56700",
+              "link_id": "cn4_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "5a87afdf-efe4-5e6c-a817-49e36bbfcbff",
+              "link_id": "cn4_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn4_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "c78a5a2e-c2be-5151-948c-e881d298dba1",
+          "link_id": "cn5",
+          "text": "V Trigeminal",
+          "type": "group",
+          "questions": [
+            {
+              "id": "d4a0853c-3a03-53d4-bda1-9379a1cdfcc4",
+              "link_id": "cn5_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "27840949-8dc7-5912-bd62-2d5d42136959",
+              "link_id": "cn5_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn5_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "5fb7ffd9-a75f-5e03-859e-23766ef3dc63",
+          "link_id": "cn6",
+          "text": "VI Abducens",
+          "type": "group",
+          "questions": [
+            {
+              "id": "1f9f9fc3-448c-5acb-86e5-ffbd1e69be51",
+              "link_id": "cn6_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "50483491-935f-5cce-b788-394c4f978557",
+              "link_id": "cn6_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn6_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "4fc8007d-abb7-57ff-b0da-0f2a04e8c744",
+          "link_id": "cn7",
+          "text": "VII Facial",
+          "type": "group",
+          "questions": [
+            {
+              "id": "d16564b9-56e8-5349-9e54-a5f45c1bf3c1",
+              "link_id": "cn7_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "a32ab2bf-967c-5db6-b506-7ffaeee6b88a",
+              "link_id": "cn7_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn7_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "e7bd4e24-c94d-53c9-adf9-08ff533a1e03",
+          "link_id": "cn8",
+          "text": "VIII Vestibulocochlear",
+          "type": "group",
+          "questions": [
+            {
+              "id": "443af9d1-5b0f-53b9-9730-652ef57e2b43",
+              "link_id": "cn8_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "89760d9e-2d74-57f8-be72-65c42a317e73",
+              "link_id": "cn8_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn8_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "983e2fa5-b2c5-59c4-a398-e0690fa9b0db",
+          "link_id": "cn9",
+          "text": "IX Glossopharyngeal",
+          "type": "group",
+          "questions": [
+            {
+              "id": "cc11114b-2d13-5167-98f7-cb43124d2e1f",
+              "link_id": "cn9_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "e02b06b4-1032-528a-b6ce-61b7ed58dc3f",
+              "link_id": "cn9_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn9_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "baae2a49-55c5-53d0-8933-0cc4916edc34",
+          "link_id": "cn10",
+          "text": "X Vagus",
+          "type": "group",
+          "questions": [
+            {
+              "id": "df93b68e-b34f-5d39-9bc1-d5c7d174e7e3",
+              "link_id": "cn10_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "697aaff2-8eb7-5dfa-a469-e036862a4c32",
+              "link_id": "cn10_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn10_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "4e9836ad-8790-5ef1-8ca7-2c3b05fd823b",
+          "link_id": "cn11",
+          "text": "XI Accessory",
+          "type": "group",
+          "questions": [
+            {
+              "id": "28d54085-4867-50c1-ac3e-03bb89de5a02",
+              "link_id": "cn11_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "033177ba-bb85-5e69-bf01-557a795295e0",
+              "link_id": "cn11_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn11_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "ce01efc6-46b8-5560-86b7-f75bc91b9732",
+          "link_id": "cn12",
+          "text": "XII Hypoglossal",
+          "type": "group",
+          "questions": [
+            {
+              "id": "fd21f10d-ae57-54a3-bcbe-43a5bb3e5a1d",
+              "link_id": "cn12_status",
+              "text": "Finding",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "Normal"
+                },
+                {
+                  "value": "Abnormal"
+                }
+              ]
+            },
+            {
+              "id": "99e65278-91ad-5ff7-8063-9dd7b7990c6d",
+              "link_id": "cn12_notes",
+              "text": "Notes",
+              "type": "string",
+              "enable_when": [
+                {
+                  "question": "cn12_status",
+                  "operator": "equals",
+                  "answer": "Abnormal"
+                }
+              ]
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-3"
+      }
+    },
+    {
+      "id": "8d26826b-1254-5b72-8616-4c1224fd1f2d",
+      "link_id": "motor",
+      "text": "Motor system",
+      "type": "group",
+      "questions": [
+        {
+          "id": "d493b57e-fce7-59dd-bfb4-e2ef78843762",
+          "link_id": "tone",
+          "text": "Tone",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Normal"
+            },
+            {
+              "value": "Hypotonia"
+            },
+            {
+              "value": "Spasticity"
+            },
+            {
+              "value": "Rigidity"
+            },
+            {
+              "value": "Mixed"
+            }
+          ]
+        },
+        {
+          "id": "9a4a7e60-ed5b-58a0-bbc1-fc02a1fbe355",
+          "link_id": "power",
+          "text": "Power (MRC grade)",
+          "type": "group",
+          "questions": [
+            {
+              "id": "fc0d93d2-f6ac-567f-8606-edea98e603a3",
+              "link_id": "power_ru",
+              "text": "Right upper limb",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "5",
+                  "display": "5 Normal"
+                },
+                {
+                  "value": "4",
+                  "display": "4 Active against resistance"
+                },
+                {
+                  "value": "3",
+                  "display": "3 Against gravity"
+                },
+                {
+                  "value": "2",
+                  "display": "2 Gravity eliminated"
+                },
+                {
+                  "value": "1",
+                  "display": "1 Flicker"
+                },
+                {
+                  "value": "0",
+                  "display": "0 No contraction"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "0a72534b-12f1-5eee-9573-72d0cf718227",
+              "link_id": "power_rl",
+              "text": "Right lower limb",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "5",
+                  "display": "5 Normal"
+                },
+                {
+                  "value": "4",
+                  "display": "4 Active against resistance"
+                },
+                {
+                  "value": "3",
+                  "display": "3 Against gravity"
+                },
+                {
+                  "value": "2",
+                  "display": "2 Gravity eliminated"
+                },
+                {
+                  "value": "1",
+                  "display": "1 Flicker"
+                },
+                {
+                  "value": "0",
+                  "display": "0 No contraction"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "f74477c4-71ca-5b2c-83e1-ff81303319dc",
+              "link_id": "power_lu",
+              "text": "Left upper limb",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "5",
+                  "display": "5 Normal"
+                },
+                {
+                  "value": "4",
+                  "display": "4 Active against resistance"
+                },
+                {
+                  "value": "3",
+                  "display": "3 Against gravity"
+                },
+                {
+                  "value": "2",
+                  "display": "2 Gravity eliminated"
+                },
+                {
+                  "value": "1",
+                  "display": "1 Flicker"
+                },
+                {
+                  "value": "0",
+                  "display": "0 No contraction"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "dff69d32-36f0-5d64-936c-5012330f9b20",
+              "link_id": "power_ll",
+              "text": "Left lower limb",
+              "type": "choice",
+              "answer_option": [
+                {
+                  "value": "5",
+                  "display": "5 Normal"
+                },
+                {
+                  "value": "4",
+                  "display": "4 Active against resistance"
+                },
+                {
+                  "value": "3",
+                  "display": "3 Against gravity"
+                },
+                {
+                  "value": "2",
+                  "display": "2 Gravity eliminated"
+                },
+                {
+                  "value": "1",
+                  "display": "1 Flicker"
+                },
+                {
+                  "value": "0",
+                  "display": "0 No contraction"
+                }
+              ],
+              "required": true
+            }
+          ],
+          "styling_metadata": {
+            "containerClasses": "grid sm:grid-cols-2"
+          }
+        },
+        {
+          "id": "68c82186-eb38-557e-89a3-f2f9251ca14f",
+          "link_id": "motor_notes",
+          "text": "Bulk, fasciculations, notes",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "2935e455-e532-5262-a7d2-d0f4dade87d6",
+      "link_id": "reflexes",
+      "text": "Reflexes (0 to 4+)",
+      "type": "group",
+      "questions": [
+        {
+          "id": "6c3fc063-0bc7-5e03-852d-e061867b25dc",
+          "link_id": "reflex_biceps_r",
+          "text": "Right biceps",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "0"
+            },
+            {
+              "value": "1+"
+            },
+            {
+              "value": "2+"
+            },
+            {
+              "value": "3+"
+            },
+            {
+              "value": "4+"
+            }
+          ]
+        },
+        {
+          "id": "f603a981-93eb-5c19-a784-9a073e989852",
+          "link_id": "reflex_biceps_l",
+          "text": "Left biceps",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "0"
+            },
+            {
+              "value": "1+"
+            },
+            {
+              "value": "2+"
+            },
+            {
+              "value": "3+"
+            },
+            {
+              "value": "4+"
+            }
+          ]
+        },
+        {
+          "id": "e5837874-62aa-5f66-82c3-d262a723fc4e",
+          "link_id": "reflex_triceps_r",
+          "text": "Right triceps",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "0"
+            },
+            {
+              "value": "1+"
+            },
+            {
+              "value": "2+"
+            },
+            {
+              "value": "3+"
+            },
+            {
+              "value": "4+"
+            }
+          ]
+        },
+        {
+          "id": "0a14e59e-e148-5d86-b53c-46d8526943c5",
+          "link_id": "reflex_triceps_l",
+          "text": "Left triceps",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "0"
+            },
+            {
+              "value": "1+"
+            },
+            {
+              "value": "2+"
+            },
+            {
+              "value": "3+"
+            },
+            {
+              "value": "4+"
+            }
+          ]
+        },
+        {
+          "id": "b61fbdff-fe9a-58e2-9a88-57a1a43151e4",
+          "link_id": "reflex_knee_r",
+          "text": "Right knee",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "0"
+            },
+            {
+              "value": "1+"
+            },
+            {
+              "value": "2+"
+            },
+            {
+              "value": "3+"
+            },
+            {
+              "value": "4+"
+            }
+          ]
+        },
+        {
+          "id": "458b4472-4ea6-573c-bb77-94b625f8b563",
+          "link_id": "reflex_knee_l",
+          "text": "Left knee",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "0"
+            },
+            {
+              "value": "1+"
+            },
+            {
+              "value": "2+"
+            },
+            {
+              "value": "3+"
+            },
+            {
+              "value": "4+"
+            }
+          ]
+        },
+        {
+          "id": "7deb9024-0fd0-5bae-8eba-bade86374696",
+          "link_id": "reflex_ankle_r",
+          "text": "Right ankle",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "0"
+            },
+            {
+              "value": "1+"
+            },
+            {
+              "value": "2+"
+            },
+            {
+              "value": "3+"
+            },
+            {
+              "value": "4+"
+            }
+          ]
+        },
+        {
+          "id": "2799b5cb-98ae-5726-af16-bf9f09df7ccc",
+          "link_id": "reflex_ankle_l",
+          "text": "Left ankle",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "0"
+            },
+            {
+              "value": "1+"
+            },
+            {
+              "value": "2+"
+            },
+            {
+              "value": "3+"
+            },
+            {
+              "value": "4+"
+            }
+          ]
+        },
+        {
+          "id": "37f3541b-4330-5a55-9d3b-0e69628126f1",
+          "link_id": "plantar_r",
+          "text": "Right plantar",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Flexor"
+            },
+            {
+              "value": "Extensor"
+            },
+            {
+              "value": "Equivocal"
+            }
+          ]
+        },
+        {
+          "id": "30df454d-e454-5e9b-bce3-068fcd57e2aa",
+          "link_id": "plantar_l",
+          "text": "Left plantar",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Flexor"
+            },
+            {
+              "value": "Extensor"
+            },
+            {
+              "value": "Equivocal"
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "4d080d69-f546-5bc4-92c7-0b4e49da7265",
+      "link_id": "sensory",
+      "text": "Sensory system",
+      "type": "group",
+      "questions": [
+        {
+          "id": "5ae61575-3749-5eba-a566-6971e36ceeff",
+          "link_id": "sensory_findings",
+          "text": "Findings (pain, touch, vibration, joint position, sensory level)",
+          "type": "text",
+          "templates": [
+            {
+              "name": "Normal",
+              "content": "All modalities intact. No sensory level."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1d2789cd-a42f-5431-a607-92f3d454795d",
+      "link_id": "cerebellar",
+      "text": "Cerebellar signs",
+      "type": "group",
+      "questions": [
+        {
+          "id": "0b633f4e-7730-5bd3-8075-1380b7385b4a",
+          "link_id": "cerebellar_signs",
+          "text": "Findings",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Finger-nose ataxia"
+            },
+            {
+              "value": "Dysdiadochokinesia"
+            },
+            {
+              "value": "Heel-shin ataxia"
+            },
+            {
+              "value": "Nystagmus"
+            },
+            {
+              "value": "Intention tremor"
+            },
+            {
+              "value": "None"
+            }
+          ],
+          "repeats": true
+        },
+        {
+          "id": "5bb89eeb-70c4-59f9-9bb0-7f5295ba11ee",
+          "link_id": "cerebellar_notes",
+          "text": "Notes",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "4062f659-2ed9-5814-8b4b-2df78bc81d26",
+      "link_id": "gait",
+      "text": "Gait",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Normal"
+        },
+        {
+          "value": "Spastic"
+        },
+        {
+          "value": "Ataxic"
+        },
+        {
+          "value": "Hemiparetic"
+        },
+        {
+          "value": "Antalgic"
+        },
+        {
+          "value": "Unable to walk"
+        }
+      ]
+    },
+    {
+      "id": "7d4b0665-4865-5305-8cd1-5184b691ee17",
+      "link_id": "spine",
+      "text": "Spine examination",
+      "type": "group",
+      "questions": [
+        {
+          "id": "fae0071f-d277-5a7e-a80d-5bd6325ad9ae",
+          "link_id": "spine_findings",
+          "text": "Findings",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Tenderness"
+            },
+            {
+              "value": "Deformity"
+            },
+            {
+              "value": "Paraspinal spasm"
+            },
+            {
+              "value": "Restricted movement"
+            },
+            {
+              "value": "Straight leg raise positive"
+            },
+            {
+              "value": "None"
+            }
+          ],
+          "repeats": true
+        },
+        {
+          "id": "124ce79d-321e-5026-9959-0d0adb6ea616",
+          "link_id": "spine_notes",
+          "text": "Notes",
+          "type": "text",
+          "templates": [
+            {
+              "name": "Normal",
+              "content": "No spinal tenderness or deformity. Full range of movement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "df043ba7-d41d-5425-9616-a2254064b0ac",
+      "link_id": "meningeal",
+      "text": "Meningeal signs",
+      "type": "group",
+      "questions": [
+        {
+          "id": "b227f74c-7d1b-5cce-b9cc-10adb6f292a9",
+          "link_id": "neck_stiffness",
+          "text": "Neck stiffness",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Absent"
+            },
+            {
+              "value": "Present"
+            }
+          ]
+        },
+        {
+          "id": "4e397762-3baf-5799-aa64-bf02cb8a117e",
+          "link_id": "kernig",
+          "text": "Kernig sign",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Negative"
+            },
+            {
+              "value": "Positive"
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "slug": "ns-postop-progress",
+  "title": "Neurosurgery post-operative progress note",
+  "description": "Daily post-operative note: neurological status, wound, drain, complications and plan.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "794fc34f-d594-59fe-b987-734f0eed3e4d",
+      "link_id": "pod",
+      "text": "Post-operative day",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "id": "3b577a7a-4152-57e3-a947-80be534b7b30",
+      "link_id": "gcs",
+      "text": "Glasgow Coma Scale",
+      "type": "group",
+      "questions": [
+        {
+          "id": "054ce83f-b468-51b3-b6f5-d1d35793f9df",
+          "link_id": "gcs_eye",
+          "text": "Eye opening",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "4",
+              "display": "Spontaneous"
+            },
+            {
+              "value": "3",
+              "display": "To sound"
+            },
+            {
+              "value": "2",
+              "display": "To pressure"
+            },
+            {
+              "value": "1",
+              "display": "None"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "272ed34b-d8cf-53b2-acd7-1b12af900b99",
+          "link_id": "gcs_verbal",
+          "text": "Verbal response",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "5",
+              "display": "Oriented"
+            },
+            {
+              "value": "4",
+              "display": "Confused"
+            },
+            {
+              "value": "3",
+              "display": "Words"
+            },
+            {
+              "value": "2",
+              "display": "Sounds"
+            },
+            {
+              "value": "1",
+              "display": "None"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "8b2a9907-2907-52b7-972e-990d64c88c82",
+          "link_id": "gcs_motor",
+          "text": "Motor response",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "6",
+              "display": "Obeys commands"
+            },
+            {
+              "value": "5",
+              "display": "Localising"
+            },
+            {
+              "value": "4",
+              "display": "Normal flexion"
+            },
+            {
+              "value": "3",
+              "display": "Abnormal flexion"
+            },
+            {
+              "value": "2",
+              "display": "Extension"
+            },
+            {
+              "value": "1",
+              "display": "None"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "f50c1878-fa4c-58fb-bdaf-51ab59c8a6df",
+          "link_id": "gcs_total",
+          "text": "GCS total",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9269-2",
+            "display": "Glasgow coma score total"
+          },
+          "is_observation": true,
+          "read_only": true,
+          "formula": "gcs_eye + gcs_verbal + gcs_motor"
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-4"
+      }
+    },
+    {
+      "id": "0b3e7f7a-086c-503c-bcb2-9a246215ffae",
+      "link_id": "pupils",
+      "text": "Pupils",
+      "type": "group",
+      "questions": [
+        {
+          "id": "623cb5cb-d974-5612-ba83-ed01af1cec27",
+          "link_id": "pupil_r_size",
+          "text": "Right pupil size (mm)",
+          "type": "decimal"
+        },
+        {
+          "id": "ca90dbf3-8fb7-5bab-8d9a-51c2d6dde657",
+          "link_id": "pupil_r_react",
+          "text": "Right pupil reaction",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Brisk"
+            },
+            {
+              "value": "Sluggish"
+            },
+            {
+              "value": "Fixed"
+            }
+          ]
+        },
+        {
+          "id": "1ade3e1e-3c73-5be4-bd30-e6e8b5c4d37b",
+          "link_id": "pupil_l_size",
+          "text": "Left pupil size (mm)",
+          "type": "decimal"
+        },
+        {
+          "id": "206cc434-721a-5daf-b86d-f004ad72f6de",
+          "link_id": "pupil_l_react",
+          "text": "Left pupil reaction",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Brisk"
+            },
+            {
+              "value": "Sluggish"
+            },
+            {
+              "value": "Fixed"
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "8154c40f-c85d-53e5-84f1-c014178d4853",
+      "link_id": "power",
+      "text": "Limb power summary (MRC)",
+      "type": "group",
+      "questions": [
+        {
+          "id": "4e94acef-97df-5635-a30c-b98c7274f4b5",
+          "link_id": "power_ru",
+          "text": "Right upper limb",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "5",
+              "display": "5 Normal"
+            },
+            {
+              "value": "4",
+              "display": "4"
+            },
+            {
+              "value": "3",
+              "display": "3"
+            },
+            {
+              "value": "2",
+              "display": "2"
+            },
+            {
+              "value": "1",
+              "display": "1"
+            },
+            {
+              "value": "0",
+              "display": "0 No contraction"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "9d5eb5d0-8db0-5431-82ba-94f39059d349",
+          "link_id": "power_rl",
+          "text": "Right lower limb",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "5",
+              "display": "5 Normal"
+            },
+            {
+              "value": "4",
+              "display": "4"
+            },
+            {
+              "value": "3",
+              "display": "3"
+            },
+            {
+              "value": "2",
+              "display": "2"
+            },
+            {
+              "value": "1",
+              "display": "1"
+            },
+            {
+              "value": "0",
+              "display": "0 No contraction"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "1a53bdc7-9cc4-5271-8247-73e385c8647b",
+          "link_id": "power_lu",
+          "text": "Left upper limb",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "5",
+              "display": "5 Normal"
+            },
+            {
+              "value": "4",
+              "display": "4"
+            },
+            {
+              "value": "3",
+              "display": "3"
+            },
+            {
+              "value": "2",
+              "display": "2"
+            },
+            {
+              "value": "1",
+              "display": "1"
+            },
+            {
+              "value": "0",
+              "display": "0 No contraction"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "54f427c9-6fb2-5b22-97c0-a1314e2c0ef7",
+          "link_id": "power_ll",
+          "text": "Left lower limb",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "5",
+              "display": "5 Normal"
+            },
+            {
+              "value": "4",
+              "display": "4"
+            },
+            {
+              "value": "3",
+              "display": "3"
+            },
+            {
+              "value": "2",
+              "display": "2"
+            },
+            {
+              "value": "1",
+              "display": "1"
+            },
+            {
+              "value": "0",
+              "display": "0 No contraction"
+            }
+          ],
+          "required": true
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "fde55e5b-2f46-57de-8984-3fd205624856",
+      "link_id": "wound",
+      "text": "Wound",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Clean and dry"
+        },
+        {
+          "value": "Soaked"
+        },
+        {
+          "value": "Discharge"
+        },
+        {
+          "value": "Gaping"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "3d6b3193-71b8-5199-bb51-6d430a0a1868",
+      "link_id": "drain_output",
+      "text": "Drain output (mL)",
+      "type": "integer"
+    },
+    {
+      "id": "454cd27e-b5f2-5a6e-b1e1-e4df8cdd999e",
+      "link_id": "csf_leak",
+      "text": "CSF leak",
+      "type": "boolean"
+    },
+    {
+      "id": "9cf1b511-6260-52b6-ae36-e4f853ee9365",
+      "link_id": "fever",
+      "text": "Fever",
+      "type": "boolean"
+    },
+    {
+      "id": "8b734e79-2096-55b7-ba65-fb66706b4e31",
+      "link_id": "seizures",
+      "text": "Seizures since last note",
+      "type": "boolean"
+    },
+    {
+      "id": "d170a2e2-16ab-5496-98da-f693a71b14cb",
+      "link_id": "plan",
+      "text": "Plan",
+      "type": "text"
+    },
+    {
+      "id": "20309172-6083-5e13-bd34-a8fee0ef7c4b",
+      "link_id": "rx_changes",
+      "text": "Medication changes",
+      "type": "structured",
+      "structured_type": "medication_request"
+    }
+  ]
+}

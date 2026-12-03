@@ -1,0 +1,370 @@
+{
+  "slug": "gen-anaesthesia-record",
+  "title": "Anaesthesia record (intra-operative)",
+  "description": "Institute-wide intra-operative record. Drugs given are recorded on the HMIS/anaesthesia chart, not here (MAR out of scope).",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "f45321ff-4c1b-5817-b43f-6ebd606d1255",
+      "link_id": "anaesthesia_type",
+      "text": "Anaesthesia type",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "General"
+        },
+        {
+          "value": "Spinal"
+        },
+        {
+          "value": "Epidural"
+        },
+        {
+          "value": "Regional block"
+        },
+        {
+          "value": "MAC"
+        },
+        {
+          "value": "Local"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "5b139a11-11cc-541a-84b5-ca3fd26465bc",
+      "link_id": "airway",
+      "text": "Airway",
+      "type": "group",
+      "questions": [
+        {
+          "id": "fc09477b-36bc-50fd-8101-3f91b8296ba5",
+          "link_id": "airway_device",
+          "text": "Airway device",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Endotracheal tube"
+            },
+            {
+              "value": "Laryngeal mask airway"
+            },
+            {
+              "value": "Face mask"
+            },
+            {
+              "value": "Tracheostomy"
+            },
+            {
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "id": "a517f8c1-6df9-561d-a36f-749182e12ab3",
+          "link_id": "ett_size",
+          "text": "ETT size (mm)",
+          "type": "decimal",
+          "enable_when": [
+            {
+              "question": "airway_device",
+              "operator": "equals",
+              "answer": "Endotracheal tube"
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "98747108-3ff5-5839-9556-9ab932c4e51b",
+      "link_id": "times",
+      "text": "Times",
+      "type": "group",
+      "questions": [
+        {
+          "id": "514ca4d6-3c07-5aad-8eee-23ebcabc3bf4",
+          "link_id": "induction_time",
+          "text": "Induction",
+          "type": "dateTime"
+        },
+        {
+          "id": "14e43be4-060d-541e-aa10-99f7351c3d2d",
+          "link_id": "incision_time",
+          "text": "Incision",
+          "type": "dateTime"
+        },
+        {
+          "id": "174cd9f5-680e-5761-9d46-6db2f2ea89f6",
+          "link_id": "end_surgery_time",
+          "text": "End of surgery",
+          "type": "dateTime"
+        },
+        {
+          "id": "dc25d3da-131a-58b3-84e9-13759894c108",
+          "link_id": "extubation_time",
+          "text": "Extubation",
+          "type": "dateTime"
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "6771ca55-856f-56cb-bdf2-1515bf2732f1",
+      "link_id": "positioning",
+      "text": "Positioning",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Supine"
+        },
+        {
+          "value": "Prone"
+        },
+        {
+          "value": "Lateral"
+        },
+        {
+          "value": "Park bench"
+        },
+        {
+          "value": "Sitting"
+        },
+        {
+          "value": "Lithotomy"
+        }
+      ]
+    },
+    {
+      "id": "f72428d9-0626-53b6-beab-201fafdf1274",
+      "link_id": "monitoring",
+      "text": "Monitoring",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "ECG"
+        },
+        {
+          "value": "NIBP"
+        },
+        {
+          "value": "Invasive arterial BP"
+        },
+        {
+          "value": "SpO2"
+        },
+        {
+          "value": "EtCO2"
+        },
+        {
+          "value": "Temperature"
+        },
+        {
+          "value": "Central venous pressure"
+        },
+        {
+          "value": "Neuromuscular"
+        },
+        {
+          "value": "BIS"
+        },
+        {
+          "value": "Urine output"
+        }
+      ],
+      "repeats": true
+    },
+    {
+      "id": "0f161bb1-40cf-5e01-8b17-a1bce570ab0c",
+      "link_id": "vitals_snapshot",
+      "text": "Intra-operative vitals snapshot",
+      "type": "group",
+      "questions": [
+        {
+          "id": "186d8a2b-faab-598a-ad2f-13cdb431ed98",
+          "link_id": "pulse",
+          "text": "Pulse",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8867-4",
+            "display": "Heart rate"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "/min",
+            "display": "/min"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "a7c96024-2eba-5074-a97a-1fc179efe573",
+          "link_id": "sbp",
+          "text": "Systolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6",
+            "display": "Systolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "336354cc-7fea-5108-9a14-729bc3f4cc84",
+          "link_id": "dbp",
+          "text": "Diastolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4",
+            "display": "Diastolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "32cbabd0-8fae-54ef-89c5-63fa077462b6",
+          "link_id": "spo2",
+          "text": "SpO2",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "59408-5",
+            "display": "Oxygen saturation by pulse oximetry"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "%",
+            "display": "%"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "c9283612-1fa4-5f5a-a6cb-34ffa6bb0a38",
+          "link_id": "etco2",
+          "text": "EtCO2 (mm Hg)",
+          "type": "integer"
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-4"
+      }
+    },
+    {
+      "id": "75e1522b-918c-5c42-bdbc-847530d94097",
+      "link_id": "balance",
+      "text": "Fluids and losses",
+      "type": "group",
+      "questions": [
+        {
+          "id": "489bd43b-4d00-5ea3-9861-860d5d86f819",
+          "link_id": "fluids_in",
+          "text": "Fluids in (mL)",
+          "type": "integer"
+        },
+        {
+          "id": "880950f9-22e0-5d78-9217-29a3a3b89d8c",
+          "link_id": "blood_loss",
+          "text": "Blood loss (mL)",
+          "type": "integer"
+        },
+        {
+          "id": "024d5577-5661-535f-9437-59602c614482",
+          "link_id": "urine_output",
+          "text": "Urine output (mL)",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9187-6",
+            "display": "Urine output"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mL",
+            "display": "mL"
+          },
+          "is_observation": true
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-4"
+      }
+    },
+    {
+      "id": "135bf9a2-5ca8-5244-b5b9-ae3c965b2418",
+      "link_id": "blood_products",
+      "text": "Blood products",
+      "type": "text"
+    },
+    {
+      "id": "d21933eb-b8c3-5a72-87ca-567d3f408b57",
+      "link_id": "events",
+      "text": "Events and complications",
+      "type": "text",
+      "templates": [
+        {
+          "name": "Uneventful",
+          "content": "Uneventful anaesthetic course. No haemodynamic instability."
+        }
+      ]
+    },
+    {
+      "id": "f0b7f628-b7b5-52ae-bfc2-e23a79e35a2b",
+      "link_id": "emergence",
+      "text": "Reversal and extubation",
+      "type": "group",
+      "questions": [
+        {
+          "id": "c59acaa6-87f2-5124-854d-26aac8d23ff3",
+          "link_id": "reversal",
+          "text": "Reversal",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Given"
+            },
+            {
+              "value": "Not required"
+            },
+            {
+              "value": "Not given"
+            }
+          ]
+        },
+        {
+          "id": "245516ee-fa0f-5032-b0a8-c815df340b46",
+          "link_id": "extubation_status",
+          "text": "Extubation status",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Extubated on table"
+            },
+            {
+              "value": "Kept intubated"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    }
+  ]
+}
