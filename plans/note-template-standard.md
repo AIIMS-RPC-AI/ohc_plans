@@ -292,3 +292,64 @@ inside notes.
 8. **Whether a shared dictionary and block library is wanted upstream** as a starter pack for all CARE sites.
 9. **Apply a whole-note (condition) template** in the form-filling screens (plan §12, R1).
 10. **Repeat last prescription and carry forward the last note,** with confirmation marks (plan §12, R2).
+11. **Core question-type proposals** (§13.2): partial dates, scale and VAS display, macro text, and display options for
+    choice and integer questions.
+
+## 13. Question types: what EMR built, and where each goes in CARE
+
+The EMR repo (MIT-licensed, tag `pre-care`) built field types that CARE's questionnaires lack. Each one's behaviour,
+validation and edge cases become a **specification**: the code is rewritten in CARE's stack. The EMR sources are in
+`~/workspace/EMR` (`docs/catalog/L1-*.md`, `L2-fields.md`, and `packages/emr-controller/src/l2-fields.models.ts`).
+
+**What CARE has (checked 3 Dec 2026):**
+- **Basic question types:** boolean, decimal, integer, string, text, display, date, date-time, time, choice (with
+  value sets), URL, quantity and group (`care/emr/resources/questionnaire/spec.py:59-75`).
+- **Structured types:** diagnosis, symptom, allergy, medication request and statement, procedure, service request,
+  encounter, appointment, charge item and file.
+- **Plugins:** they add **registered groups**, custom layouts over ordinary child questions.
+
+### 13.1 Already covered, by configuration
+
+| EMR type | In CARE |
+| --- | --- |
+| coded-input (SNOMED, ICD, LOINC chips) | A choice question with a value set and `repeats` |
+| laterality-field (OD/OS/OU, right/left/bilateral) | A choice question with a SNOMED laterality value set, or `collect_body_site` |
+| duration-input | A `quantity` question with UCUM time units |
+| attachment-field, image-field | The structured file question |
+| radio-group, checkbox-group, select, search-select | Choice questions; layout through `styling_metadata` |
+| phone-input, address-field, identifier-entry | Registration screens, not notes |
+
+### 13.2 Core proposals (useful in every department)
+
+| EMR type | Why | Proposal |
+| --- | --- | --- |
+| **partial-date-field** | Uncertain history dates ("diabetic since 2015"); FHIR allows partial dates | A partial-date option on the date question |
+| **scale-field, VAS, Likert** | Pain and symptom severity, captured properly | A slider or scale display for integer and decimal questions |
+| **macro-text-field** (dot phrases) | The fastest free-text entry, and the CPRS staple | Macro expansion in text questions, from department and personal macro libraries, building on `Question.templates` |
+| segmented-control, toggle-group, checkbox grid | One-tap entry for 2–5 options | Display options for choice questions, using careui components |
+| numeric-stepper | Touch entry of counts and doses on tablets | A stepper display option for integer questions |
+
+**Piloting before core adopts them:** a registered group wrapping a **single** child question can pilot a partial
+date or VAS as a plugin.
+
+### 13.3 A general-purpose "clinical layouts" plugin
+
+| EMR type | Captures | Shape |
+| --- | --- | --- |
+| **paired-field** | Right/left, OD/OS, or systolic/diastolic on one row | A registered group of two children |
+| **clinical-matrix**, specialty-exam-matrix, field-value-row (EMR L3) | Examination grids: structure × eye, or system × finding × remarks | A registered group of flattened children (no nested repeats) |
+| **range-field** | Low–high values, such as a range of motion | A registered group of two children |
+| **signature-capture-field** | A drawn signature on consent forms | Pad plus metadata over a file child. Separate from note signing (§9). |
+
+### 13.4 Specialty plugins (ophthalmology)
+
+| EMR type | Plan |
+| --- | --- |
+| **visual-acuity-field** | The pilot (plan phase 4) |
+| **refraction-field** (measured sphere, cylinder, axis, add) | Extend `care_vision_prescription_fe`, or put it in the eye plugin; ask the maintainers |
+| ocular-motility, gonioscopy, visual field, Hess chart (EMR L4) | Later items in the eye-care map |
+
+### 13.5 Not needed
+
+Layout and plumbing controls (field-frame, typed-field, button, card, dialog and similar). CARE and careui have
+their own.
