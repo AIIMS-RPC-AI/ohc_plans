@@ -167,8 +167,15 @@ A template is one note kind's sections, filled with blocks. Each level adds to t
 Departments, units and teams in CARE already nest: `facility_organization` has a `parent` and an `org_type` of
 `dept`, `team`, `role`, `root` or `other`. Questionnaires carry one `facility_organization`. Saved answer templates
 carry `users` and `facility_organizations` (`questionnaire_response_template/spec.py:58-68`). They can also include
-medication orders, service requests and activity definitions, which covers order sets. **Still to check in a
-running CARE:** whether a user automatically sees questionnaires and templates from higher organisations.
+medication orders, service requests and activity definitions, which covers order sets. **Checked in a running
+CARE on 4 Dec 2026** ([plan §6.1](./care-contribution-plan.md#61-phase-0-results-4-dec-2026)): **they don't.**
+- A questionnaire is visible to members of its owning organisation **and of that organisation's ancestors**, so a
+  department sees its units' questionnaires, but a unit doesn't see the department's.
+- Saved answer templates are visible only to exact members of the named organisations, with no inheritance in either
+  direction.
+
+So the compiler must publish each level's questionnaires and templates to every organisation below it (§5.3), until
+CARE supports downward inheritance.
 
 ## 5. How it runs: the composer and CARE
 

@@ -1,6 +1,6 @@
 # Plan: build a composable EMR by extending CARE
 
-**Status:** draft v2. Nothing here has been done yet, apart from phase 0's setup (§6).
+**Status:** draft v2. Phase 0 is done (4 Dec 2026): CARE runs locally and the open items are verified (§6.1).
 **Date:** 3 December 2026.
 **Supersedes:** `EMR/docs/plans/react-native-web-only.md` (in `~/workspace/EMR`, tag `pre-care`). This plan moved
 from `EMR/docs/plans/` to the `ohc_plans` repo (`~/workspace/ohc/ohc_plans/`) on 3 Dec 2026; see its [README](../README.md).
@@ -22,7 +22,7 @@ from `EMR/docs/plans/` to the `ohc_plans` repo (`~/workspace/ohc/ohc_plans/`) on
   - registered groups print as flat question-and-answer lists;
   - Observations are stamped with server time;
   - validation runs only in the browser;
-  - drafts stay in the browser.
+  - drafts stay in the browser (**corrected 4 Dec 2026:** server drafts also exist; see §6.1).
 - **Fix the gap map:**
   - trend charts exist and are being rebuilt upstream (`care_fe#17529`);
   - triage, labs and queues are partial, not missing;
@@ -199,7 +199,7 @@ Sizes: S is under a day, M a few days, L a week or more.
 
 | # | Step | Size | Done when |
 | --- | --- | --- | --- |
-| 0 | **Set up.** Done on 3 Dec: tag `pre-care`, fork remotes, the EMR MIT licence, and the `~/workspace/ohc` workspace with reference clones. Still to do: start CARE locally with `care_create`. Install the `ohcnetwork/skills` review skills. | S | CARE runs locally |
+| 0 | **Set up.** Done on 3 Dec: tag `pre-care`, fork remotes, the EMR MIT licence, and the `~/workspace/ohc` workspace with reference clones. **Done on 4 Dec:** CARE runs locally, the `ohcnetwork/skills` skills are installed, and the open items are verified (§6.1). | S | **Done** |
 | 1 | **Read the conventions:** `care_scaffold`, care_fe `AGENTS.md`, `docs/architecture.md`, `care-apps-*.md`, `eslint.config.mjs`, the PR template and `CODEOWNERS`, care `CONTRIBUTING.md`, careui `CONTRIBUTING.md`, and the source of the vision and I/O balance plugins. Write a one-page summary. | S | Summary written |
 | 2 | **IOP by configuration.** A coded IOP question per eye (LOINC, mmHg), a `plots.json` group, and the chart widget. Note the server-time stamp. | S | IOP is captured and plotted, and the questionnaire export is saved |
 | 3 | **Talk to the maintainers.** Bring the IOP export, a one-page acuity schema and the eye-care gap map. Ask: one `care_ophthalmology_fe`, or extend `care_vision_prescription_fe`? This fixes the `<pluginSlug>` before any schema is saved. Ask whether measurement-time Observations or server validation is wanted in core, how to publish (`care_apps_registry` or transfer), and about careui's licence. Also bring the questions in [note-template-standard.md §9](./note-template-standard.md#9-questions-for-the-care-maintainers), **signing, co-signing and addenda first**. | S | Written answers or a GitHub discussion |
@@ -222,6 +222,44 @@ Sizes: S is under a day, M a few days, L a week or more.
 - **UI:** copied from careui, with CSS scoped under `.care-<slug>`.
 - **Checks, run inside the plugin:** `typecheck`, `lint`, `build`, `guard`, and `node --test` for the conversions.
 - **Not in the pilot:** near acuity, conversions shown in the UI, and trends.
+
+### 6.1 Phase 0 results (4 Dec 2026)
+
+**What runs.** Checked against care `cdc603dd0` and care_fe `ef60eab8a`.
+- **Backend:** `care/` with `docker compose -f docker-compose.yaml -f docker-compose.local.yaml up -d --build`,
+  then `manage.py load_fixtures` (synthetic fixture data only). The API is at `127.0.0.1:9000`, and Celery renders
+  reports.
+- **Frontend:** `care_fe/` with `.env.local` set to `REACT_CARE_API_URL=http://127.0.0.1:9000` and `npm run dev`, at
+  `localhost:4000`. Sign-in and the fill screen work against the local backend.
+- **I used each repo's own compose file, not `care_create`.**
+- **Departments:** the facility "FACILITY WITH PATIENTS" has the 53 departments from the vg_sso department master
+  (`/Departments` groups in its realm export), as `dept` organisations with `metadata.hmis_dept_id`. The seeding
+  script is `ohc_plans/scripts/seed_departments.py`, and it is safe to re-run. 9 names already existed as fixture
+  `team` organisations and were left as they were.
+- **Skills:** `care-review`, `care-diff-review`, `care-technical-review`, `care-sql-code-review`,
+  `care-report-templates`, `playwright` and `sync-locales`, linked into `~/.claude/skills/`. `care-form-skill` has no
+  `SKILL.md`, so it isn't installable.
+
+**The open items.** Each was read in code and then exercised through the API, or the UI, of the running CARE.
+
+| Item | Answer | Evidence |
+| --- | --- | --- |
+| **R20:** is a submitted questionnaire response editable? | **No, only its status.** The update spec carries only `status` (`completed` or `entered_in_error`). A PUT with changed answers returns 200 and changes nothing. Marking it entered in error also marks its Observations. That can be done only within **120 minutes** of submission (`QUESTIONNAIRE_ERRORED_TIME_LIMIT_MINUTES`; a superuser has no limit), and it is final: reverting returns 403, even for a superuser. | `questionnaire_response/spec.py:51-54`; `api/viewsets/questionnaire_response.py:70-96, 99-111`; `config/settings/config.py:339-340`; live check |
+| **Server drafts** (found on the way) | A **FormSubmission** resource holds server-side drafts: `draft`, then `submitted` (no way back), or `entered_in_error`. The V2 fill screen saves them (`useSaveServerDraft.ts`). So drafts are no longer only in the browser. | `api/viewsets/form_submission.py:66-77`; care_fe `QuestionnaireV2/fill/draft/` |
+| **Standard §4:** do lower organisations see what higher ones own? | **No. Visibility runs upward, not downward.** A questionnaire owned by an organisation is listed for members of that organisation **and of its ancestors**. A department member saw the unit's questionnaire. A unit member did **not** see the department's: it's absent from the list, and a direct GET returns 403. **Saved answer templates don't inherit at all:** only exact members of the named organisation (or the named users, or the creator) see them, in either direction. | `security/authorization/questionnaire.py:88-108`; `models/questionnaire.py:98-119` (cache = owner plus its parents); `api/viewsets/questionnaire_response_template.py:115-126`; live check with a dept → team pair |
+| **R16:** several identifiers of one type? | **No. One value per patient per identifier type.** Setting a second UHID through `update_identifier` **overwrites** the first (UH-0001 became UH-0002). Patient update also looks up one row per type. The table has no unique constraint, so supporting several values is a backend change, not a migration fight. | `api/viewsets/patient.py:403-440` (`.first()`, then overwrite), `:173`; `models/patient.py:170-176`; live check |
+| **R12, standard §7:** how are report templates written and rendered? | **Jinja2 HTML, stored in the database, rendered to PDF by WeasyPrint.** A `Template` row (facility, slug, `template_type` such as `discharge_summary`, `context` such as `encounter_base`, `template_data` as text) is edited in care_fe's template builder (`/facility/<id>/template`). Generating a report queues a Celery task, which renders it in a locked-down Jinja sandbox, sanitises the HTML, and saves a PDF as a file upload. External images are blocked unless allowlisted (the fixture's GitHub logo was refused). Report types: discharge summary, patient summary, encounter report and account report. Questionnaire answers are read by slug (`encounter.questionnaire_responses.filter(slug=…)`). The `care-report-templates` skill documents every context field. **This is separate from the Typst print of questionnaire responses** (§2.2). | `models/report/template.py`; `reports/report_types.py`; `reports/renderer/template_engine.py:23`; `generators/weasyprint_generator.py`; `api/viewsets/report/report_upload.py:103-160`; live check: the fixture "Treatment Summary" rendered as a PDF |
+| **R1:** apply a whole questionnaire's answers from a saved template? | **No, nowhere in the UI.** care_fe reads only `template_data.medication_request` and `activity_definition`, inside the medication and service-request questions. Nothing reads `template_data.questionnaire`. The V2 fill screen has per-question **text snippets** (`question.templates`, `TemplatePicker`) and a **"Copy last"** button, but no template picker. | `ManageResponseTemplatesSheet.tsx:426-427`; `QuestionnaireV2/form/engine/inputs/insertableTemplates.ts`; the fill screen, seen live |
+
+**Consequences for the plan:**
+- **Standard §4's five levels don't map directly.** A unit can't inherit department questionnaires or templates, so
+  either the compiler publishes each level's material to every organisation below it, or users are made members of
+  each ancestor, or we propose downward inheritance upstream. Decide in phase 3b.
+- **R2 is partly there:** care_fe `93042d242` (#17419, 30 Nov 2026) added **"Copy last"**, which copies one form's
+  answers from its last response. "Repeat the last prescription" and the confirm-each-field safety rule are still
+  missing.
+- **R16:** an old UHID needs its own "previous UHID" type today. Several values per type, and merges, are backend
+  proposals.
 
 ## 7. Carrying over from this repo
 
@@ -330,7 +368,8 @@ The note template standard covers the surrounding model ([note-template-standard
   scoped to users and departments (`care/emr/resources/questionnaire_response_template/spec.py:50-68`).
 - The UI applies them **only inside the medication and service-request questions**
   (`care_fe/src/components/Questionnaire/ManageResponseTemplatesSheet.tsx`, `MedicationRequestQuestion.tsx`).
-- No "apply a whole-note template" exists in the new form-filling screens (`QuestionnaireV2/fill`).
+- No "apply a whole-note template" exists in the new form-filling screens (`QuestionnaireV2/fill`). **Verified on
+  4 Dec 2026** (§6.1): nothing in care_fe reads `template_data.questionnaire`.
 
 **To work out:**
 1. **Model.** A condition template as a fourth artefact owned by a level (hospital, department, unit, OPD or doctor),
@@ -361,7 +400,9 @@ The note template standard covers the surrounding model ([note-template-standard
 - An "add from history" picker (`HistoricalRecordSelector`) in the medication, diagnosis, symptom and medication
   statement questions. It copies selected past records into the new note (`MedicationRequestQuestion.tsx:760`).
 - No single "repeat the last prescription" action.
-- No carry-forward of a whole previous note.
+- **"Copy last"** on the fill screen (care_fe #17419, 30 Nov 2026) copies one form's answers from its last
+  response, including one from an earlier encounter. There's no carry-forward of a whole multi-form note, and copied
+  fields aren't marked for confirmation.
 
 **To work out:**
 1. **Repeat last prescription:** one action that copies every active order from the last visit, for the doctor to
@@ -497,7 +538,8 @@ a pile of forms.
   (`care/emr/models`). Screens read these directly instead of re-reading old forms.
 - Trend charts (`ObservationChart`, the `plots.json` groups) and a results grid (`ObservationHistoryMatrix`).
 - Encounter overview, tabs and widgets, and saved questionnaire responses by encounter.
-- Discharge summary and patient summary reports (`care/emr/reports`).
+- Discharge summary and patient summary reports (`care/emr/reports`): Jinja2 HTML templates stored per facility,
+  rendered to PDF by WeasyPrint in Celery (verified on 4 Dec 2026, §6.1).
 - `care_analytics_sql`, metabase queries over CARE's database.
 
 **To work out:**
@@ -697,8 +739,9 @@ extra.**
 
 **To work out:**
 1. **Configuration.** Set up an identifier type for each: UHID, ABHA number (with its format check), ABHA address,
-   and, if the HMIS sends them, EHS (Employee Health Services), CGHS, PM-JAY and ESIC. Check whether a patient can hold
-   **several UHIDs** under one type, or whether old UHIDs need their own "previous UHID" type.
+   and, if the HMIS sends them, EHS (Employee Health Services), CGHS, PM-JAY and ESIC. **Checked on 4 Dec 2026** (§6.1): a
+   patient holds **one value per type**, and setting another overwrites it. Old UHIDs need their own "previous UHID"
+   type until several values per type are supported.
 2. **Merges.** When the HMIS merges two UHIDs, CARE must merge the two patients' clinical records too:
    - every encounter, note, Observation, medication and track (R14) moves to the surviving patient;
    - the old UHID stays searchable as an alias;
@@ -853,7 +896,8 @@ colleagues can tell **older from newer**. This extends R7. The detailed FHIR sha
 - **Once submitted, a questionnaire response appears to accept only a status change** (completed or entered in
   error; `questionnaire_response/spec.py:51-54`). Marking it entered in error **also marks its Observations as
   entered in error** (`api/viewsets/questionnaire_response.py:99-110`). So saved answers are already effectively
-  immutable. **Verify this in a running CARE.**
+  immutable. **Verified on 4 Dec 2026** (§6.1): answers can't be edited; "entered in error" is allowed only within
+  120 minutes and can't be undone.
 - Responses carry a `revision`, and questionnaires have versions (`models/questionnaire.py`). All records carry a
   `history` field (`models/base.py:9`).
 - **There is no draft, signing, co-signing or addendum.**
