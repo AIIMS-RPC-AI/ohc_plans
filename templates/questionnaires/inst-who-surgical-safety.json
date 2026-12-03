@@ -1,0 +1,279 @@
+{
+  "slug": "inst-who-surgical-safety",
+  "title": "WHO Surgical Safety Checklist",
+  "description": "Adapted from the WHO Surgical Safety Checklist (2009). Check WHO's reuse terms before publishing outside the institute.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "3098df71-5830-5398-b976-23ed0bf820a9",
+      "link_id": "sign_in",
+      "text": "Sign in (before induction of anaesthesia)",
+      "type": "group",
+      "questions": [
+        {
+          "id": "12094934-50a0-5287-9a7b-256d61420c25",
+          "link_id": "si_identity",
+          "text": "Patient has confirmed identity, site, procedure and consent",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "6b9310d9-1193-5f66-a38b-5be19c95168a",
+          "link_id": "si_site_marked",
+          "text": "Site marked",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "70a972cd-711c-53e8-a5fb-7de80c1fd267",
+          "link_id": "si_anaesthesia_check",
+          "text": "Anaesthesia safety check completed",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "a961535d-08f7-5e1b-9e40-b8950cedfc9a",
+          "link_id": "si_oximeter",
+          "text": "Pulse oximeter on patient and functioning",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "e64732df-2b7d-586b-b806-f633ac76d295",
+          "link_id": "si_allergy",
+          "text": "Known allergy",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "No"
+            },
+            {
+              "value": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "6bc5bdb1-78ad-58e8-b581-a6c71c2966ce",
+          "link_id": "si_airway",
+          "text": "Difficult airway or aspiration risk",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "No"
+            },
+            {
+              "value": "Yes, equipment and assistance available"
+            }
+          ]
+        },
+        {
+          "id": "bfa5157b-e135-50f3-b6d0-ca6a7e1add37",
+          "link_id": "si_blood_loss",
+          "text": "Risk of >500 ml blood loss (7 ml/kg in children)",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "No"
+            },
+            {
+              "value": "Yes, two IVs / central access and fluids planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "897bf81b-8820-571c-b089-277ff30cb1c6",
+      "link_id": "time_out",
+      "text": "Time out (before skin incision)",
+      "type": "group",
+      "questions": [
+        {
+          "id": "e19eee4d-2b40-5a34-ba6f-7ef167419ad5",
+          "link_id": "to_team",
+          "text": "All team members introduced by name and role",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "8be2ffd8-31ed-5a43-b900-32220e01e9b3",
+          "link_id": "to_confirm",
+          "text": "Patient, site and procedure confirmed",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "a5d4b03a-f739-53bd-a77c-0ecac461ee58",
+          "link_id": "to_antibiotic",
+          "text": "Antibiotic prophylaxis given within the last 60 minutes",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "76191126-8523-50ff-b88c-6c880db234a3",
+          "link_id": "to_critical_events",
+          "text": "Anticipated critical events (surgeon, anaesthetist, nursing)",
+          "type": "text"
+        },
+        {
+          "id": "c3bfb35f-2601-57e8-a9a0-049bdbf642d4",
+          "link_id": "to_imaging",
+          "text": "Essential imaging displayed",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "da6ef644-1d85-5827-9092-9db5020f5407",
+      "link_id": "sign_out",
+      "text": "Sign out (before patient leaves the operating room)",
+      "type": "group",
+      "questions": [
+        {
+          "id": "62b76d18-2ace-5d3e-9d0a-dc7971217dc3",
+          "link_id": "so_procedure",
+          "text": "Name of the procedure recorded",
+          "type": "string"
+        },
+        {
+          "id": "fd432a1f-bafc-54a6-a013-aa0d4763925b",
+          "link_id": "so_counts",
+          "text": "Instrument, sponge and needle counts correct",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "4f3507e7-8bc4-5e3d-ad59-310751c10e24",
+          "link_id": "so_specimen",
+          "text": "Specimen labelled (including patient name)",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Yes"
+            },
+            {
+              "value": "No"
+            },
+            {
+              "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "c8ae802a-47a5-57fd-b43e-fc8a40516323",
+          "link_id": "so_equipment",
+          "text": "Equipment problems to be addressed",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "No"
+            },
+            {
+              "value": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "2ce769db-3341-55c8-aa0c-fc8ea4cce28e",
+          "link_id": "so_recovery",
+          "text": "Key concerns for recovery and management",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

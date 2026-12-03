@@ -1,0 +1,247 @@
+{
+  "slug": "inst-phq-9",
+  "title": "PHQ-9 (depression)",
+  "description": "Over the last 2 weeks. Public domain (Pfizer). 0-4 minimal, 5-9 mild, 10-14 moderate, 15-19 moderately severe, 20-27 severe.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "b888e13d-bc3f-5faa-aa21-de7425144d68",
+      "link_id": "phq9_1",
+      "text": "Little interest or pleasure in doing things",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "568aef46-a933-5e23-a99b-65391cb4af50",
+      "link_id": "phq9_2",
+      "text": "Feeling down, depressed, or hopeless",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "412cf031-364e-5be4-95f4-dc6928c25ad2",
+      "link_id": "phq9_3",
+      "text": "Trouble falling or staying asleep, or sleeping too much",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "91e67f2b-b3c6-5351-8e10-110e2e52dddb",
+      "link_id": "phq9_4",
+      "text": "Feeling tired or having little energy",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "928a9e7b-8c9a-5829-9028-5f90d67fe749",
+      "link_id": "phq9_5",
+      "text": "Poor appetite or overeating",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "733b758e-2ebb-54e8-bc8b-98dc50592750",
+      "link_id": "phq9_6",
+      "text": "Feeling bad about yourself, or that you are a failure or have let yourself or your family down",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "eff49751-59a8-5afc-84a8-e78516175da4",
+      "link_id": "phq9_7",
+      "text": "Trouble concentrating on things, such as reading the newspaper or watching television",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "4f3c804b-0dc2-569e-9557-bf94e6ff4e2b",
+      "link_id": "phq9_8",
+      "text": "Moving or speaking so slowly that other people could have noticed, or being so fidgety or restless that you have been moving around a lot more than usual",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "77b2d0a7-c841-57d3-8f3c-80bbba80336c",
+      "link_id": "phq9_9",
+      "text": "Thoughts that you would be better off dead, or of hurting yourself in some way",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "61580e71-999e-59a3-88e2-3031b84a6751",
+      "link_id": "phq9_total",
+      "text": "PHQ-9 total score",
+      "type": "integer",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "44261-6",
+        "display": "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]"
+      },
+      "is_observation": true,
+      "read_only": true,
+      "formula": "sum(phq9_1, phq9_2, phq9_3, phq9_4, phq9_5, phq9_6, phq9_7, phq9_8, phq9_9)"
+    }
+  ]
+}

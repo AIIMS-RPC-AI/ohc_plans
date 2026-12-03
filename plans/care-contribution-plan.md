@@ -342,6 +342,45 @@ the Keycloak session. A forged callback is refused.
 - Whether to propose `loginProviders` and `publicRoutes` upstream.
 - The old local client `care-localhost-4000` still exists in the local realm; delete it once nothing uses it.
 
+### 6.4 Institute-wide questionnaires, built and filled (4 Dec 2026)
+
+**The pack.** `scripts/questionnaires.py` generates CARE questionnaire JSON into `templates/questionnaires/`
+(importable in the builder) and, with `--load`, creates or updates them through the API. Question ids are
+`uuid5(slug:link_id)`, so a reload updates in place (CARE keeps the old version as a revision). Slugs use hyphens.
+
+| Slug | Owner | What it exercises |
+| --- | --- | --- |
+| `gen-opd-consultation` | facility (institute-wide) | symptom, allergy, medication statement, diagnosis and prescription (structured); 9 LOINC/UCUM vitals with a calculated BMI; multi-select choices; text snippets; date |
+| `gen-ipd-admission-note` | facility | required choices, personal history, provisional diagnosis, medications started |
+| `gen-ipd-progress-note` | facility | dateTime, intake/output observations, conditional field (`enable_when` on a boolean) |
+| `gen-ipd-discharge-note` | facility | final diagnosis, procedures, discharge medications |
+| `inst-phq-9`, `inst-gad-7`, `inst-gcs` | facility | scored instruments (R5): labelled options, LOINC total, `formula` |
+| `inst-who-surgical-safety` | facility | checklist (R6) in three phases. Check WHO's reuse terms before publishing outside the institute |
+| `eye-iop` | Eye Centre department | per-eye IOP LOINC `79892-6` / `79893-4`, `mm[Hg]`, measurement time, method |
+
+No orders: investigations are free text ("orders are placed in the HMIS").
+
+**Filled live, as the SSO user `demo.eye.doctor`,** on a synthetic OPD encounter in the Eye Centre:
+- GCS: labels shown, the total computed to 12, and saved.
+- OPD note: 10 coded Observations (LOINC, UCUM, BMI 22.9), a SNOMED diagnosis (confirmed, encounter
+  diagnosis), and a prescription (paracetamol 1-1-1, 5 days, active). The diagnosis and vitals appear on the
+  encounter overview.
+- The builder (`/admin/questionnaires/<id>/edit`) opens the pack and shows the new formula field.
+
+**Core changes this needed (care and care_fe `vg/core`, uncommitted):**
+- `AnswerOption.display` is now stored. It used to be dropped, so scored items showed "4" instead of "Spontaneous".
+- Calculated questions: `formula` existed in the schema but nothing evaluated it. care_fe now evaluates it with a
+  safe parser (no `eval`): `+ - * /`, parentheses, `sum/min/max/round`, references by `link_id`. It renders
+  read-only, and the builder validates it. **The server does not recompute scores.**
+- Copy-last (R2) now opens a review dialog: each field ticked, untick to skip, then apply. Plugin groups are
+  copied too (they were skipped).
+- Styling: a group's layout is `styling_metadata.containerClasses` as a string (for example
+  `"grid sm:grid-cols-4"`), restricted to an allowlist of layout utilities.
+
+**Already in CARE (found while filling):** per-field text snippets with `/` and "Insert template" (part of R9's
+macros); Indian frequency notation (1-0-1, 1-1-1, SOS) on prescriptions; diagnosis verification
+(confirmed, provisional, differential) and severity (part of R21).
+
 ### 6.3 From the Codex and sol reviews (4 Dec 2026), to verify
 
 Reported in `plans/carbon-suggestion.md` and `../sol-suggestons.md`. Not yet checked here unless marked.

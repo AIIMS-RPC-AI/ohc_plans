@@ -1,0 +1,428 @@
+{
+  "slug": "gen-opd-consultation",
+  "title": "OPD consultation (general)",
+  "description": "Institute-wide OPD note: history, vitals, examination, diagnosis, prescription and advice.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "0203f0ae-0165-58d1-87ec-3f8a4a2e13aa",
+      "link_id": "complaints",
+      "text": "Chief complaints",
+      "type": "structured",
+      "structured_type": "symptom"
+    },
+    {
+      "id": "cd339c7d-2670-598e-99bb-d14929bfb344",
+      "link_id": "hpi",
+      "text": "History of present illness",
+      "type": "text"
+    },
+    {
+      "id": "bb75a408-0ae3-5674-b509-54a22433e58b",
+      "link_id": "past_history",
+      "text": "Past history",
+      "type": "group",
+      "questions": [
+        {
+          "id": "2fcace89-ff8c-5435-acce-c7090b3e1d1d",
+          "link_id": "past_conditions",
+          "text": "Known conditions",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Diabetes mellitus"
+            },
+            {
+              "value": "Hypertension"
+            },
+            {
+              "value": "Coronary artery disease"
+            },
+            {
+              "value": "Asthma / COPD"
+            },
+            {
+              "value": "Tuberculosis"
+            },
+            {
+              "value": "Thyroid disease"
+            },
+            {
+              "value": "Epilepsy"
+            },
+            {
+              "value": "Chronic kidney disease"
+            },
+            {
+              "value": "None"
+            }
+          ],
+          "repeats": true
+        },
+        {
+          "id": "f331c25a-4736-58c9-9b60-f5732472b4a4",
+          "link_id": "past_other",
+          "text": "Other past history / surgeries",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "3d07dd5d-c2e8-54d9-9dfe-593add9a6240",
+      "link_id": "allergies",
+      "text": "Allergies",
+      "type": "structured",
+      "structured_type": "allergy_intolerance"
+    },
+    {
+      "id": "342e9157-e255-5d4b-8726-a140bfa777e8",
+      "link_id": "current_meds",
+      "text": "Current medications",
+      "type": "structured",
+      "structured_type": "medication_statement"
+    },
+    {
+      "id": "332fcfa2-e5a2-5663-b66a-8bf0730db0c1",
+      "link_id": "vitals",
+      "text": "Vitals",
+      "type": "group",
+      "questions": [
+        {
+          "id": "c6ae054d-2e7b-57fe-a52a-c29ba889816a",
+          "link_id": "pulse",
+          "text": "Pulse",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8867-4",
+            "display": "Heart rate"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "/min",
+            "display": "/min"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "9758d007-ae53-5379-85d9-4e25744a60d8",
+          "link_id": "sbp",
+          "text": "Systolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6",
+            "display": "Systolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "87b5adb0-a752-5d10-83ca-bebeab32d998",
+          "link_id": "dbp",
+          "text": "Diastolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4",
+            "display": "Diastolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "83e2c920-4851-5b76-9481-a4461dd4315c",
+          "link_id": "rr",
+          "text": "Respiratory rate",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9279-1",
+            "display": "Respiratory rate"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "/min",
+            "display": "/min"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "a1d73775-c48a-51e3-abe5-e353b37799a5",
+          "link_id": "temp",
+          "text": "Temperature",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8310-5",
+            "display": "Body temperature"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel",
+            "display": "Cel"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "b2432b09-8a55-50b6-b933-8978425a539f",
+          "link_id": "spo2",
+          "text": "SpO2",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "59408-5",
+            "display": "Oxygen saturation by pulse oximetry"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "%",
+            "display": "%"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "9f08f0c4-57ef-5b05-be7d-f14293baf329",
+          "link_id": "weight",
+          "text": "Weight",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7",
+            "display": "Body weight"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "kg",
+            "display": "kg"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "b0789828-c909-5149-8552-d03c7c4a2ee9",
+          "link_id": "height",
+          "text": "Height",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8302-2",
+            "display": "Body height"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "cm",
+            "display": "cm"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "14b278e4-6292-5769-abe7-4ff367b1f8f4",
+          "link_id": "bmi",
+          "text": "BMI (calculated)",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "39156-5",
+            "display": "Body mass index"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2",
+            "display": "kg/m2"
+          },
+          "is_observation": true,
+          "formula": "round(weight / ((height / 100) * (height / 100)) * 10) / 10",
+          "read_only": true
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-4"
+      }
+    },
+    {
+      "id": "eefc91ef-7a59-5b23-9463-9153e2e12fa0",
+      "link_id": "general_exam",
+      "text": "General examination",
+      "type": "group",
+      "questions": [
+        {
+          "id": "e5147283-2355-5887-853a-269a15feeb80",
+          "link_id": "ge_findings",
+          "text": "Findings",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Pallor"
+            },
+            {
+              "value": "Icterus"
+            },
+            {
+              "value": "Cyanosis"
+            },
+            {
+              "value": "Clubbing"
+            },
+            {
+              "value": "Lymphadenopathy"
+            },
+            {
+              "value": "Pedal oedema"
+            },
+            {
+              "value": "None"
+            }
+          ],
+          "repeats": true
+        },
+        {
+          "id": "073abc84-7046-556d-bb37-7cd854e9fe30",
+          "link_id": "ge_notes",
+          "text": "Notes",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "406452ec-060f-5e75-ac4e-b5d7b643afd9",
+      "link_id": "systemic_exam",
+      "text": "Systemic examination",
+      "type": "group",
+      "questions": [
+        {
+          "id": "ad399de0-27c3-59cc-b7c1-d0842359b09a",
+          "link_id": "cvs",
+          "text": "Cardiovascular",
+          "type": "text",
+          "templates": [
+            {
+              "name": "Normal",
+              "content": "S1 S2 heard, no murmur."
+            }
+          ]
+        },
+        {
+          "id": "8c5b9d23-98bf-5636-9838-0f3121624888",
+          "link_id": "rs",
+          "text": "Respiratory",
+          "type": "text",
+          "templates": [
+            {
+              "name": "Normal",
+              "content": "Bilateral air entry equal, no added sounds."
+            }
+          ]
+        },
+        {
+          "id": "aa164c6f-ab5b-5089-b584-afdc0fd80d5a",
+          "link_id": "abd",
+          "text": "Abdomen",
+          "type": "text",
+          "templates": [
+            {
+              "name": "Normal",
+              "content": "Soft, non-tender, no organomegaly."
+            }
+          ]
+        },
+        {
+          "id": "267cca62-a856-583d-bf1e-0c0858fcb6c1",
+          "link_id": "cns",
+          "text": "Central nervous system",
+          "type": "text",
+          "templates": [
+            {
+              "name": "Normal",
+              "content": "Conscious, oriented, no focal deficit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dc2dab8a-f9d8-5fdd-b2d0-f9ed477a2415",
+      "link_id": "diagnosis",
+      "text": "Diagnosis",
+      "type": "structured",
+      "structured_type": "diagnosis"
+    },
+    {
+      "id": "73367892-5572-5d59-95f9-7152e61b0ad1",
+      "link_id": "prescription",
+      "text": "Prescription",
+      "type": "structured",
+      "structured_type": "medication_request"
+    },
+    {
+      "id": "091f964d-0d5e-56ee-ae8f-ccb43bbc727a",
+      "link_id": "investigations",
+      "text": "Investigations advised",
+      "type": "text",
+      "description": "Free text. Orders are placed in the HMIS."
+    },
+    {
+      "id": "f3445e51-bb54-55d2-bc7f-5a95e96affdf",
+      "link_id": "advice",
+      "text": "Advice",
+      "type": "text",
+      "templates": [
+        {
+          "name": "Diet",
+          "content": "Low salt, low fat diet. Regular meals."
+        },
+        {
+          "name": "Return if",
+          "content": "Return immediately if symptoms worsen, high fever, breathlessness or chest pain."
+        }
+      ]
+    },
+    {
+      "id": "0054ee28-93f7-56ff-b5fc-731c9b3c767b",
+      "link_id": "follow_up",
+      "text": "Follow-up",
+      "type": "group",
+      "questions": [
+        {
+          "id": "75b88248-0f02-5ed9-aebe-34804a1b8909",
+          "link_id": "follow_up_in",
+          "text": "Review after",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "3 days"
+            },
+            {
+              "value": "1 week"
+            },
+            {
+              "value": "2 weeks"
+            },
+            {
+              "value": "1 month"
+            },
+            {
+              "value": "3 months"
+            },
+            {
+              "value": "As needed"
+            }
+          ]
+        },
+        {
+          "id": "28d3fc48-5a1d-5d3b-be20-cd896639abe0",
+          "link_id": "follow_up_date",
+          "text": "Review date",
+          "type": "date"
+        }
+      ]
+    }
+  ]
+}

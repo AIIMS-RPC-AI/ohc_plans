@@ -1,0 +1,109 @@
+{
+  "slug": "inst-gcs",
+  "title": "Glasgow Coma Scale",
+  "description": "Record the best response. Total 3-15.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "87b7adb5-2368-57fc-9f53-4708536a0108",
+      "link_id": "gcs_eye",
+      "text": "Eye opening",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "4",
+          "display": "Spontaneous"
+        },
+        {
+          "value": "3",
+          "display": "To sound"
+        },
+        {
+          "value": "2",
+          "display": "To pressure"
+        },
+        {
+          "value": "1",
+          "display": "None"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "e452d6b5-d892-5c43-adde-3df727fe4174",
+      "link_id": "gcs_verbal",
+      "text": "Verbal response",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "5",
+          "display": "Oriented"
+        },
+        {
+          "value": "4",
+          "display": "Confused"
+        },
+        {
+          "value": "3",
+          "display": "Words"
+        },
+        {
+          "value": "2",
+          "display": "Sounds"
+        },
+        {
+          "value": "1",
+          "display": "None"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "242c9423-b958-557a-9722-079e7e167f28",
+      "link_id": "gcs_motor",
+      "text": "Motor response",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "6",
+          "display": "Obeys commands"
+        },
+        {
+          "value": "5",
+          "display": "Localising"
+        },
+        {
+          "value": "4",
+          "display": "Normal flexion"
+        },
+        {
+          "value": "3",
+          "display": "Abnormal flexion"
+        },
+        {
+          "value": "2",
+          "display": "Extension"
+        },
+        {
+          "value": "1",
+          "display": "None"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "a8993d22-6cc9-5e78-b3fa-b02f26dad3fd",
+      "link_id": "gcs_total",
+      "text": "GCS total",
+      "type": "integer",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "9269-2",
+        "display": "Glasgow coma score total"
+      },
+      "is_observation": true,
+      "read_only": true,
+      "formula": "gcs_eye + gcs_verbal + gcs_motor"
+    }
+  ]
+}

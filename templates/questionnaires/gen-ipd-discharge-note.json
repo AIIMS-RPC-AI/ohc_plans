@@ -1,0 +1,72 @@
+{
+  "slug": "gen-ipd-discharge-note",
+  "title": "Discharge note (general)",
+  "description": "Clinical content of the discharge summary; the summary itself prints from a report template.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "917db325-5790-50c4-9e23-f818ddead161",
+      "link_id": "final_diagnosis",
+      "text": "Final diagnosis",
+      "type": "structured",
+      "structured_type": "diagnosis"
+    },
+    {
+      "id": "b8f0160f-9080-5782-9270-630ee46d3640",
+      "link_id": "procedures",
+      "text": "Procedures done",
+      "type": "structured",
+      "structured_type": "procedure"
+    },
+    {
+      "id": "e14d30ed-b2fd-5ae4-8e47-d0516387510e",
+      "link_id": "course",
+      "text": "Course in hospital",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "137f8100-31e1-579c-afd7-2c40d41f4f5e",
+      "link_id": "condition",
+      "text": "Condition at discharge",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Improved"
+        },
+        {
+          "value": "Same"
+        },
+        {
+          "value": "Worse"
+        },
+        {
+          "value": "Left against medical advice"
+        },
+        {
+          "value": "Referred"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "55caebbb-a166-5d49-a712-5dc4b79fb516",
+      "link_id": "discharge_rx",
+      "text": "Discharge medications",
+      "type": "structured",
+      "structured_type": "medication_request"
+    },
+    {
+      "id": "091fbef5-0642-5f8c-adc8-ef6a60997dcd",
+      "link_id": "advice",
+      "text": "Advice on discharge",
+      "type": "text"
+    },
+    {
+      "id": "ed3156d9-754b-52c7-86c6-2b6648c090fb",
+      "link_id": "follow_up_date",
+      "text": "Follow-up date",
+      "type": "date"
+    }
+  ]
+}

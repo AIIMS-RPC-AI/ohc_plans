@@ -1,0 +1,275 @@
+{
+  "slug": "gen-ipd-progress-note",
+  "title": "IPD daily progress note (SOAP)",
+  "description": "Institute-wide daily ward round note.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "9e1f1a28-f82d-51a1-ae6e-b6ebf7dd1c2a",
+      "link_id": "round_time",
+      "text": "Round date and time",
+      "type": "dateTime",
+      "required": true
+    },
+    {
+      "id": "d563a70d-1533-5952-8072-8e0a2980d232",
+      "link_id": "round_type",
+      "text": "Round",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Morning"
+        },
+        {
+          "value": "Evening"
+        },
+        {
+          "value": "Night"
+        },
+        {
+          "value": "Consultant round"
+        }
+      ]
+    },
+    {
+      "id": "bd06d6de-acae-5794-971b-7352f862f5bb",
+      "link_id": "subjective",
+      "text": "Subjective",
+      "type": "text"
+    },
+    {
+      "id": "270a1833-8f04-5ed4-a37a-9bf4bd43d945",
+      "link_id": "vitals",
+      "text": "Vitals",
+      "type": "group",
+      "questions": [
+        {
+          "id": "6664e0e6-38b8-5460-bc9f-6990f26834a2",
+          "link_id": "pulse",
+          "text": "Pulse",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8867-4",
+            "display": "Heart rate"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "/min",
+            "display": "/min"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "79832b8d-2f00-54b9-bdba-33759f6bb21c",
+          "link_id": "sbp",
+          "text": "Systolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6",
+            "display": "Systolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "19f78629-e4ce-5e21-bd7c-1be71556b2dd",
+          "link_id": "dbp",
+          "text": "Diastolic BP",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4",
+            "display": "Diastolic blood pressure"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]",
+            "display": "mm[Hg]"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "0e96bbe0-9e50-57c6-a289-3ca43f93d627",
+          "link_id": "rr",
+          "text": "Respiratory rate",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9279-1",
+            "display": "Respiratory rate"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "/min",
+            "display": "/min"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "a2c25390-4978-5bb0-8748-21e79f546254",
+          "link_id": "temp",
+          "text": "Temperature",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8310-5",
+            "display": "Body temperature"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel",
+            "display": "Cel"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "df7a56e7-2753-582b-9a04-04110e27f9d9",
+          "link_id": "spo2",
+          "text": "SpO2",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "59408-5",
+            "display": "Oxygen saturation by pulse oximetry"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "%",
+            "display": "%"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "2d3a9051-bad1-5bce-8461-1bcd257a6046",
+          "link_id": "weight",
+          "text": "Weight",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7",
+            "display": "Body weight"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "kg",
+            "display": "kg"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "88903047-7b5f-5186-847e-02671583e4c1",
+          "link_id": "height",
+          "text": "Height",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8302-2",
+            "display": "Body height"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "cm",
+            "display": "cm"
+          },
+          "is_observation": true
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-4"
+      }
+    },
+    {
+      "id": "6f8405a5-c9fe-5cfe-af7d-b7afbe33e8fe",
+      "link_id": "fluids",
+      "text": "Intake and output (last 24 h)",
+      "type": "group",
+      "questions": [
+        {
+          "id": "4b712f0a-ff92-578a-8829-5fd001516fca",
+          "link_id": "intake",
+          "text": "Total intake",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9108-2",
+            "display": "Fluid intake total 24 hour"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mL",
+            "display": "mL"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "05d4e119-15e9-513b-9835-96ec26bc502e",
+          "link_id": "output",
+          "text": "Urine output",
+          "type": "integer",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9187-6",
+            "display": "Urine output"
+          },
+          "unit": {
+            "system": "http://unitsofmeasure.org",
+            "code": "mL",
+            "display": "mL"
+          },
+          "is_observation": true
+        }
+      ]
+    },
+    {
+      "id": "31603ca5-7185-528e-900e-221b2623f768",
+      "link_id": "objective",
+      "text": "Examination",
+      "type": "text"
+    },
+    {
+      "id": "ed85dfcf-92db-5519-8860-8858584c8aaa",
+      "link_id": "diagnosis",
+      "text": "Assessment",
+      "type": "structured",
+      "structured_type": "diagnosis"
+    },
+    {
+      "id": "5ec0c2ee-717e-586f-81c5-07c67d84a089",
+      "link_id": "rx",
+      "text": "Medication changes",
+      "type": "structured",
+      "structured_type": "medication_request"
+    },
+    {
+      "id": "343cb140-2f79-535e-b0b8-f9bd6bbd9f15",
+      "link_id": "plan",
+      "text": "Plan",
+      "type": "text"
+    },
+    {
+      "id": "e7297ded-253e-5db1-b12d-417e637a33e0",
+      "link_id": "discharge_planned",
+      "text": "Discharge planned",
+      "type": "boolean"
+    },
+    {
+      "id": "3e99c70d-bd24-56c5-b4e9-48f377ef3a02",
+      "link_id": "expected_discharge",
+      "text": "Expected discharge date",
+      "type": "date",
+      "enable_when": [
+        {
+          "question": "discharge_planned",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    }
+  ]
+}

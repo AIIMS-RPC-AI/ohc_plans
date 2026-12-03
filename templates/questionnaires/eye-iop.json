@@ -1,0 +1,74 @@
+{
+  "slug": "eye-iop",
+  "title": "Intraocular pressure (per eye)",
+  "description": "Eye-specific LOINC codes, so trends stay per eye.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "a2735716-df70-57db-82df-ddffbb012c29",
+      "link_id": "iop_od",
+      "text": "IOP right eye (OD)",
+      "type": "integer",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "79892-6",
+        "display": "Right eye Intraocular pressure"
+      },
+      "unit": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+      },
+      "is_observation": true,
+      "collect_time": true
+    },
+    {
+      "id": "59e5ce75-569f-574f-9128-8804691de9e0",
+      "link_id": "iop_os",
+      "text": "IOP left eye (OS)",
+      "type": "integer",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "79893-4",
+        "display": "Left eye Intraocular pressure"
+      },
+      "unit": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+      },
+      "is_observation": true,
+      "collect_time": true
+    },
+    {
+      "id": "c1f5eaa8-c768-58ea-a341-720fb98e52e2",
+      "link_id": "iop_method",
+      "text": "Method",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Goldmann applanation"
+        },
+        {
+          "value": "Non-contact (air puff)"
+        },
+        {
+          "value": "Rebound (iCare)"
+        },
+        {
+          "value": "Tonopen"
+        },
+        {
+          "value": "Perkins"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "19ef9d85-9946-5ca2-9f79-84d8899123c2",
+      "link_id": "iop_notes",
+      "text": "Notes (CCT, time since drops)",
+      "type": "string"
+    }
+  ]
+}
