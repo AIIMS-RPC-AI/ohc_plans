@@ -1,0 +1,190 @@
+{
+  "slug": "inst-mvpi-device-ae",
+  "title": "Medical device adverse event report (Materiovigilance)",
+  "description": "Internal capture of a medical device adverse event (MvPI MDAE form v1.2). Manufacturer-only sections are not included.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "1787abb3-525a-5faf-ad86-f1b33ffbf017",
+      "link_id": "note",
+      "text": "Internal capture only; the MDMC coordinator submits to MvPI (IPC). Patient identity comes from the CARE record.",
+      "type": "display"
+    },
+    {
+      "id": "23e1c2e2-d5b3-538f-a147-42dc580e23ae",
+      "link_id": "report_type",
+      "text": "Type of report",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Initial"
+        },
+        {
+          "value": "Follow up"
+        },
+        {
+          "value": "Final"
+        },
+        {
+          "value": "Trend"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "3659a610-64b2-52cb-af76-7c66b049d6ad",
+      "link_id": "reporter_name",
+      "text": "Reporter name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "545ba905-0865-5f08-8e6e-f097b4bf2c56",
+      "link_id": "device_name",
+      "text": "Device name, brand and model",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "e0356f3c-cbe9-56c9-8c6a-1c2891187270",
+      "link_id": "manufacturer",
+      "text": "Manufacturer name",
+      "type": "string"
+    },
+    {
+      "id": "9415ceed-1423-5c4b-9edc-5f0b732d9bda",
+      "link_id": "lot_no",
+      "text": "Lot / batch number",
+      "type": "string"
+    },
+    {
+      "id": "c430048b-52a6-5804-bd87-9608b405a0a5",
+      "link_id": "serial_no",
+      "text": "Serial number",
+      "type": "string"
+    },
+    {
+      "id": "42ebcd64-99ec-5d48-a37d-800c8e611b09",
+      "link_id": "event_date",
+      "text": "Date of event / near miss",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "f57a6cfb-6161-5609-b3f6-5c448d85386e",
+      "link_id": "event_type",
+      "text": "Type of event",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Adverse event"
+        },
+        {
+          "value": "Product problem (defect / malfunction)"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "7928c21c-638a-5634-9bb7-d0ce809c404a",
+      "link_id": "serious",
+      "text": "Serious event?",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "3e858674-3296-501d-90b1-8f67859d0d62",
+      "link_id": "seriousness_criteria",
+      "text": "Seriousness criteria",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Death"
+        },
+        {
+          "value": "Life-threatening"
+        },
+        {
+          "value": "Disability or permanent damage"
+        },
+        {
+          "value": "Hospitalisation (initial or prolonged)"
+        },
+        {
+          "value": "Congenital anomaly"
+        },
+        {
+          "value": "Intervention needed to prevent permanent impairment or damage"
+        },
+        {
+          "value": "Other medically important event"
+        }
+      ],
+      "repeats": true,
+      "enable_when": [
+        {
+          "question": "serious",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "f2ef9b5c-896a-5251-9d3a-cb410da01dfb",
+      "link_id": "description",
+      "text": "Description of the event",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "bef48779-cac0-5bd2-90c8-12cdfb9343ff",
+      "link_id": "outcome",
+      "text": "Patient outcome",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Death"
+        },
+        {
+          "value": "Recovered"
+        },
+        {
+          "value": "Not yet recovered"
+        },
+        {
+          "value": "Stable"
+        },
+        {
+          "value": "Others"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "250f196f-d3a6-5dfe-9bee-6264d8f67e58",
+      "link_id": "association",
+      "text": "Association between the device and the event",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Not related"
+        },
+        {
+          "value": "Possible"
+        },
+        {
+          "value": "Probable"
+        },
+        {
+          "value": "Related"
+        }
+      ]
+    },
+    {
+      "id": "f638eec9-6cca-56b2-8bac-50dc72114a79",
+      "link_id": "other_details",
+      "text": "Other details",
+      "type": "text"
+    }
+  ]
+}

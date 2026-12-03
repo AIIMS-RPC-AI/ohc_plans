@@ -29,6 +29,19 @@
           "required": true
         },
         {
+          "id": "f1d33c7a-e155-5ec1-9dd5-48c17fbdc816",
+          "link_id": "si_identity_details",
+          "text": "Patient has confirmed identity, site, procedure and consent \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "si_identity",
+              "operator": "equals",
+              "answer": "No"
+            }
+          ]
+        },
+        {
           "id": "6b9310d9-1193-5f66-a38b-5be19c95168a",
           "link_id": "si_site_marked",
           "text": "Site marked",
@@ -42,6 +55,19 @@
             },
             {
               "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "7680706d-bab4-587b-bca5-1d2a0ddf5d79",
+          "link_id": "si_site_marked_details",
+          "text": "Site marked \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "si_site_marked",
+              "operator": "equals",
+              "answer": "No"
             }
           ]
         },
@@ -63,6 +89,19 @@
           ]
         },
         {
+          "id": "c69e51c6-e75e-5c82-9b41-b3ed93716624",
+          "link_id": "si_anaesthesia_check_details",
+          "text": "Anaesthesia safety check completed \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "si_anaesthesia_check",
+              "operator": "equals",
+              "answer": "No"
+            }
+          ]
+        },
+        {
           "id": "a961535d-08f7-5e1b-9e40-b8950cedfc9a",
           "link_id": "si_oximeter",
           "text": "Pulse oximeter on patient and functioning",
@@ -76,6 +115,19 @@
             },
             {
               "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "6f7eb060-1e3f-5bc4-89a7-fe2c9f8c6448",
+          "link_id": "si_oximeter_details",
+          "text": "Pulse oximeter on patient and functioning \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "si_oximeter",
+              "operator": "equals",
+              "answer": "No"
             }
           ]
         },
@@ -94,6 +146,19 @@
           ]
         },
         {
+          "id": "a60021f9-66d7-5276-864f-eb7cf6e9438e",
+          "link_id": "si_allergy_details",
+          "text": "Known allergy \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "si_allergy",
+              "operator": "equals",
+              "answer": "Yes"
+            }
+          ]
+        },
+        {
           "id": "6bc5bdb1-78ad-58e8-b581-a6c71c2966ce",
           "link_id": "si_airway",
           "text": "Difficult airway or aspiration risk",
@@ -108,6 +173,19 @@
           ]
         },
         {
+          "id": "6cb66e76-0901-5961-b8f0-08102c060e89",
+          "link_id": "si_airway_details",
+          "text": "Difficult airway or aspiration risk \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "si_airway",
+              "operator": "equals",
+              "answer": "Yes, equipment and assistance available"
+            }
+          ]
+        },
+        {
           "id": "bfa5157b-e135-50f3-b6d0-ca6a7e1add37",
           "link_id": "si_blood_loss",
           "text": "Risk of >500 ml blood loss (7 ml/kg in children)",
@@ -118,6 +196,19 @@
             },
             {
               "value": "Yes, two IVs / central access and fluids planned"
+            }
+          ]
+        },
+        {
+          "id": "34ebf6fb-5c6d-5caa-9873-45b7f80175e7",
+          "link_id": "si_blood_loss_details",
+          "text": "Risk of >500 ml blood loss (7 ml/kg in children) \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "si_blood_loss",
+              "operator": "equals",
+              "answer": "Yes, two IVs / central access and fluids planned"
             }
           ]
         }
@@ -147,6 +238,19 @@
           ]
         },
         {
+          "id": "a789167a-257a-5957-a82a-640489561060",
+          "link_id": "to_team_details",
+          "text": "All team members introduced by name and role \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "to_team",
+              "operator": "equals",
+              "answer": "No"
+            }
+          ]
+        },
+        {
           "id": "8be2ffd8-31ed-5a43-b900-32220e01e9b3",
           "link_id": "to_confirm",
           "text": "Patient, site and procedure confirmed",
@@ -165,6 +269,19 @@
           "required": true
         },
         {
+          "id": "67b46cca-304a-5f06-9bd5-d207c9f71575",
+          "link_id": "to_confirm_details",
+          "text": "Patient, site and procedure confirmed \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "to_confirm",
+              "operator": "equals",
+              "answer": "No"
+            }
+          ]
+        },
+        {
           "id": "a5d4b03a-f739-53bd-a77c-0ecac461ee58",
           "link_id": "to_antibiotic",
           "text": "Antibiotic prophylaxis given within the last 60 minutes",
@@ -178,6 +295,19 @@
             },
             {
               "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "e98f54a7-63cf-5fdf-9cc3-525e40d3f835",
+          "link_id": "to_antibiotic_details",
+          "text": "Antibiotic prophylaxis given within the last 60 minutes \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "to_antibiotic",
+              "operator": "equals",
+              "answer": "No"
             }
           ]
         },
@@ -201,6 +331,19 @@
             },
             {
               "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "23dc5db5-44f9-564d-8ce8-95f0b4ccc072",
+          "link_id": "to_imaging_details",
+          "text": "Essential imaging displayed \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "to_imaging",
+              "operator": "equals",
+              "answer": "No"
             }
           ]
         }
@@ -237,6 +380,19 @@
           "required": true
         },
         {
+          "id": "4ce59aed-c18b-59d9-b5ee-94b77343d228",
+          "link_id": "so_counts_details",
+          "text": "Instrument, sponge and needle counts correct \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "so_counts",
+              "operator": "equals",
+              "answer": "No"
+            }
+          ]
+        },
+        {
           "id": "4f3507e7-8bc4-5e3d-ad59-310751c10e24",
           "link_id": "so_specimen",
           "text": "Specimen labelled (including patient name)",
@@ -254,6 +410,19 @@
           ]
         },
         {
+          "id": "467403e5-87d6-5c44-a6ad-e327c3a3c7be",
+          "link_id": "so_specimen_details",
+          "text": "Specimen labelled (including patient name) \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "so_specimen",
+              "operator": "equals",
+              "answer": "No"
+            }
+          ]
+        },
+        {
           "id": "c8ae802a-47a5-57fd-b43e-fc8a40516323",
           "link_id": "so_equipment",
           "text": "Equipment problems to be addressed",
@@ -264,6 +433,19 @@
             },
             {
               "value": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "ae2bea40-5f2f-576f-aaa3-99a3e99ac0c3",
+          "link_id": "so_equipment_details",
+          "text": "Equipment problems to be addressed \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "so_equipment",
+              "operator": "equals",
+              "answer": "Yes"
             }
           ]
         },

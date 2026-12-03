@@ -121,6 +121,30 @@
       "required": true
     },
     {
+      "id": "c9d025a0-4325-5376-8cce-e1a8b47a0b29",
+      "link_id": "fitness_details",
+      "text": "Fitness for surgery \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "fitness",
+          "operator": "equals",
+          "answer": "Fit with risk"
+        },
+        {
+          "question": "fitness",
+          "operator": "equals",
+          "answer": "Optimisation needed"
+        },
+        {
+          "question": "fitness",
+          "operator": "equals",
+          "answer": "Unfit"
+        }
+      ],
+      "enable_behavior": "any"
+    },
+    {
       "id": "0bc6a6c9-c711-5274-a2fe-4f318d4acfe0",
       "link_id": "asa",
       "text": "ASA class",

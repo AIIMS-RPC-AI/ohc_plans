@@ -6,7 +6,7 @@ Drugs given and orders are recorded in the HMIS, not here.
 """
 
 from questionnaires import (_q, choice, group, obs, scored, snippets, structured, vitals,
-                            past_history)
+                            past_history, with_details)
 
 GRID2 = {"containerClasses": "grid sm:grid-cols-2"}
 GRID4 = {"containerClasses": "grid sm:grid-cols-4"}
@@ -36,7 +36,8 @@ def pupils_block(s, prefix=""):
     for k, name in SIDES:
         qs += [
             _q(s, f"{p}pupil_{k}_size", f"{name} pupil size (mm)", "decimal"),
-            choice(s, f"{p}pupil_{k}_react", f"{name} pupil reaction", ["Brisk", "Sluggish", "Fixed"]),
+            *with_details(s, choice(s, f"{p}pupil_{k}_react", f"{name} pupil reaction", ["Brisk", "Sluggish", "Fixed"]),
+                          ["Sluggish", "Fixed"]),
         ]
     return group(s, f"{p}pupils", "Pupils", qs, styling_metadata=GRID2)
 
@@ -100,7 +101,9 @@ def ns_neuro_examination():
     for r in ("biceps", "triceps", "knee", "ankle"):
         for k, name in SIDES:
             reflexes.append(choice(s, f"reflex_{r}_{k}", f"{name} {r}", grades))
-    plantar = [choice(s, f"plantar_{k}", f"{name} plantar", ["Flexor", "Extensor", "Equivocal"]) for k, name in SIDES]
+    plantar = [q for k, name in SIDES
+               for q in with_details(s, choice(s, f"plantar_{k}", f"{name} plantar", ["Flexor", "Extensor", "Equivocal"]),
+                                     ["Extensor", "Equivocal"])]
     return {
         "slug": s, "owner": "neurosurgery",
         "title": "Neurological examination",
@@ -108,9 +111,9 @@ def ns_neuro_examination():
         "subject_type": "encounter",
         "questions": [
             group(s, "higher_functions", "Higher mental functions", [
-                choice(s, "orientation", "Orientation", ["Oriented to time, place and person", "Disoriented"], required=True),
-                choice(s, "memory", "Memory", NA),
-                choice(s, "attention", "Attention and concentration", NA),
+                *with_details(s, choice(s, "orientation", "Orientation", ["Oriented to time, place and person", "Disoriented"], required=True), ["Disoriented"]),
+                *with_details(s, choice(s, "memory", "Memory", NA), ["Abnormal"]),
+                *with_details(s, choice(s, "attention", "Attention and concentration", NA), ["Abnormal"]),
                 _q(s, "hmf_notes", "Notes", "text",
                    templates=snippets(("Normal", "Conscious, alert, oriented to time, place and person. Memory and attention intact."))),
             ], styling_metadata=GRID2),
@@ -121,7 +124,7 @@ def ns_neuro_examination():
             group(s, "cranial_nerves", "Cranial nerves", cranial,
                   styling_metadata={"containerClasses": "grid sm:grid-cols-3"}),
             group(s, "motor", "Motor system", [
-                choice(s, "tone", "Tone", ["Normal", "Hypotonia", "Spasticity", "Rigidity", "Mixed"]),
+                *with_details(s, choice(s, "tone", "Tone", ["Normal", "Hypotonia", "Spasticity", "Rigidity", "Mixed"]), ["Hypotonia", "Spasticity", "Rigidity", "Mixed"]),
                 group(s, "power", "Power (MRC grade)", [scored(s, f"power_{k}", n, mrc) for k, n in limbs], styling_metadata=GRID2),
                 _q(s, "motor_notes", "Bulk, fasciculations, notes", "text"),
             ]),
@@ -134,15 +137,15 @@ def ns_neuro_examination():
                 choice(s, "cerebellar_signs", "Findings", ["Finger-nose ataxia", "Dysdiadochokinesia", "Heel-shin ataxia", "Nystagmus", "Intention tremor", "None"], repeats=True),
                 _q(s, "cerebellar_notes", "Notes", "string"),
             ]),
-            choice(s, "gait", "Gait", ["Normal", "Spastic", "Ataxic", "Hemiparetic", "Antalgic", "Unable to walk"]),
+            *with_details(s, choice(s, "gait", "Gait", ["Normal", "Spastic", "Ataxic", "Hemiparetic", "Antalgic", "Unable to walk"]), ["Spastic", "Ataxic", "Hemiparetic", "Antalgic", "Unable to walk"]),
             group(s, "spine", "Spine examination", [
                 choice(s, "spine_findings", "Findings", ["Tenderness", "Deformity", "Paraspinal spasm", "Restricted movement", "Straight leg raise positive", "None"], repeats=True),
                 _q(s, "spine_notes", "Notes", "text",
                    templates=snippets(("Normal", "No spinal tenderness or deformity. Full range of movement."))),
             ]),
             group(s, "meningeal", "Meningeal signs", [
-                choice(s, "neck_stiffness", "Neck stiffness", ["Absent", "Present"]),
-                choice(s, "kernig", "Kernig sign", ["Negative", "Positive"]),
+                *with_details(s, choice(s, "neck_stiffness", "Neck stiffness", ["Absent", "Present"]), ["Present"]),
+                *with_details(s, choice(s, "kernig", "Kernig sign", ["Negative", "Positive"]), ["Positive"]),
             ], styling_metadata=GRID2),
         ],
     }
@@ -168,7 +171,7 @@ def ns_preop_assessment():
                 _q(s, "blood_arranged", "Blood arranged", "boolean"),
                 _q(s, "blood_units", "Units arranged", "integer", enable_when=when("blood_arranged", True)),
             ], styling_metadata=GRID2),
-            choice(s, "fitness", "Fitness for surgery", ["Fit", "Fit with risk", "Optimisation needed", "Unfit"], required=True),
+            *with_details(s, choice(s, "fitness", "Fitness for surgery", ["Fit", "Fit with risk", "Optimisation needed", "Unfit"], required=True), ["Fit with risk", "Optimisation needed", "Unfit"]),
             choice(s, "asa", "ASA class", ["I", "II", "III", "IV", "V", "VI"]),
             _q(s, "notes", "Notes", "text"),
         ],
@@ -188,17 +191,18 @@ def gen_pre_anaesthetic_checkup():
                 _q(s, "asa_emergency", "Emergency (E)", "boolean"),
             ], styling_metadata=GRID2),
             group(s, "airway", "Airway", [
-                choice(s, "mallampati", "Mallampati class", ["I", "II", "III", "IV"], required=True),
+                *with_details(s, choice(s, "mallampati", "Mallampati class", ["I", "II", "III", "IV"], required=True), ["III", "IV"]),
                 _q(s, "mouth_opening", "Mouth opening (cm)", "decimal"),
-                choice(s, "neck_movement", "Neck movement", ["Full", "Restricted"]),
-                choice(s, "dentition", "Dentition", ["Normal", "Loose teeth", "Dentures", "Missing teeth", "Prominent incisors"], repeats=True),
+                *with_details(s, choice(s, "neck_movement", "Neck movement", ["Full", "Restricted"]), ["Restricted"]),
+                *with_details(s, choice(s, "dentition", "Dentition", ["Normal", "Loose teeth", "Dentures", "Missing teeth", "Prominent incisors"], repeats=True),
+                              ["Loose teeth", "Dentures", "Missing teeth", "Prominent incisors"]),
             ], styling_metadata=GRID2),
             past_history(s),
             _q(s, "fasting", "Fasting status", "string", templates=snippets(("NPO", "Nil by mouth for 6 hours for solids, 2 hours for clear fluids."))),
             _q(s, "investigations", "Investigations reviewed", "text"),
             choice(s, "plan", "Anaesthesia plan", ["General anaesthesia", "Regional", "Monitored anaesthesia care", "Local"], required=True),
             _q(s, "risk_notes", "Risk notes", "text"),
-            choice(s, "fitness", "Fit for surgery", ["Fit", "Fit with risk", "Optimisation needed", "Unfit"], required=True),
+            *with_details(s, choice(s, "fitness", "Fit for surgery", ["Fit", "Fit with risk", "Optimisation needed", "Unfit"], required=True), ["Fit with risk", "Optimisation needed", "Unfit"]),
         ],
     }
 
@@ -240,11 +244,31 @@ def gen_anaesthesia_record():
             _q(s, "events", "Events and complications", "text",
                templates=snippets(("Uneventful", "Uneventful anaesthetic course. No haemodynamic instability."))),
             group(s, "emergence", "Reversal and extubation", [
-                choice(s, "reversal", "Reversal", ["Given", "Not required", "Not given"]),
-                choice(s, "extubation_status", "Extubation status", ["Extubated on table", "Kept intubated", "Not applicable"]),
+                *with_details(s, choice(s, "reversal", "Reversal", ["Given", "Not required", "Not given"]), ["Not given"]),
+                *with_details(s, choice(s, "extubation_status", "Extubation status", ["Extubated on table", "Kept intubated", "Not applicable"]), ["Kept intubated"]),
             ], styling_metadata=GRID2),
         ],
     }
+
+
+IMPLANT_NOTE = "Record each implant with serial/lot in the Implant record form and add the patient alert tag."
+
+
+def items_used_group(s):
+    """Repeating "Items used" list (one row per item). Also used by the eye operation note."""
+    return [
+        group(s, "items_used", "Items used", [
+            _q(s, "item_name", "Item / description", "string", required=True),
+            _q(s, "item_qty", "Quantity", "integer"),
+            _q(s, "item_size", "Size / specification", "string"),
+            _q(s, "item_maker", "Manufacturer / brand", "string"),
+            _q(s, "item_lot", "Lot / batch no.", "string"),
+            _q(s, "item_serial", "Serial no.", "string"),
+            _q(s, "item_implanted", "Implanted?", "boolean"),
+        ], repeats=True, styling_metadata=GRID2),
+        _q(s, "items_implant_note", IMPLANT_NOTE, "display"),
+    ]
+
 
 
 def ns_operation_note():
@@ -272,6 +296,9 @@ def ns_operation_note():
                 ("Brain relaxed", "Brain relaxed after CSF release."))),
             _q(s, "details", "Procedure details", "text"),
             _q(s, "implants", "Implants (type, size, lot)", "text"),
+            *items_used_group(s),
+            _q(s, "counts_correct", "Swab, patty/cottonoid, needle and instrument counts correct", "boolean", required=True),
+            _q(s, "counts_actions", "Counts \u2013 actions taken", "text", enable_when=when("counts_correct", False)),
             _q(s, "haemostasis", "Haemostasis", "text", templates=snippets(("Secured", "Meticulous haemostasis secured."))),
             _q(s, "drain", "Drain placed", "boolean"),
             _q(s, "drain_details", "Drain details", "string", enable_when=when("drain", True)),
@@ -308,14 +335,14 @@ def gen_recovery_pacu():
                 _q(s, "aldrete_total", "Aldrete total (10 = ready)", "integer", read_only=True, formula="sum(" + ", ".join(ids) + ")"),
             ]),
             _q(s, "pain_score", "Pain score (0-10)", "integer"),
-            _q(s, "ponv", "Post-operative nausea or vomiting", "boolean"),
+            *with_details(s, _q(s, "ponv", "Post-operative nausea or vomiting", "boolean"), [True]),
             group(s, "vitals_snapshot", "Vitals", [
                 obs(s, "pulse", "Pulse", "8867-4", "Heart rate", "/min", "integer"),
                 obs(s, "sbp", "Systolic BP", "8480-6", "Systolic blood pressure", "mm[Hg]", "integer"),
                 obs(s, "dbp", "Diastolic BP", "8462-4", "Diastolic blood pressure", "mm[Hg]", "integer"),
                 obs(s, "spo2", "SpO2", "59408-5", "Oxygen saturation by pulse oximetry", "%", "integer"),
             ], styling_metadata=GRID4),
-            _q(s, "discharge_criteria_met", "PACU discharge criteria met", "boolean", required=True),
+            *with_details(s, _q(s, "discharge_criteria_met", "PACU discharge criteria met", "boolean", required=True), [False]),
             _q(s, "discharge_time", "Time discharged from PACU", "dateTime", enable_when=when("discharge_criteria_met", True)),
             choice(s, "handover_to", "Handover to", ["Ward", "ICU"]),
         ],
@@ -323,6 +350,8 @@ def gen_recovery_pacu():
 
 
 def ns_postop_progress():
+    from questionnaires_consult import on_call_block  # lazy: that module imports this one
+    from questionnaires_followup import followup_block
     s = "ns-postop-progress"
     power = [(5, "5 Normal"), (4, "4"), (3, "3"), (2, "2"), (1, "1"), (0, "0 No contraction")]
     return {
@@ -332,19 +361,21 @@ def ns_postop_progress():
         "subject_type": "encounter",
         "questions": [
             _q(s, "pod", "Post-operative day", "integer", required=True),
+            on_call_block(s),
             gcs_block(s),
             pupils_block(s),
             group(s, "power", "Limb power summary (MRC)", [
                 scored(s, f"power_{sd}{lb}", f"{sn} {ln}", power)
                 for sd, sn in SIDES for lb, ln in (("u", "upper limb"), ("l", "lower limb"))
             ], styling_metadata=GRID2),
-            choice(s, "wound", "Wound", ["Clean and dry", "Soaked", "Discharge", "Gaping"], required=True),
+            *with_details(s, choice(s, "wound", "Wound", ["Clean and dry", "Soaked", "Discharge", "Gaping"], required=True), ["Soaked", "Discharge", "Gaping"]),
             _q(s, "drain_output", "Drain output (mL)", "integer"),
-            _q(s, "csf_leak", "CSF leak", "boolean"),
-            _q(s, "fever", "Fever", "boolean"),
-            _q(s, "seizures", "Seizures since last note", "boolean"),
+            *with_details(s, _q(s, "csf_leak", "CSF leak", "boolean"), [True]),
+            *with_details(s, _q(s, "fever", "Fever", "boolean"), [True]),
+            *with_details(s, _q(s, "seizures", "Seizures since last note", "boolean"), [True]),
             _q(s, "plan", "Plan", "text"),
             structured(s, "rx_changes", "Medication changes", "medication_request"),
+            followup_block(s),
         ],
     }
 
@@ -365,7 +396,7 @@ def ns_discharge_note():
             structured(s, "final_diagnosis", "Final diagnosis", "diagnosis"),
             structured(s, "procedures", "Procedures done", "procedure"),
             _q(s, "course", "Course in hospital", "text", required=True),
-            choice(s, "condition", "Condition at discharge", ["Improved", "Same", "Worse", "Left against medical advice", "Referred"], required=True),
+            *with_details(s, choice(s, "condition", "Condition at discharge", ["Improved", "Same", "Worse", "Left against medical advice", "Referred"], required=True), ["Worse", "Left against medical advice", "Referred"]),
             obs(s, "gcs_discharge", "GCS at discharge", "9269-2", "Glasgow coma score total", None, "integer"),
             scored(s, "gos", "Glasgow Outcome Scale", gos),
             scored(s, "mrs", "Modified Rankin Scale", mrs),

@@ -1,0 +1,148 @@
+{
+  "slug": "inst-implant-record",
+  "title": "Implant record",
+  "description": "Implanted devices: identity, site, MRI safety status and explant status.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "9050d8ba-c931-5fd9-b041-e09f3e70fca4",
+      "link_id": "tag_note",
+      "text": "Add the matching patient alert tag (e.g. MRI conditional implant).",
+      "type": "display"
+    },
+    {
+      "id": "77d6b250-4902-5da2-a15f-448405360d8f",
+      "link_id": "sticker_photos",
+      "text": "Implant sticker photos",
+      "type": "structured",
+      "structured_type": "files"
+    },
+    {
+      "id": "31cb897c-dd13-51cc-b9eb-35e412a1ad8f",
+      "link_id": "implants",
+      "text": "Implant",
+      "type": "group",
+      "questions": [
+        {
+          "id": "2df83f3f-809c-5969-a336-4e03be270884",
+          "link_id": "implant_type",
+          "text": "Type",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Pacemaker"
+            },
+            {
+              "value": "ICD"
+            },
+            {
+              "value": "CRT"
+            },
+            {
+              "value": "Coronary stent"
+            },
+            {
+              "value": "Heart valve"
+            },
+            {
+              "value": "IOL"
+            },
+            {
+              "value": "Joint prosthesis"
+            },
+            {
+              "value": "Spinal implant"
+            },
+            {
+              "value": "VP shunt"
+            },
+            {
+              "value": "Cochlear implant"
+            },
+            {
+              "value": "DBS"
+            },
+            {
+              "value": "Breast implant"
+            },
+            {
+              "value": "Mesh"
+            },
+            {
+              "value": "Plates/screws/nails"
+            },
+            {
+              "value": "Dental implant"
+            },
+            {
+              "value": "Other"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "ce7a64bb-e86d-5114-a9a7-3a8702e060dc",
+          "link_id": "manufacturer",
+          "text": "Manufacturer and model",
+          "type": "string"
+        },
+        {
+          "id": "9c03ad36-c204-561b-9176-5266ae941428",
+          "link_id": "serial_number",
+          "text": "Serial or lot number",
+          "type": "string"
+        },
+        {
+          "id": "ed68b4ba-c71a-5bec-bd65-d347f3cf400f",
+          "link_id": "site",
+          "text": "Site and side",
+          "type": "string"
+        },
+        {
+          "id": "1473be8f-6e77-5648-8b3c-b69d4585ea44",
+          "link_id": "implanted_on",
+          "text": "Date implanted",
+          "type": "date"
+        },
+        {
+          "id": "8ddce6c1-d155-5842-9805-de844b28881e",
+          "link_id": "mri_status",
+          "text": "MRI status",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "MR safe"
+            },
+            {
+              "value": "MR conditional"
+            },
+            {
+              "value": "MR unsafe"
+            },
+            {
+              "value": "Unknown"
+            }
+          ]
+        },
+        {
+          "id": "0ffc45f5-0d8e-51e2-85d7-abfa820ae1ee",
+          "link_id": "implant_status",
+          "text": "Status",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "In situ"
+            },
+            {
+              "value": "Explanted"
+            }
+          ]
+        }
+      ],
+      "repeats": true,
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    }
+  ]
+}

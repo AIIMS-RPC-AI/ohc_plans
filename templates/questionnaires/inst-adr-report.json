@@ -1,0 +1,222 @@
+{
+  "slug": "inst-adr-report",
+  "title": "Suspected adverse drug reaction report (Pharmacovigilance)",
+  "description": "Internal capture of a suspected adverse drug reaction (PvPI / WHO-UMC data elements).",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "483d357e-6de2-5575-843d-8f06a89ad28c",
+      "link_id": "note",
+      "text": "Internal capture only; the AMC coordinator submits to PvPI. Patient identity comes from the CARE record.",
+      "type": "display"
+    },
+    {
+      "id": "f90543c8-2a32-55be-a596-0a154a6aebb9",
+      "link_id": "weight",
+      "text": "Weight (kg)",
+      "type": "decimal",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body weight"
+      },
+      "unit": {
+        "system": "http://unitsofmeasure.org",
+        "code": "kg",
+        "display": "kg"
+      },
+      "is_observation": true
+    },
+    {
+      "id": "0d9111c0-ee90-5670-b9b8-2adfdf5e86e8",
+      "link_id": "reaction_description",
+      "text": "Description of the reaction",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "8592eeb1-dac6-51f4-a335-ce497345ff37",
+      "link_id": "onset",
+      "text": "Onset date and time",
+      "type": "dateTime",
+      "required": true
+    },
+    {
+      "id": "16286124-3eb3-5eb2-add0-50289b4de2a7",
+      "link_id": "serious",
+      "text": "Serious reaction?",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "e35bbed9-2295-5451-9281-cccff8bd3c1a",
+      "link_id": "seriousness_criteria",
+      "text": "Seriousness criteria",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Death"
+        },
+        {
+          "value": "Life-threatening"
+        },
+        {
+          "value": "Hospitalisation (initial or prolonged)"
+        },
+        {
+          "value": "Disability or incapacity"
+        },
+        {
+          "value": "Congenital anomaly"
+        },
+        {
+          "value": "Other medically important event"
+        }
+      ],
+      "repeats": true,
+      "enable_when": [
+        {
+          "question": "serious",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "19355eab-667f-58c2-8d2a-738e29deadeb",
+      "link_id": "outcome",
+      "text": "Outcome",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Recovered"
+        },
+        {
+          "value": "Recovering"
+        },
+        {
+          "value": "Not recovered"
+        },
+        {
+          "value": "Recovered with sequelae"
+        },
+        {
+          "value": "Fatal"
+        },
+        {
+          "value": "Unknown"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "dfb46be4-2609-5ea4-abd3-4949fc57bbb0",
+      "link_id": "suspected_medicines",
+      "text": "Suspected medicines",
+      "type": "group",
+      "questions": [
+        {
+          "id": "db29bbe6-7bd9-5685-a91b-a50129d08a04",
+          "link_id": "sm_name",
+          "text": "Medicine name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "4bdc7796-4f86-5956-9154-eaabcd27f5a3",
+          "link_id": "sm_batch",
+          "text": "Batch / lot number",
+          "type": "string"
+        },
+        {
+          "id": "87474d66-702e-5362-b612-5fdd73811c52",
+          "link_id": "sm_dose",
+          "text": "Dose, route and frequency",
+          "type": "string"
+        },
+        {
+          "id": "c62402c8-5267-5f99-9427-822e5f28191b",
+          "link_id": "sm_start",
+          "text": "Started on",
+          "type": "date"
+        },
+        {
+          "id": "1b727362-d593-5c8e-8ad3-dd92355afe7b",
+          "link_id": "sm_stop",
+          "text": "Stopped on",
+          "type": "date"
+        },
+        {
+          "id": "8ebf188d-1d27-5d46-a0ed-92d410fa0cec",
+          "link_id": "sm_action",
+          "text": "Action taken",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Drug withdrawn"
+            },
+            {
+              "value": "Dose increased"
+            },
+            {
+              "value": "Dose reduced"
+            },
+            {
+              "value": "Dose unchanged"
+            },
+            {
+              "value": "Not applicable"
+            },
+            {
+              "value": "Unknown"
+            }
+          ]
+        }
+      ],
+      "repeats": true,
+      "required": true,
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "0ae36e62-2b07-542e-ac95-868d71d35ff0",
+      "link_id": "causality",
+      "text": "Causality (WHO-UMC)",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Certain"
+        },
+        {
+          "value": "Probable / likely"
+        },
+        {
+          "value": "Possible"
+        },
+        {
+          "value": "Unlikely"
+        },
+        {
+          "value": "Conditional / unclassified"
+        },
+        {
+          "value": "Unassessable / unclassifiable"
+        }
+      ]
+    },
+    {
+      "id": "2b3982fb-6dba-5c81-9f5f-372a8e308618",
+      "link_id": "reporter_name",
+      "text": "Reporter name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "71a1bd80-2368-50f7-833b-fd4029185604",
+      "link_id": "other_details",
+      "text": "Other details (concomitant medicines, investigations, history, rechallenge, manufacturer, expiry, reporter contact)",
+      "type": "text"
+    }
+  ]
+}

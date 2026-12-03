@@ -25,11 +25,21 @@ if [[ -z "$cid" ]]; then
   kc create clients -r "$REALM" \
     -s clientId="$CLIENT" -s name="CARE (local)" -s enabled=true \
     -s publicClient=true -s standardFlowEnabled=true -s directAccessGrantsEnabled=false \
-    -s 'redirectUris=["'"$APP_URL"'/public/sso/callback"]' \
+    -s 'redirectUris=["'"$APP_URL"'/public/sso/callback","'"$APP_URL"'/sign/callback"]' \
     -s 'webOrigins=["'"$APP_URL"'"]' \
     -s 'attributes={"pkce.code.challenge.method":"S256","post.logout.redirect.uris":"'"$APP_URL"'/*"}' >/dev/null
   cid="$(kc get clients -r "$REALM" -q clientId="$CLIENT" --fields id --format csv --noquotes | head -1)"
 fi
+# Re-runs add the e-signing pop-up callback (vg_care_sign_fe) to an existing client,
+# keeping whatever redirect URIs it already has.
+for uri in "$APP_URL/public/sso/callback" "$APP_URL/sign/callback"; do
+  existing="$(kc get "clients/$cid" -r "$REALM" --fields redirectUris --format csv --noquotes)"
+  case ",$existing," in
+    *",$uri,"*) ;;
+    *) kc update "clients/$cid" -r "$REALM" \
+         -s "redirectUris[$(printf '%s' "$existing" | tr ',' '\n' | grep -c .)]=$uri" ;;
+  esac
+done
 for role in doctor nurse staff; do
   kc create "clients/$cid/roles" -r "$REALM" -s name="$role" >/dev/null 2>&1 || true
 done

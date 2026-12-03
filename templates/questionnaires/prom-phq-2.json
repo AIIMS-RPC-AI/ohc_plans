@@ -1,0 +1,135 @@
+{
+  "slug": "prom-phq-2",
+  "title": "PHQ-2 (depression screen)",
+  "description": "First two items of the PHQ-9 (PHQ instruction manual). Total 0-6; 3 or more is a positive screen: complete the PHQ-9. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "e6fba4f1-6308-50b3-a8bb-e7e6b4d5c02f",
+      "link_id": "prom_header",
+      "text": "Administration",
+      "type": "group",
+      "questions": [
+        {
+          "id": "dbbd1b42-d1ab-592b-a157-e76ca369ed9d",
+          "link_id": "prom_completed_by",
+          "text": "Completed by",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Patient (self)"
+            },
+            {
+              "value": "Caregiver or proxy"
+            },
+            {
+              "value": "Staff read aloud and recorded the patient's answers"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "0df95f7e-fa9c-5a1a-9ce4-8c6cbfdc0828",
+          "link_id": "prom_language",
+          "text": "Language administered",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "English"
+            },
+            {
+              "value": "Hindi"
+            },
+            {
+              "value": "Other"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "273289fa-d6d2-55fa-af7e-d09dfbdfca40",
+          "link_id": "prom_language_details",
+          "text": "Language administered \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "prom_language",
+              "operator": "equals",
+              "answer": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "538d547b-0171-513e-a65c-a65a41ac25a8",
+      "link_id": "phq2_stem",
+      "text": "Over the last 2 weeks, how often have you been bothered by any of the following problems?",
+      "type": "display"
+    },
+    {
+      "id": "33ee8e99-b360-5939-9f34-ebb035a8cb20",
+      "link_id": "phq2_1",
+      "text": "Little interest or pleasure in doing things",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "d2a7fcef-742f-507f-a860-05498b5dcc4e",
+      "link_id": "phq2_2",
+      "text": "Feeling down, depressed, or hopeless",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not at all"
+        },
+        {
+          "value": "1",
+          "display": "Several days"
+        },
+        {
+          "value": "2",
+          "display": "More than half the days"
+        },
+        {
+          "value": "3",
+          "display": "Nearly every day"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "a2564407-3608-578f-b47c-3d70a1414d66",
+      "link_id": "phq2_total",
+      "text": "PHQ-2 total score",
+      "type": "integer",
+      "read_only": true,
+      "formula": "sum(phq2_1, phq2_2)",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "55758-7",
+        "display": "Patient Health Questionnaire 2 item (PHQ-2) total score [Reported]"
+      },
+      "is_observation": true
+    }
+  ]
+}

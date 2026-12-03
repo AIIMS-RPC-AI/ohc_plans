@@ -50,6 +50,30 @@
       "required": true
     },
     {
+      "id": "f84452f6-9062-5726-9379-bf57584adea9",
+      "link_id": "condition_details",
+      "text": "Condition at discharge \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "condition",
+          "operator": "equals",
+          "answer": "Worse"
+        },
+        {
+          "question": "condition",
+          "operator": "equals",
+          "answer": "Left against medical advice"
+        },
+        {
+          "question": "condition",
+          "operator": "equals",
+          "answer": "Referred"
+        }
+      ],
+      "enable_behavior": "any"
+    },
+    {
       "id": "2b17b3de-5e8a-5918-93cb-54bfb2ecfcd9",
       "link_id": "gcs_discharge",
       "text": "GCS at discharge",

@@ -1,0 +1,254 @@
+{
+  "slug": "inst-mlc-registration",
+  "title": "Medico-legal case registration",
+  "description": "MLC registration, police intimation, injury list, evidence and medical opinion.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "ec9a02a6-c68f-5902-b444-9c4820dd8734",
+      "link_id": "signature_note",
+      "text": "The examining doctor is the signer. Sign by step-up SSO; the record is locked after signing.",
+      "type": "display"
+    },
+    {
+      "id": "6dfec57a-ed61-5722-802b-99ef9745f6de",
+      "link_id": "mlc_number",
+      "text": "MLC number",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "2fa33f6f-efe3-5405-b304-b833f1478e96",
+      "link_id": "registered_at",
+      "text": "Date and time of registration",
+      "type": "dateTime",
+      "required": true
+    },
+    {
+      "id": "b6ddf8a2-fd1e-5874-8248-d2c22e874150",
+      "link_id": "category",
+      "text": "Category of case",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Road traffic accident"
+        },
+        {
+          "value": "Assault"
+        },
+        {
+          "value": "Burns"
+        },
+        {
+          "value": "Poisoning"
+        },
+        {
+          "value": "Fall from height"
+        },
+        {
+          "value": "Sexual offence"
+        },
+        {
+          "value": "Firearm injury"
+        },
+        {
+          "value": "Suicide attempt"
+        },
+        {
+          "value": "Dog or animal bite"
+        },
+        {
+          "value": "Industrial or occupational"
+        },
+        {
+          "value": "Brought dead"
+        },
+        {
+          "value": "Unknown injury"
+        },
+        {
+          "value": "Other"
+        }
+      ]
+    },
+    {
+      "id": "7cb95d57-86f4-5873-82e3-c4b5e8149ef2",
+      "link_id": "police_intimated",
+      "text": "Police intimation done",
+      "type": "boolean"
+    },
+    {
+      "id": "a94a8886-b826-544f-bc4b-2f7a67459cb8",
+      "link_id": "intimation_at",
+      "text": "Date and time of intimation",
+      "type": "dateTime",
+      "enable_when": [
+        {
+          "question": "police_intimated",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "47a81f15-174e-5ffe-9a64-69b3025c593e",
+      "link_id": "police_station",
+      "text": "Police station",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "police_intimated",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "19e30ac3-cfce-592c-82bf-bd3d0c8802ed",
+      "link_id": "consent",
+      "text": "Consent for examination",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Yes"
+        },
+        {
+          "value": "No"
+        },
+        {
+          "value": "Not obtainable"
+        }
+      ]
+    },
+    {
+      "id": "684d7e41-646d-5d83-83e2-dd68f5ff4fb9",
+      "link_id": "alleged_history",
+      "text": "Alleged history in the informant's words",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "3f71f3e1-e6c7-5bff-bcc1-6b8073687efb",
+      "link_id": "injuries",
+      "text": "Injury",
+      "type": "group",
+      "questions": [
+        {
+          "id": "9ee93dfc-cf9e-523f-9391-2e0aebcc422a",
+          "link_id": "injury_type",
+          "text": "Type",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Abrasion"
+            },
+            {
+              "value": "Contusion"
+            },
+            {
+              "value": "Laceration"
+            },
+            {
+              "value": "Incised wound"
+            },
+            {
+              "value": "Stab wound"
+            },
+            {
+              "value": "Firearm wound"
+            },
+            {
+              "value": "Burn"
+            },
+            {
+              "value": "Fracture (clinical)"
+            },
+            {
+              "value": "Other"
+            }
+          ]
+        },
+        {
+          "id": "3435c2c9-9348-5900-bc7f-ecf08f82bd49",
+          "link_id": "injury_site",
+          "text": "Site and size",
+          "type": "string"
+        },
+        {
+          "id": "e77ec1ff-e25a-555c-87d3-16fb22a61403",
+          "link_id": "injury_grade",
+          "text": "Simple, grievous or opinion reserved",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Simple"
+            },
+            {
+              "value": "Grievous"
+            },
+            {
+              "value": "Opinion reserved"
+            }
+          ]
+        }
+      ],
+      "repeats": true,
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "48f4dc83-227e-5890-bff4-38e97885c236",
+      "link_id": "samples",
+      "text": "Samples preserved",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Blood"
+        },
+        {
+          "value": "Urine"
+        },
+        {
+          "value": "Gastric lavage"
+        },
+        {
+          "value": "Clothes"
+        },
+        {
+          "value": "Swabs"
+        },
+        {
+          "value": "Other"
+        }
+      ],
+      "repeats": true
+    },
+    {
+      "id": "06d28786-b428-5b59-833b-a897cb1905d8",
+      "link_id": "nature_of_injuries",
+      "text": "Nature of injuries",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Simple"
+        },
+        {
+          "value": "Grievous"
+        },
+        {
+          "value": "Dangerous to life"
+        },
+        {
+          "value": "Opinion reserved pending investigation"
+        }
+      ]
+    },
+    {
+      "id": "310433a8-f54b-5f90-83c9-aecec05c381b",
+      "link_id": "other_details",
+      "text": "Other details (brought by, handover of samples, remarks)",
+      "type": "text"
+    }
+  ]
+}

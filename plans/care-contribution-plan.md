@@ -230,6 +230,8 @@ client `vg-care-local`. Behaviour isn't flagged; the prefix is only in names.
 - **Checks, run inside the plugin:** `typecheck`, `lint`, `build`, `guard`, and `node --test` for the conversions.
 - **Not in the pilot:** near acuity, conversions shown in the UI, and trends.
 
+**Phase 4 progress (4 Dec 2026):** `vg_eye_va_fe` built (typecheck, `node --test` 14 tests, build pass) and the `eye-visual-acuity` questionnaire loaded and filled on the local CARE (readback checked live; see §6.4). Not yet done: `guard` and `lint` (the plugin has no such scripts), a run against a production build of care_fe, readback with the plugin disabled, draft restore, flat print, mobile check, CSS scoped under `.care-<slug>`. The conversions are shown in the fill cell at the owner's request, so that line of the "not in the pilot" list no longer holds.
+
 ### 6.1 Phase 0 results (4 Dec 2026)
 
 **What runs.** Checked against care `cdc603dd0` and care_fe `ef60eab8a`.
@@ -356,7 +358,51 @@ the Keycloak session. A forged callback is refused.
 | `gen-ipd-discharge-note` | facility | final diagnosis, procedures, discharge medications |
 | `inst-phq-9`, `inst-gad-7`, `inst-gcs` | facility | scored instruments (R5): labelled options, LOINC total, `formula` |
 | `inst-who-surgical-safety` | facility | checklist (R6) in three phases. Check WHO's reuse terms before publishing outside the institute |
+| `inst-adr-report` | facility | suspected ADR, trimmed from 57 to 17 questions (15 answerable) on 4 Dec 2026 for busy clinicians. Kept: weight (LOINC `29463-7`), reaction description, onset, seriousness and criteria, outcome, repeating suspected-medicine group (name, batch, dose/route/frequency, start, stop, action), WHO-UMC causality, reporter name; everything else is one "Other details" text. Required: description, onset, serious, outcome, medicine name, reporter name. Internal capture; the AMC coordinator submits to PvPI |
+| `inst-mvpi-device-ae` | facility | MvPI MDAE v1.2, trimmed from 85 to 15 questions: report type, reporter, device name/brand/model, manufacturer, lot, serial, event date and type, seriousness with criteria, description, patient outcome, association, Other details. MDMC coordinator submits to IPC |
+| `inst-hvpi-transfusion-reaction` | facility | HvPI TRRF v2, trimmed from 98 to 14 questions: patient blood group, diagnosis, repeating component group (component, bag no., start), reaction description (required), repeating reaction group (reaction, onset, outcome, imputability), Other details (vitals, investigations, plasma products). The form has no severity grade |
+| `inst-aefi-crf` | facility | AEFI CRF, trimmed from 69 to 17 questions: reporting doctor (one text line), vaccination date, repeating vaccine group (name, dose, manufacturer, batch), serious/severe, criteria, cluster, clinical events, onset, description, hospitalised, current status, Other details (session, notifier, death details). The DIO submits in SAFE-VAC |
+| `inst-ct-sae-report` | facility | CDSCO SAE (NDCT Rules 2019 Table 5), trimmed from 60 to 17 questions: report type, trial ID, CTRI no., death or other, repeating suspected-drug group (name, dose, start), description, SAE criteria, onset, PI causality, expectedness, outcome, investigator, Other details. **Investigator only.** One note carries the 24-hour rule. Submission via SUGAM / CDSCO |
+| `inst-patient-safety-incident` | facility | non-punitive incident report, trimmed from 24 to 12 questions: time, location, type, near miss, description (the only required field), harm level, NCC MERP category (medication errors), immediate action, disclosure, sentinel flag, Other details |
+| `inst-mlc-registration` | facility | medico-legal case, trimmed from 45 to 16 questions: MLC number, time, category, police intimation (time and station if yes), consent, alleged history, repeating injury group (type, site and size, grade), samples, nature of injuries, Other details. Signing is by step-up SSO. Encounter tags: parent "Medico-legal" with MLC, Police intimated, Brought dead, MLC – opinion reserved (`tag_config`, applied with `encounter/{id}/set_tags/`) |
+| `inst-care-level-precautions` | facility | trimmed from 25 to 11 questions: care level with start time; isolation yes/no with type (multi), organism, start; life support multi-select; limitation-of-treatment/DNR with details; Other details. Note: keep encounter tags in step. Encounter tags (resource `encounter`): categories Precautions, Care level, Life support, Setting, Alerts |
+| `inst-implant-record` | facility | repeating "Implant" group cut from 17 to 7 fields: type, manufacturer and model, serial or lot, site and side, date, MRI status, in situ/explanted. Structured `files` question for sticker photos (registered in the V2 fill; also file category `implant_sticker`). Patient tag category "Implant alerts" (resource `patient`, applied with `patient/{id}/set_facility_tags/`) |
 | `eye-iop` | Eye Centre department | per-eye IOP LOINC `79892-6` / `79893-4`, `mm[Hg]`, measurement time, method |
+| `eye-cataract-surgery-note` | Eye Centre department | cataract operation note (22 questions): eye, team, anaesthesia/procedure/steps multi-selects, incision, **repeating group "Items used"** (the IOL is a row: item, quantity, size, manufacturer, lot, serial, implanted?), complications with conditional details, end-of-surgery IOP, post-op medication advice |
+| `eye-visual-acuity` | Eye Centre department | registered group `vg_eye_va_fe.distance_va` (plugin `care_fe/apps/vg_eye_va_fe`): OD/OS grid by correction (rows set in `styling_metadata.rows`, default Unaided, Pinhole, Best corrected), Snellen m/ft, decimal, logMAR, ETDRS letters, CF/HM/PL/NPL, Not tested. Raw text kept as written with a 2 dp logMAR child (empty for categorical); live logMAR in each cell; advisory WHO category and flags (LVA; UDID rule shipped disabled, no official cut-offs read). The best-corrected logMAR children carry LOINC `6616-7` / `6617-5` (checked against the NLM Clinical Tables LOINC search, not loinc.org) and are plotted in the Eye group. Link_ids `va_{od\|os}_{unaided\|pinhole\|habitual\|bcva}_{notation\|value\|logmar}`, `va_chart_distance`, `va_who_category`, `va_flags` |
+| `inst-cross-consult-request` | facility | cross-consultation request (subject type `referral`): urgency, reason (required), history and findings, medications, specific question, requester designation, unit and contact |
+| `inst-cross-consult-reply` | facility | consultant's reply (subject type `referral`): date and time seen (required), on-call block (3 fields), history and examination, impression (text), recommendations (snippets), investigations, medication advice (text), follow-up, resident supervision (consultant informed and name) |
+| `on_call_block(slug)` | in `gen-ipd-admission-note`, `gen-ipd-progress-note`, `ns-postop-progress` and the consult reply | cut from 8 items to 3 on 4 Dec 2026: seen while on call, role (JR/SR/Consultant, if yes), consultant informed (name, if yes). The signed-in user is still the author. Link_ids `on_call_seen`, `on_call_role`, `on_call_consultant` |
+| `followup_block(slug)` | in `gen-opd-consultation`, `gen-ipd-admission-note`, `gen-ipd-progress-note` and `ns-postop-progress` | repeating group "Follow-up tasks" (link_id `vg_followup`) with task (text, required), due date (date, required) and note (text), from `scripts/questionnaires_followup.py`. The `vg_care_task` plug turns each row into a `FollowUpTask` when the note is saved (idempotent; rows without a task or date are skipped); `vg_care_task_fe` shows them on the Follow-ups worklist and the encounter's Follow-ups tab. Never rename the link_ids: the plug reads them by name |
+| `inst-phq-9`, `inst-gad-7` (updated) | facility | added the PROM header (completed by, language), the stem, and the PHQ-9 difficulty item; item wording corrected to the owner's published text; link_ids unchanged |
+| `prom-phq-2` | facility | PHQ-2 (first two PHQ-9 items), calculated total with LOINC `55758-7` |
+| `prom-phq-15` | facility | PHQ-15, 15 items; total left for later (item d is women only, and a formula cannot score with an unanswered item) |
+| `prom-audit` | facility | WHO AUDIT self-report version, 10 items; calculated AUDIT total (`75624-7`) and AUDIT-C (items 1-3, `75626-2`) |
+| `prom-rand-36` | facility | RAND 36-Item Health Survey 1.0, 36 items; eight 0-100 scales calculated by formula (no LOINC code) |
+
+**PROMs (`scripts/questionnaires_prom.py`).** Every instrument had to pass a licence gate: the owner states it is free to
+reproduce and use without fee, licence or permission. Item text is copied from the owner's published form
+(downloaded 4 Dec 2026), never from memory. The shared header `prom_header(slug)` records who completed the form
+(patient, caregiver or proxy, staff read aloud) and the language. Scores are computed by the client; the server
+does not recompute them, so an API caller sends the total. Plots tab: "PROMs" in `care_fe/public/config/plots.json`.
+
+| Instrument | Licence source | Licence in one line |
+| --- | --- | --- |
+| PHQ-9, GAD-7, PHQ-2, PHQ-15 | https://www.phqscreeners.com/select-screener ; official PDFs on that site | "no permission is required to reproduce, translate, display or distribute them" (Pfizer, copyright exempted on that site) |
+| AUDIT (and AUDIT-C as items 1-3) | WHO/MSD/MSB/01.6a, https://www.who.int/publications/i/item/WHO-MSD-MSB-01.6a | "freely ... reproduced, and translated ... but not for sale or for use in conjunction with commercial purposes" (non-commercial condition) |
+| RAND-36 | https://www.rand.org/health/surveys/mos/36-item-short-form/terms.html | "No further written permission is needed"; credit line required; RAND's landing page limits no-permission use to non-commercial use |
+| IND-VFQ-33 (`prom-ind-vfq-33`) | Gupta SK et al., Br J Ophthalmol 2005;89:621-7; item text, options and scoring from the paper's Table 6 and Methods (https://pmc.ncbi.nlm.nih.gov/articles/PMC1772618/) | Used with the authors' permission (the owner is a co-author, 4 Dec 2026). Options 1-4 (general functioning adds 5, "Cannot do this because of my sight"); three subscale sums (21-105, 5-20, 7-28), no total, as the paper advises. Item 24 is printed "do you ashamed"; shown as "are you ashamed" pending the authors' confirmation |
+
+The owner confirmed on 4 Dec 2026 that AIIMS's use is non-commercial, which meets the AUDIT and RAND-36 condition.
+
+Excluded: WHOQOL-BREF (WHO's manual requires prior written permission; request via permissions@who.int, unverified address), PROMIS Global Health (Terms and Conditions agreement; embedding in an EMR needs HealthMeasures permission),
+NEI VFQ-25 (only the interviewer-administered form was found; RAND terms cover researchers and non-commercial use,
+cover-page permissions not verified; scoring needs missing-item handling the formula engine lacks), KOOS and HOOS
+(permission always required, Mapi ePROVIDE registration), KOOS JR and HOOS JR (HSS: not to be altered without
+written permission, terms unclear), Neck Disability Index (author permission required), Catquest-9SF (no primary
+licence found), OSDI (AbbVie permission agreement, no modification), Oswestry (Mapi licence), Epworth (licence
+required, Mapi), PSQI (University of Pittsburgh fee schedule), EQ-5D (EuroQol registration and licence), SF-36 (Optum/QualityMetric licence; RAND-36 above
+is the free alternative) and WOMAC (licence via womac.com and Mapi; secondary sources only).
 
 **Neurosurgery set** (`scripts/questionnaires_neurosurgery.py`; owner keys via `--org neurosurgery=<org uuid>`):
 
@@ -365,7 +411,7 @@ the Keycloak session. A forged callback is refused.
 | `ns-admission-note` | Neuro Surgery | headache, seizures, trauma (mechanism, LOC; conditional), vitals, GCS with total, pupils per eye, provisional diagnosis |
 | `ns-neuro-examination` | Neuro Surgery | higher functions, cranial nerves I–XII in a 3-column grid, tone, MRC power per limb, reflexes and plantars per side, sensory, cerebellar, gait, spine, meningism |
 | `ns-preop-assessment` | Neuro Surgery | indication, procedure, side and spinal level, consent (required), site marked, imaging, blood, ASA |
-| `ns-operation-note` | Neuro Surgery | procedure (structured), diagnoses, team, position, approach, findings, implants, drains, closure, blood loss, specimens, complications, post-op Rx |
+| `ns-operation-note` | Neuro Surgery | procedure (structured), diagnoses, team, position, approach, findings, implants, drains, closure, blood loss, specimens, complications, post-op Rx; **repeating group "Items used"** (item, quantity, size, manufacturer, lot, serial, implanted?) with an implant-record note (form `inst-implant-record`), and a required counts-correct check with conditional actions |
 | `ns-postop-progress` | Neuro Surgery | post-op day, GCS, pupils, power, wound, drain, CSF leak, seizures |
 | `ns-discharge-note` | Neuro Surgery | final diagnosis, procedures, GCS, Glasgow Outcome Scale, modified Rankin Scale, suture removal, advice snippets |
 | `gen-pre-anaesthetic-checkup` | facility | ASA (with E), Mallampati and airway, fasting, plan, fitness |

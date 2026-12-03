@@ -1,0 +1,1034 @@
+{
+  "slug": "prom-ind-vfq-33",
+  "title": "IND-VFQ-33 (Indian Vision Function Questionnaire)",
+  "description": "Gupta SK et al., Br J Ophthalmol 2005;89:621-7. Interviewer-administered. Three subscale sums; higher scores mean poorer vision-related quality of life: general functioning 21-105, psychosocial impact 5-20, visual symptoms 7-28. Subscales are not added together. Used with the authors' permission.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "0b1741a1-6d04-5ed8-a75e-ad6bac7d8e5d",
+      "link_id": "prom_header",
+      "text": "Administration",
+      "type": "group",
+      "questions": [
+        {
+          "id": "e2706735-65d2-5489-bd87-d2ab2a87e44f",
+          "link_id": "prom_completed_by",
+          "text": "Completed by",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Patient (self)"
+            },
+            {
+              "value": "Caregiver or proxy"
+            },
+            {
+              "value": "Staff read aloud and recorded the patient's answers"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "9fbfdb8c-b00b-52b5-b847-58d480797ec0",
+          "link_id": "prom_language",
+          "text": "Language administered",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "English"
+            },
+            {
+              "value": "Hindi"
+            },
+            {
+              "value": "Other"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "034b9823-e253-590c-bec2-4ec2d0a2ebb7",
+          "link_id": "prom_language_details",
+          "text": "Language administered \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "prom_language",
+              "operator": "equals",
+              "answer": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5491a8b5-e088-5c3e-a493-35a45dccb514",
+      "link_id": "indvfq_gf",
+      "text": "General functioning",
+      "type": "group",
+      "questions": [
+        {
+          "id": "b4a0e01b-1666-5785-83b8-d08ff07d2589",
+          "link_id": "indvfq_gf_stem",
+          "text": "If you cannot do, or don't do this activity because of vision, or other reasons, please tell me.",
+          "type": "display"
+        },
+        {
+          "id": "4198f9e3-34cd-5818-bec5-cd3d893f0b1e",
+          "link_id": "indvfq_1",
+          "text": "Because of your vision how much problem do you have in climbing stairs?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "2f154486-883c-557e-a453-da3042156a1f",
+          "link_id": "indvfq_2",
+          "text": "Because of your vision how much problem do you have in making out the bumps and holes in the road when walking?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "d4301f07-911c-5681-b4fc-127c1e88a569",
+          "link_id": "indvfq_3",
+          "text": "Because of your vision how much problem do you have in seeing if there are animals or vehicles when walking?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "789364ce-9d92-5018-8668-a148f786fc60",
+          "link_id": "indvfq_4",
+          "text": "Because of your vision how much problem do you have in finding your way in new places?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "e8c48053-29ac-5ecb-b2d9-db4cdba79e0e",
+          "link_id": "indvfq_5",
+          "text": "Because of your vision how much problem do you have in going to social functions such as weddings?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "8b991f11-9a7b-58a2-a00f-05cff01c173a",
+          "link_id": "indvfq_6",
+          "text": "Because of your vision how much problem do you have in going out at night?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "cfc88493-83af-5317-9fa9-7cabf0dfa416",
+          "link_id": "indvfq_7",
+          "text": "Because of your vision how much problem do you have in finding your way indoors?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "663768be-a442-51dc-a099-bc9be83bc7fd",
+          "link_id": "indvfq_8",
+          "text": "Because of your vision how much problem do you have in seeing the steps of the bus when climbing in or out?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "ce4515e3-1b56-563a-ab30-de690f040329",
+          "link_id": "indvfq_9",
+          "text": "Because of your vision how much problem do you have in recognising people from a distance?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "965a0fbe-066e-561e-9a21-51abc737f58f",
+          "link_id": "indvfq_10",
+          "text": "Because of your vision how much problem do you have in recognising the face of a person standing near you?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "52d540ae-1aa4-58ee-a8ee-877a6b2ece13",
+          "link_id": "indvfq_11",
+          "text": "Because of your vision how much problem do you have in locking or unlocking the door?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "8c18fb93-abf4-54a9-a30c-a36fde711720",
+          "link_id": "indvfq_12",
+          "text": "Because of your vision how much problem do you have in doing your usual work either in the house or outside?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "84666b8d-45c4-5b84-a979-ec70bad34dcb",
+          "link_id": "indvfq_13",
+          "text": "Because of your vision how much problem do you have in doing your work up to your usual standard?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "737f77d7-39ea-5dac-9737-39f6e906bd7a",
+          "link_id": "indvfq_14",
+          "text": "Because of your vision how much problem do you have in searching for things at home?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "0b6cbebb-3d39-5fd3-b6c6-2d07846938a9",
+          "link_id": "indvfq_15",
+          "text": "Because of your vision how much problem do you have in seeing outside in bright sunlight",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "9c2f7441-c472-59e3-ab3c-813037237d9b",
+          "link_id": "indvfq_16",
+          "text": "Because of your vision how much problem do you have in seeing when coming into the house after being in the sunlight?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "7d04c941-622a-5dae-b422-ca86179bd566",
+          "link_id": "indvfq_17",
+          "text": "Because of your vision how much problem do you have in seeing differences in colours?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "6574be4a-172f-5c7e-b851-957673489f88",
+          "link_id": "indvfq_18",
+          "text": "Because of your vision how much problem do you have in making out differences in coins or notes?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "8e8eb1db-8b5a-5e5b-a2a5-d56be5eeb49e",
+          "link_id": "indvfq_19",
+          "text": "Because of your vision how much problem do you have in going to the toilet?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "bdcf1046-ee1c-5f6f-bd1a-fbe6e31c8bcf",
+          "link_id": "indvfq_20",
+          "text": "Because of your vision how much problem do you have in seeing objects that may have fallen in the food?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "85d7dd5c-0c5d-5013-be33-b777becce2fa",
+          "link_id": "indvfq_21",
+          "text": "Because of your vision how much problem do you have in seeing the level in the container when pouring?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            },
+            {
+              "value": "5",
+              "display": "Cannot do this because of my sight"
+            }
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "ad420491-227a-5efb-af62-121772cad4f3",
+      "link_id": "indvfq_ps",
+      "text": "Psychosocial impact",
+      "type": "group",
+      "questions": [
+        {
+          "id": "e959d02c-1368-5937-b50b-75d17223b81c",
+          "link_id": "indvfq_22",
+          "text": "Because of your eye problem do you feel frightened to go out at night?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "cfaf955a-7a81-556d-9197-37bc90d70744",
+          "link_id": "indvfq_23",
+          "text": "Because of your eye problem do you enjoy social functions less?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "23b920d6-bf96-5b5a-b0b5-4d0755b09a52",
+          "link_id": "indvfq_24",
+          "text": "Because of your eye problem are you ashamed that you can't see?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "e521ef6d-0433-53cd-9cd2-4b42fbcc12a1",
+          "link_id": "indvfq_25",
+          "text": "Because of your eye problem do you feel you have become a burden on others?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "c465a8f8-1296-566b-b38b-2be2b14ad724",
+          "link_id": "indvfq_26",
+          "text": "Because of your eye problem do you feel frightened that you may lose your remaining vision?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "98b29a56-8ead-5aed-9da4-986d5919c65a",
+      "link_id": "indvfq_vs",
+      "text": "Visual symptoms",
+      "type": "group",
+      "questions": [
+        {
+          "id": "f711a6b1-15bb-5dfb-8122-4d23e1f257d7",
+          "link_id": "indvfq_vs_stem",
+          "text": "In the next section, I am going to ask you to what extent do you have the following eye problems.",
+          "type": "display"
+        },
+        {
+          "id": "e5f7f862-ce43-57db-97ea-26db089abf7d",
+          "link_id": "indvfq_27",
+          "text": "Do you have reduced vision?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "75118bfd-5a49-593e-a1e7-725673c6676e",
+          "link_id": "indvfq_28",
+          "text": "Are you dazzled in bright light?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "c89854a3-1ec0-5c28-ab5a-2c366269ea51",
+          "link_id": "indvfq_29",
+          "text": "Is your vision blurred in sunlight?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "168cfec3-214a-517f-80aa-5b6cb0d41614",
+          "link_id": "indvfq_30",
+          "text": "Does bright light hurt your eyes?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "bec2a297-fc8c-5d44-add7-967755716271",
+          "link_id": "indvfq_31",
+          "text": "Do you close your eyes because of light from vehicles?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "84f24f40-7630-5b76-8961-b5955e1fcc33",
+          "link_id": "indvfq_32",
+          "text": "Does light seem like stars?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "39c0f4a1-d598-53d0-85d9-ebdfda06344e",
+          "link_id": "indvfq_33",
+          "text": "Do you have blurred vision?",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "1",
+              "display": "Not at all"
+            },
+            {
+              "value": "2",
+              "display": "A little"
+            },
+            {
+              "value": "3",
+              "display": "Quite a bit"
+            },
+            {
+              "value": "4",
+              "display": "A lot"
+            }
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "4c811f06-062f-52a4-9377-4bd2039da938",
+      "link_id": "indvfq_gf_total",
+      "text": "General functioning score (21-105)",
+      "type": "integer",
+      "read_only": true,
+      "formula": "sum(indvfq_1, indvfq_2, indvfq_3, indvfq_4, indvfq_5, indvfq_6, indvfq_7, indvfq_8, indvfq_9, indvfq_10, indvfq_11, indvfq_12, indvfq_13, indvfq_14, indvfq_15, indvfq_16, indvfq_17, indvfq_18, indvfq_19, indvfq_20, indvfq_21)"
+    },
+    {
+      "id": "944a6089-0d86-505e-83c8-3ee3c8e8ae7d",
+      "link_id": "indvfq_ps_total",
+      "text": "Psychosocial impact score (5-20)",
+      "type": "integer",
+      "read_only": true,
+      "formula": "sum(indvfq_22, indvfq_23, indvfq_24, indvfq_25, indvfq_26)"
+    },
+    {
+      "id": "800632be-10d9-531d-ae65-e861460a5c6d",
+      "link_id": "indvfq_vs_total",
+      "text": "Visual symptoms score (7-28)",
+      "type": "integer",
+      "read_only": true,
+      "formula": "sum(indvfq_27, indvfq_28, indvfq_29, indvfq_30, indvfq_31, indvfq_32, indvfq_33)"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "inst-cross-consult-request",
+  "title": "Cross-consultation request",
+  "description": "Request for an opinion from another department on an admitted or OPD patient.",
+  "subject_type": "referral",
+  "questions": [
+    {
+      "id": "174b42bf-58b8-54b3-86df-e86f162ffc26",
+      "link_id": "urgency",
+      "text": "Urgency",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Routine"
+        },
+        {
+          "value": "Urgent (within 24 hours)"
+        },
+        {
+          "value": "Emergency (now)"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "0dbdba90-dfe4-5c6a-897a-c31e7f1dc836",
+      "link_id": "reason",
+      "text": "Reason for consultation or question for the consultant",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "ad6fe19b-0b5d-598b-b6a5-185df5359d6c",
+      "link_id": "history_findings",
+      "text": "Relevant history and findings",
+      "type": "text"
+    },
+    {
+      "id": "406dea51-0115-56d5-b4c0-abc006d7208d",
+      "link_id": "medications",
+      "text": "Current medications (summary)",
+      "type": "text"
+    },
+    {
+      "id": "064db3b1-784a-56b7-a3d1-77bf2036b24f",
+      "link_id": "specific_question",
+      "text": "Specific question",
+      "type": "text"
+    },
+    {
+      "id": "818bb199-54ad-52da-a567-5f1a68b870e0",
+      "link_id": "requester",
+      "text": "Requesting doctor",
+      "type": "group",
+      "questions": [
+        {
+          "id": "4c9bf5de-4c10-548e-a04f-ebb258ddb577",
+          "link_id": "designation",
+          "text": "Designation",
+          "type": "string"
+        },
+        {
+          "id": "f07b80ea-5397-5858-be1b-897e76861f8f",
+          "link_id": "unit",
+          "text": "Unit or department",
+          "type": "string"
+        },
+        {
+          "id": "2d145ad2-c695-5d2e-b5ff-23f945042212",
+          "link_id": "contact",
+          "text": "Contact number or extension",
+          "type": "string"
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    }
+  ]
+}

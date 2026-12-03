@@ -26,6 +26,19 @@
           "required": true
         },
         {
+          "id": "b189a7cf-2655-5f23-969d-747d5307bc11",
+          "link_id": "orientation_details",
+          "text": "Orientation \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "orientation",
+              "operator": "equals",
+              "answer": "Disoriented"
+            }
+          ]
+        },
+        {
           "id": "2a251f4b-6629-59cd-997e-35a6e09e4349",
           "link_id": "memory",
           "text": "Memory",
@@ -40,6 +53,19 @@
           ]
         },
         {
+          "id": "9da6e3af-21f6-5ad3-8999-dde89d67309c",
+          "link_id": "memory_details",
+          "text": "Memory \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "memory",
+              "operator": "equals",
+              "answer": "Abnormal"
+            }
+          ]
+        },
+        {
           "id": "1d68f24f-0d8f-5602-8fbd-899bb62015af",
           "link_id": "attention",
           "text": "Attention and concentration",
@@ -50,6 +76,19 @@
             },
             {
               "value": "Abnormal"
+            }
+          ]
+        },
+        {
+          "id": "830aa3a8-af2e-5be0-96fd-c16a3dacc2ff",
+          "link_id": "attention_details",
+          "text": "Attention and concentration \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "attention",
+              "operator": "equals",
+              "answer": "Abnormal"
             }
           ]
         },
@@ -610,6 +649,35 @@
           ]
         },
         {
+          "id": "c866bf8a-2e98-531a-b3bb-cd7ef3dbfd9a",
+          "link_id": "tone_details",
+          "text": "Tone \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "tone",
+              "operator": "equals",
+              "answer": "Hypotonia"
+            },
+            {
+              "question": "tone",
+              "operator": "equals",
+              "answer": "Spasticity"
+            },
+            {
+              "question": "tone",
+              "operator": "equals",
+              "answer": "Rigidity"
+            },
+            {
+              "question": "tone",
+              "operator": "equals",
+              "answer": "Mixed"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "9a4a7e60-ed5b-58a0-bbc1-fc02a1fbe355",
           "link_id": "power",
           "text": "Power (MRC grade)",
@@ -968,6 +1036,25 @@
           ]
         },
         {
+          "id": "065c057c-ced4-5a00-891c-5b65cea4c991",
+          "link_id": "plantar_r_details",
+          "text": "Right plantar \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "plantar_r",
+              "operator": "equals",
+              "answer": "Extensor"
+            },
+            {
+              "question": "plantar_r",
+              "operator": "equals",
+              "answer": "Equivocal"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "30df454d-e454-5e9b-bce3-068fcd57e2aa",
           "link_id": "plantar_l",
           "text": "Left plantar",
@@ -983,6 +1070,25 @@
               "value": "Equivocal"
             }
           ]
+        },
+        {
+          "id": "39e31dc9-1c67-5204-bbda-c9063c019f97",
+          "link_id": "plantar_l_details",
+          "text": "Left plantar \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "plantar_l",
+              "operator": "equals",
+              "answer": "Extensor"
+            },
+            {
+              "question": "plantar_l",
+              "operator": "equals",
+              "answer": "Equivocal"
+            }
+          ],
+          "enable_behavior": "any"
         }
       ],
       "styling_metadata": {
@@ -1077,6 +1183,40 @@
       ]
     },
     {
+      "id": "99b146c2-9601-5745-996f-bc2d4def5c14",
+      "link_id": "gait_details",
+      "text": "Gait \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "gait",
+          "operator": "equals",
+          "answer": "Spastic"
+        },
+        {
+          "question": "gait",
+          "operator": "equals",
+          "answer": "Ataxic"
+        },
+        {
+          "question": "gait",
+          "operator": "equals",
+          "answer": "Hemiparetic"
+        },
+        {
+          "question": "gait",
+          "operator": "equals",
+          "answer": "Antalgic"
+        },
+        {
+          "question": "gait",
+          "operator": "equals",
+          "answer": "Unable to walk"
+        }
+      ],
+      "enable_behavior": "any"
+    },
+    {
       "id": "7d4b0665-4865-5305-8cd1-5184b691ee17",
       "link_id": "spine",
       "text": "Spine examination",
@@ -1144,6 +1284,19 @@
           ]
         },
         {
+          "id": "5cf13e63-a09b-5ec4-a108-43c5adf3bd1c",
+          "link_id": "neck_stiffness_details",
+          "text": "Neck stiffness \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "neck_stiffness",
+              "operator": "equals",
+              "answer": "Present"
+            }
+          ]
+        },
+        {
           "id": "4e397762-3baf-5799-aa64-bf02cb8a117e",
           "link_id": "kernig",
           "text": "Kernig sign",
@@ -1154,6 +1307,19 @@
             },
             {
               "value": "Positive"
+            }
+          ]
+        },
+        {
+          "id": "69f55641-83fc-5353-9a96-2fd783304151",
+          "link_id": "kernig_details",
+          "text": "Kernig sign \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "kernig",
+              "operator": "equals",
+              "answer": "Positive"
             }
           ]
         }

@@ -1,0 +1,178 @@
+{
+  "slug": "inst-patient-safety-incident",
+  "title": "Patient safety incident report",
+  "description": "Non-punitive incident capture for quality improvement (ICPS-style harm scale, NCC MERP for medication errors).",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "ded327b1-998c-5e6c-b017-f1ea8868753d",
+      "link_id": "note",
+      "text": "Non-punitive reporting for quality improvement. Do not enter this in the clinical note.",
+      "type": "display"
+    },
+    {
+      "id": "6b228037-f4ab-5d6c-96e3-037fdbab9d1a",
+      "link_id": "incident_time",
+      "text": "Incident date and time",
+      "type": "dateTime"
+    },
+    {
+      "id": "6ddb2321-91d2-5330-8ce7-561596c97289",
+      "link_id": "location",
+      "text": "Location / area",
+      "type": "string"
+    },
+    {
+      "id": "8a3bacc3-2c19-5afe-933c-0c711a854a5f",
+      "link_id": "incident_type",
+      "text": "Incident type",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Medication error"
+        },
+        {
+          "value": "Fall"
+        },
+        {
+          "value": "Pressure injury"
+        },
+        {
+          "value": "Wrong patient / site / procedure"
+        },
+        {
+          "value": "Healthcare-associated infection"
+        },
+        {
+          "value": "Transfusion"
+        },
+        {
+          "value": "Equipment / device"
+        },
+        {
+          "value": "Diagnostic / lab"
+        },
+        {
+          "value": "Documentation"
+        },
+        {
+          "value": "Behaviour / violence"
+        },
+        {
+          "value": "Other"
+        }
+      ]
+    },
+    {
+      "id": "4df90df2-bc0c-523a-afd4-98abf79f3d6b",
+      "link_id": "near_miss",
+      "text": "Near miss?",
+      "type": "boolean"
+    },
+    {
+      "id": "b0bdbea3-3e9c-5e31-8109-05e8f022a6ef",
+      "link_id": "description",
+      "text": "What happened",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "7e0801af-4ce5-5731-a0b4-c58dbc9e5305",
+      "link_id": "harm",
+      "text": "Harm level",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "None"
+        },
+        {
+          "value": "Mild"
+        },
+        {
+          "value": "Moderate"
+        },
+        {
+          "value": "Severe"
+        },
+        {
+          "value": "Death"
+        }
+      ]
+    },
+    {
+      "id": "501b66bf-87c5-54e9-9960-c57b601c39f4",
+      "link_id": "ncc_merp",
+      "text": "NCC MERP category",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "A",
+          "display": "A: circumstances that could cause error"
+        },
+        {
+          "value": "B",
+          "display": "B: error did not reach the patient"
+        },
+        {
+          "value": "C",
+          "display": "C: reached the patient, no harm"
+        },
+        {
+          "value": "D",
+          "display": "D: needed monitoring to confirm no harm"
+        },
+        {
+          "value": "E",
+          "display": "E: temporary harm, needed intervention"
+        },
+        {
+          "value": "F",
+          "display": "F: temporary harm, hospitalisation"
+        },
+        {
+          "value": "G",
+          "display": "G: permanent harm"
+        },
+        {
+          "value": "H",
+          "display": "H: needed life-sustaining intervention"
+        },
+        {
+          "value": "I",
+          "display": "I: death"
+        }
+      ],
+      "enable_when": [
+        {
+          "question": "incident_type",
+          "operator": "equals",
+          "answer": "Medication error"
+        }
+      ]
+    },
+    {
+      "id": "3d61926a-ceb2-5573-a967-14df42d4d9d1",
+      "link_id": "immediate_action",
+      "text": "Immediate action taken",
+      "type": "text"
+    },
+    {
+      "id": "9833cf3c-45d0-5ebd-ba09-be235b9bd957",
+      "link_id": "disclosure_done",
+      "text": "Disclosure to patient / family done?",
+      "type": "boolean"
+    },
+    {
+      "id": "dc20159f-ed5d-5a6e-9ae0-36da45519e73",
+      "link_id": "sentinel",
+      "text": "Sentinel event?",
+      "type": "boolean"
+    },
+    {
+      "id": "f85f2ee4-88b5-5687-92fe-20ecfac6aaef",
+      "link_id": "other_details",
+      "text": "Other details",
+      "type": "text"
+    }
+  ]
+}

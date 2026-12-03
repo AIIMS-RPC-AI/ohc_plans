@@ -14,7 +14,11 @@ services:
           "SSO_JWKS_URL":"http://host.docker.internal:8080/realms/org-new-delhi/protocol/openid-connect/certs",
           "SSO_CLIENT_ID":"vg-care-local",
           "SSO_SCOPE":"openid profile email",
-          "SSO_LABEL":"Sign in with AIIMS SSO"}}]
+          "SSO_LABEL":"Sign in with AIIMS SSO"}},
+        {"name":"vg_care_ai","package_name":"/plugins/vg_care_ai","version":"","configs":{}},
+        {"name":"vg_care_sign","package_name":"/plugins/vg_care_sign","version":"","configs":{}},
+        {"name":"vg_care_qgov","package_name":"/plugins/vg_care_qgov","version":"","configs":{}},
+        {"name":"vg_care_task","package_name":"/plugins/vg_care_task","version":"","configs":{}}]
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -24,17 +28,45 @@ services:
         target: /plugins/vg_care_sso
         bind:
           create_host_path: false
+      - &plugin_mount_ai
+        type: bind
+        source: ./vg_care_ai
+        target: /plugins/vg_care_ai
+        bind:
+          create_host_path: false
+      - &plugin_mount_sign
+        type: bind
+        source: ./vg_care_sign
+        target: /plugins/vg_care_sign
+        bind:
+          create_host_path: false
+      - &plugin_mount_qgov
+        type: bind
+        source: ./vg_care_qgov
+        target: /plugins/vg_care_qgov
+        bind:
+          create_host_path: false
+      - &plugin_mount_task
+        type: bind
+        source: ./vg_care_task
+        target: /plugins/vg_care_task
+        bind:
+          create_host_path: false
     entrypoint:
       - bash
       - -c
-      - python -m pip install -q -e /plugins/vg_care_sso && exec bash scripts/start-dev.sh
+      - python -m pip install -q -e /plugins/vg_care_sso -e /plugins/vg_care_ai -e /plugins/vg_care_sign -e /plugins/vg_care_qgov -e /plugins/vg_care_task && exec bash scripts/start-dev.sh
   celery:
     environment: *plugin_environment
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
       - *plugin_mount
+      - *plugin_mount_ai
+      - *plugin_mount_sign
+      - *plugin_mount_qgov
+      - *plugin_mount_task
     entrypoint:
       - bash
       - -c
-      - python -m pip install -q -e /plugins/vg_care_sso && exec bash scripts/celery-dev.sh
+      - python -m pip install -q -e /plugins/vg_care_sso -e /plugins/vg_care_ai -e /plugins/vg_care_sign -e /plugins/vg_care_qgov -e /plugins/vg_care_task && exec bash scripts/celery-dev.sh

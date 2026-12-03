@@ -12,6 +12,60 @@
       "required": true
     },
     {
+      "id": "30f52a11-bc4c-583a-826d-66cb760dad82",
+      "link_id": "on_call",
+      "text": "On-call details",
+      "type": "group",
+      "questions": [
+        {
+          "id": "06fc2313-601d-544a-b6dc-9f5ee2a7b4d3",
+          "link_id": "on_call_seen",
+          "text": "Seen while on call?",
+          "type": "boolean"
+        },
+        {
+          "id": "a49273d0-494f-5b83-babc-931c1aaba4cf",
+          "link_id": "on_call_role",
+          "text": "On-call role",
+          "type": "choice",
+          "enable_when": [
+            {
+              "question": "on_call_seen",
+              "operator": "equals",
+              "answer": true
+            }
+          ],
+          "answer_option": [
+            {
+              "value": "JR on call"
+            },
+            {
+              "value": "SR on call"
+            },
+            {
+              "value": "Consultant on call"
+            }
+          ]
+        },
+        {
+          "id": "20a7ab91-7270-5286-ac0b-7c2dcef0829a",
+          "link_id": "on_call_consultant",
+          "text": "Consultant informed (name)",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "on_call_seen",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
       "id": "3b577a7a-4152-57e3-a947-80be534b7b30",
       "link_id": "gcs",
       "text": "Glasgow Coma Scale",
@@ -153,6 +207,25 @@
           ]
         },
         {
+          "id": "edc3d7da-0e6c-50e0-8218-71c4b9cc4791",
+          "link_id": "pupil_r_react_details",
+          "text": "Right pupil reaction \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "pupil_r_react",
+              "operator": "equals",
+              "answer": "Sluggish"
+            },
+            {
+              "question": "pupil_r_react",
+              "operator": "equals",
+              "answer": "Fixed"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "1ade3e1e-3c73-5be4-bd30-e6e8b5c4d37b",
           "link_id": "pupil_l_size",
           "text": "Left pupil size (mm)",
@@ -174,6 +247,25 @@
               "value": "Fixed"
             }
           ]
+        },
+        {
+          "id": "88e0ba9c-464a-5495-a737-7d35eb7d06e6",
+          "link_id": "pupil_l_react_details",
+          "text": "Left pupil reaction \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "pupil_l_react",
+              "operator": "equals",
+              "answer": "Sluggish"
+            },
+            {
+              "question": "pupil_l_react",
+              "operator": "equals",
+              "answer": "Fixed"
+            }
+          ],
+          "enable_behavior": "any"
         }
       ],
       "styling_metadata": {
@@ -345,6 +437,30 @@
       "required": true
     },
     {
+      "id": "ec4cc42c-5815-5218-876e-87b8b7630fa1",
+      "link_id": "wound_details",
+      "text": "Wound \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "wound",
+          "operator": "equals",
+          "answer": "Soaked"
+        },
+        {
+          "question": "wound",
+          "operator": "equals",
+          "answer": "Discharge"
+        },
+        {
+          "question": "wound",
+          "operator": "equals",
+          "answer": "Gaping"
+        }
+      ],
+      "enable_behavior": "any"
+    },
+    {
       "id": "3d6b3193-71b8-5199-bb51-6d430a0a1868",
       "link_id": "drain_output",
       "text": "Drain output (mL)",
@@ -357,16 +473,55 @@
       "type": "boolean"
     },
     {
+      "id": "4c8e7094-c764-5952-a6b9-29c894bb9ed5",
+      "link_id": "csf_leak_details",
+      "text": "CSF leak \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "csf_leak",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
       "id": "9cf1b511-6260-52b6-ae36-e4f853ee9365",
       "link_id": "fever",
       "text": "Fever",
       "type": "boolean"
     },
     {
+      "id": "a6bfa834-92a4-52f9-ac39-b7507b7f329c",
+      "link_id": "fever_details",
+      "text": "Fever \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "fever",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
       "id": "8b734e79-2096-55b7-ba65-fb66706b4e31",
       "link_id": "seizures",
       "text": "Seizures since last note",
       "type": "boolean"
+    },
+    {
+      "id": "44921573-219c-5df2-9ad8-f031a7c470b1",
+      "link_id": "seizures_details",
+      "text": "Seizures since last note \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "seizures",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
     },
     {
       "id": "d170a2e2-16ab-5496-98da-f693a71b14cb",
@@ -380,6 +535,35 @@
       "text": "Medication changes",
       "type": "structured",
       "structured_type": "medication_request"
+    },
+    {
+      "id": "3122cd9e-4a76-5f36-b5bd-1a474a0a1bbe",
+      "link_id": "vg_followup",
+      "text": "Follow-up tasks",
+      "type": "group",
+      "questions": [
+        {
+          "id": "a7e74c40-50f0-50be-ae67-dfc7b975d8da",
+          "link_id": "followup_task",
+          "text": "Task",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "f1a83df2-f2bd-555a-8fca-db04d6c9b290",
+          "link_id": "followup_due",
+          "text": "Due date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "id": "42442c2b-afea-5f12-ae64-59a3640ac15a",
+          "link_id": "followup_note",
+          "text": "Note",
+          "type": "text"
+        }
+      ],
+      "repeats": true
     }
   ]
 }

@@ -1,0 +1,201 @@
+{
+  "slug": "inst-ct-sae-report",
+  "title": "Clinical trial serious adverse event report (CDSCO)",
+  "description": "INVESTIGATOR USE ONLY. Internal capture of a serious adverse event in a clinical trial or BA/BE study (NDCT Rules 2019, Third Schedule, Table 5; initial or follow-up report).",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "5c8aa874-a17d-5b9f-8a9b-2e0f8f5d1c30",
+      "link_id": "note",
+      "text": "Investigator use only. The investigator or sponsor submits to CDSCO (SUGAM) and the ethics committee within 24 hours (NDCT Rules 2019, Rule 42).",
+      "type": "display"
+    },
+    {
+      "id": "20373de9-21c0-5f93-8a7b-c20f44a8d28b",
+      "link_id": "report_type",
+      "text": "Report type",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Initial"
+        },
+        {
+          "value": "Follow-up"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "95be440c-b8f4-5247-8fb2-c8b82cda389a",
+      "link_id": "trial_id",
+      "text": "Trial / protocol ID",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "6f581fcf-5295-5c27-872f-de08e45955ed",
+      "link_id": "ctri_no",
+      "text": "CTRI registration number",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "8f4242cb-3be9-52fa-80c0-f19889a3142d",
+      "link_id": "sae_class",
+      "text": "SAE of death or other than death",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Death"
+        },
+        {
+          "value": "Other than death"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "e6d95dde-a21d-5e34-b3d9-aee85aa4b7d9",
+      "link_id": "suspect_drugs",
+      "text": "Suspected drug(s)",
+      "type": "group",
+      "questions": [
+        {
+          "id": "e9c41578-89be-54f8-8ccb-b8fe4986b834",
+          "link_id": "sd_name",
+          "text": "Generic name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "f92c0fb8-46f8-55bf-a483-d1263af496c9",
+          "link_id": "sd_dose",
+          "text": "Daily dose and regimen (with units)",
+          "type": "string"
+        },
+        {
+          "id": "c10165f9-33d2-5620-9327-525754fedfcd",
+          "link_id": "sd_start",
+          "text": "Start date and time",
+          "type": "dateTime"
+        }
+      ],
+      "repeats": true,
+      "required": true,
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "50401790-b061-5dea-8055-b14781338bc3",
+      "link_id": "description",
+      "text": "Description of the event (body site, severity, signs and symptoms; diagnosis where possible)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "ca3fefda-95ad-50a8-84cd-3e672e6b754f",
+      "link_id": "sae_criteria",
+      "text": "SAE criteria",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Death"
+        },
+        {
+          "value": "Life-threatening"
+        },
+        {
+          "value": "Hospitalisation (initial or prolonged)"
+        },
+        {
+          "value": "Persistent or significant disability / incapacity"
+        },
+        {
+          "value": "Congenital anomaly / birth defect"
+        },
+        {
+          "value": "Other medically important event"
+        }
+      ],
+      "repeats": true,
+      "required": true
+    },
+    {
+      "id": "e22376e7-a29d-5bb0-a738-ff74f27e2167",
+      "link_id": "onset",
+      "text": "Onset date and time",
+      "type": "dateTime",
+      "required": true
+    },
+    {
+      "id": "faaa44ce-e524-569f-b97b-eba51983edf9",
+      "link_id": "pi_causality",
+      "text": "Principal investigator's causality",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Related"
+        },
+        {
+          "value": "Not related"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "bc67095b-6537-5a15-9529-436f0c945f6f",
+      "link_id": "expectedness",
+      "text": "Expectedness against the investigator's brochure / protocol",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Expected"
+        },
+        {
+          "value": "Unexpected"
+        }
+      ]
+    },
+    {
+      "id": "df27ca63-ff0d-5fd7-bed2-158cd4797b0d",
+      "link_id": "outcome",
+      "text": "Outcome",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Recovered"
+        },
+        {
+          "value": "Recovering"
+        },
+        {
+          "value": "Not recovered"
+        },
+        {
+          "value": "Recovered with sequelae"
+        },
+        {
+          "value": "Fatal"
+        },
+        {
+          "value": "Unknown"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "ad84c07b-c0d3-5eb0-87ee-1e8749fae4fc",
+      "link_id": "inv_name",
+      "text": "Investigator name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "fad4792d-c909-57ce-b3db-0bde67154156",
+      "link_id": "other_details",
+      "text": "Other details (trial site, subject code, ethics committee number, other treatments, dechallenge, rechallenge, history, reporting dates)",
+      "type": "text"
+    }
+  ]
+}

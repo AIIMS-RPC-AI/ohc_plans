@@ -1,0 +1,153 @@
+{
+  "slug": "inst-care-level-precautions",
+  "title": "Care level & precautions",
+  "description": "Current care level, isolation, life support and limitation-of-treatment decisions.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "38cc71f0-5a38-5926-b9a7-4d325d02eef2",
+      "link_id": "tag_note",
+      "text": "Update the encounter tags to match this form.",
+      "type": "display"
+    },
+    {
+      "id": "3ec2aaa3-6333-5387-9d21-4532bf2fa842",
+      "link_id": "care_level",
+      "text": "Care level",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Ward"
+        },
+        {
+          "value": "Monitoring"
+        },
+        {
+          "value": "HDU"
+        },
+        {
+          "value": "ICU"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "0cb71aed-9d11-52f0-b928-51cafff0d48a",
+      "link_id": "care_level_start",
+      "text": "Care level start time",
+      "type": "dateTime"
+    },
+    {
+      "id": "0d3cda56-4958-5758-9719-f6aa7fc5dbab",
+      "link_id": "isolation_required",
+      "text": "Isolation required",
+      "type": "boolean"
+    },
+    {
+      "id": "0df3198a-18a7-5dac-9fef-37b58a85b748",
+      "link_id": "isolation_type",
+      "text": "Type of isolation",
+      "type": "choice",
+      "enable_when": [
+        {
+          "question": "isolation_required",
+          "operator": "equals",
+          "answer": true
+        }
+      ],
+      "answer_option": [
+        {
+          "value": "Airborne"
+        },
+        {
+          "value": "Droplet"
+        },
+        {
+          "value": "Contact"
+        },
+        {
+          "value": "Protective"
+        }
+      ],
+      "repeats": true
+    },
+    {
+      "id": "9c20376d-f239-5ec8-b36d-6ff9653dfa0d",
+      "link_id": "organism",
+      "text": "Organism",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "isolation_required",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "9d461a7d-3e2a-5542-af7c-161e8b74a13e",
+      "link_id": "isolation_start",
+      "text": "Isolation start time",
+      "type": "dateTime",
+      "enable_when": [
+        {
+          "question": "isolation_required",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "8658b040-914f-5c71-89e9-f8c055b9f360",
+      "link_id": "life_support",
+      "text": "Life support in use",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Invasive ventilation"
+        },
+        {
+          "value": "NIV"
+        },
+        {
+          "value": "HFNC"
+        },
+        {
+          "value": "Inotropes/vasopressors"
+        },
+        {
+          "value": "ECMO"
+        },
+        {
+          "value": "CRRT"
+        }
+      ],
+      "repeats": true
+    },
+    {
+      "id": "fb9bf619-c9a8-5081-a4f9-05ad7a508983",
+      "link_id": "lot_decision",
+      "text": "Limitation of treatment or DNR decision in place",
+      "type": "boolean"
+    },
+    {
+      "id": "87492396-938e-5e50-b722-b51c2513612e",
+      "link_id": "lot_decision_details",
+      "text": "Decision \u2013 details",
+      "type": "text",
+      "enable_when": [
+        {
+          "question": "lot_decision",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "ec9af2c5-5fbb-5452-8abc-0e04a0a5032c",
+      "link_id": "other_details",
+      "text": "Other details (organism status, isolation reason and end, life-support times, who decided, family discussion)",
+      "type": "text"
+    }
+  ]
+}

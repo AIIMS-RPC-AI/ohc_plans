@@ -60,6 +60,55 @@
           "repeats": true
         },
         {
+          "id": "4e4ec0d0-313b-513c-ae89-211a897f4b30",
+          "link_id": "past_conditions_details",
+          "text": "Known conditions \u2013 details",
+          "type": "text",
+          "enable_when": [
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Diabetes mellitus"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Hypertension"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Coronary artery disease"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Asthma / COPD"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Tuberculosis"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Thyroid disease"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Epilepsy"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Chronic kidney disease"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "f331c25a-4736-58c9-9b60-f5732472b4a4",
           "link_id": "past_other",
           "text": "Other past history / surgeries",
@@ -284,6 +333,45 @@
           "repeats": true
         },
         {
+          "id": "eadaee3a-6789-5f57-ac68-559505459c05",
+          "link_id": "ge_findings_details",
+          "text": "Findings \u2013 details",
+          "type": "text",
+          "enable_when": [
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Pallor"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Icterus"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Cyanosis"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Clubbing"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Lymphadenopathy"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Pedal oedema"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "073abc84-7046-556d-bb37-7cd854e9fe30",
           "link_id": "ge_notes",
           "text": "Notes",
@@ -423,6 +511,35 @@
           "type": "date"
         }
       ]
+    },
+    {
+      "id": "fd92afdc-80c8-551f-a703-f4129e584a84",
+      "link_id": "vg_followup",
+      "text": "Follow-up tasks",
+      "type": "group",
+      "questions": [
+        {
+          "id": "281705db-f632-55b2-8b91-55bb7f2e098c",
+          "link_id": "followup_task",
+          "text": "Task",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "177fb352-f059-5b0e-bc34-51119c66bbd1",
+          "link_id": "followup_due",
+          "text": "Due date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "id": "804138a7-5fbd-5c8a-9ac9-248432759e3c",
+          "link_id": "followup_note",
+          "text": "Note",
+          "type": "text"
+        }
+      ],
+      "repeats": true
     }
   ]
 }

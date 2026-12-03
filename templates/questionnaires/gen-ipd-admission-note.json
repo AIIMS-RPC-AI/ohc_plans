@@ -30,6 +30,60 @@
       "required": true
     },
     {
+      "id": "2c196205-c4a9-517f-8a88-3b47fed19bc3",
+      "link_id": "on_call",
+      "text": "On-call details",
+      "type": "group",
+      "questions": [
+        {
+          "id": "4d50d6f3-5a2d-577d-9898-aeb18635b950",
+          "link_id": "on_call_seen",
+          "text": "Seen while on call?",
+          "type": "boolean"
+        },
+        {
+          "id": "99a31794-0c83-5c0b-b452-2cb130f043ee",
+          "link_id": "on_call_role",
+          "text": "On-call role",
+          "type": "choice",
+          "enable_when": [
+            {
+              "question": "on_call_seen",
+              "operator": "equals",
+              "answer": true
+            }
+          ],
+          "answer_option": [
+            {
+              "value": "JR on call"
+            },
+            {
+              "value": "SR on call"
+            },
+            {
+              "value": "Consultant on call"
+            }
+          ]
+        },
+        {
+          "id": "4afc21bd-b948-55cd-9b5a-16cb44868cf1",
+          "link_id": "on_call_consultant",
+          "text": "Consultant informed (name)",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "on_call_seen",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
       "id": "ec79fe16-a13c-5936-bfbc-14ce7d6326af",
       "link_id": "complaints",
       "text": "Presenting complaints",
@@ -85,6 +139,55 @@
           "repeats": true
         },
         {
+          "id": "5591e3af-3a79-5a7e-8c0b-a8b9bba85b0d",
+          "link_id": "past_conditions_details",
+          "text": "Known conditions \u2013 details",
+          "type": "text",
+          "enable_when": [
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Diabetes mellitus"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Hypertension"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Coronary artery disease"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Asthma / COPD"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Tuberculosis"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Thyroid disease"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Epilepsy"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Chronic kidney disease"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "fa39ef3a-3bf6-5cd1-9e59-b89054e2e23d",
           "link_id": "past_other",
           "text": "Other past history / surgeries",
@@ -130,6 +233,25 @@
           ]
         },
         {
+          "id": "c882d32b-ea8c-5feb-8a1c-eda6d0f5a7b6",
+          "link_id": "tobacco_details",
+          "text": "Tobacco (type, quantity, duration) \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "tobacco",
+              "operator": "equals",
+              "answer": "Current"
+            },
+            {
+              "question": "tobacco",
+              "operator": "equals",
+              "answer": "Former"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "612e21e6-9b03-5ce4-8fd8-85629421b4e7",
           "link_id": "alcohol",
           "text": "Alcohol",
@@ -145,6 +267,25 @@
               "value": "Former"
             }
           ]
+        },
+        {
+          "id": "47f20224-2176-5259-ae10-6072a89ca72e",
+          "link_id": "alcohol_details",
+          "text": "Alcohol (quantity, duration) \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "alcohol",
+              "operator": "equals",
+              "answer": "Current"
+            },
+            {
+              "question": "alcohol",
+              "operator": "equals",
+              "answer": "Former"
+            }
+          ],
+          "enable_behavior": "any"
         },
         {
           "id": "05e26036-31f1-5b11-abbd-f908b9a688ea",
@@ -357,6 +498,45 @@
           "repeats": true
         },
         {
+          "id": "91eb25d4-a2da-5474-a069-a554bd26ec91",
+          "link_id": "ge_findings_details",
+          "text": "Findings \u2013 details",
+          "type": "text",
+          "enable_when": [
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Pallor"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Icterus"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Cyanosis"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Clubbing"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Lymphadenopathy"
+            },
+            {
+              "question": "ge_findings",
+              "operator": "equals",
+              "answer": "Pedal oedema"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "4b21decf-6486-50aa-8313-6c2c55bd63a5",
           "link_id": "ge_notes",
           "text": "Notes",
@@ -439,6 +619,25 @@
       "required": true
     },
     {
+      "id": "ba2baa8b-1336-5eca-a007-7ba14b9d1238",
+      "link_id": "condition_details",
+      "text": "Condition at admission \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "condition",
+          "operator": "equals",
+          "answer": "Serious"
+        },
+        {
+          "question": "condition",
+          "operator": "equals",
+          "answer": "Critical"
+        }
+      ],
+      "enable_behavior": "any"
+    },
+    {
       "id": "8c191d73-3921-563c-bf43-6d3b40be630b",
       "link_id": "diagnosis",
       "text": "Provisional diagnosis",
@@ -457,6 +656,35 @@
       "link_id": "plan",
       "text": "Plan",
       "type": "text"
+    },
+    {
+      "id": "24c4af21-4c05-5399-b796-6a0d758af255",
+      "link_id": "vg_followup",
+      "text": "Follow-up tasks",
+      "type": "group",
+      "questions": [
+        {
+          "id": "ffffafcd-c56d-5b57-8e81-df13d4795c31",
+          "link_id": "followup_task",
+          "text": "Task",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "43f60d52-0f91-5ab8-b6fb-56ee620b58be",
+          "link_id": "followup_due",
+          "text": "Due date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "id": "266a4093-11b0-54cd-ba89-c78834bd61f4",
+          "link_id": "followup_note",
+          "text": "Note",
+          "type": "text"
+        }
+      ],
+      "repeats": true
     }
   ]
 }

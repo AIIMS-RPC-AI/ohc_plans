@@ -1,9 +1,72 @@
 {
   "slug": "inst-phq-9",
   "title": "PHQ-9 (depression)",
-  "description": "Over the last 2 weeks. Public domain (Pfizer). 0-4 minimal, 5-9 mild, 10-14 moderate, 15-19 moderately severe, 20-27 severe.",
+  "description": "Over the last 2 weeks. 0-4 minimal, 5-9 mild, 10-14 moderate, 15-19 moderately severe, 20-27 severe. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.",
   "subject_type": "encounter",
   "questions": [
+    {
+      "id": "4e2f2dce-ba92-5cd4-9545-d8818ad256e0",
+      "link_id": "prom_header",
+      "text": "Administration",
+      "type": "group",
+      "questions": [
+        {
+          "id": "55fad935-98e7-5078-8eba-9ee75dbb5043",
+          "link_id": "prom_completed_by",
+          "text": "Completed by",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Patient (self)"
+            },
+            {
+              "value": "Caregiver or proxy"
+            },
+            {
+              "value": "Staff read aloud and recorded the patient's answers"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "b92914f3-47df-501a-b05c-13f1a791f260",
+          "link_id": "prom_language",
+          "text": "Language administered",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "English"
+            },
+            {
+              "value": "Hindi"
+            },
+            {
+              "value": "Other"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "b3f30f9b-f284-5a9d-b6a4-f97c0efb30e9",
+          "link_id": "prom_language_details",
+          "text": "Language administered \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "prom_language",
+              "operator": "equals",
+              "answer": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5ac0225b-c054-556b-b389-bbf58271b62c",
+      "link_id": "phq9_stem",
+      "text": "Over the last 2 weeks, how often have you been bothered by any of the following problems?",
+      "type": "display"
+    },
     {
       "id": "b888e13d-bc3f-5faa-aa21-de7425144d68",
       "link_id": "phq9_1",
@@ -132,7 +195,7 @@
     {
       "id": "733b758e-2ebb-54e8-bc8b-98dc50592750",
       "link_id": "phq9_6",
-      "text": "Feeling bad about yourself, or that you are a failure or have let yourself or your family down",
+      "text": "Feeling bad about yourself \u2014 or that you are a failure or have let yourself or your family down",
       "type": "choice",
       "answer_option": [
         {
@@ -182,7 +245,7 @@
     {
       "id": "4f3c804b-0dc2-569e-9557-bf94e6ff4e2b",
       "link_id": "phq9_8",
-      "text": "Moving or speaking so slowly that other people could have noticed, or being so fidgety or restless that you have been moving around a lot more than usual",
+      "text": "Moving or speaking so slowly that other people could have noticed? Or the opposite \u2014 being so fidgety or restless that you have been moving around a lot more than usual",
       "type": "choice",
       "answer_option": [
         {
@@ -207,7 +270,7 @@
     {
       "id": "77b2d0a7-c841-57d3-8f3c-80bbba80336c",
       "link_id": "phq9_9",
-      "text": "Thoughts that you would be better off dead, or of hurting yourself in some way",
+      "text": "Thoughts that you would be better off dead or of hurting yourself in some way",
       "type": "choice",
       "answer_option": [
         {
@@ -242,6 +305,26 @@
       "is_observation": true,
       "read_only": true,
       "formula": "sum(phq9_1, phq9_2, phq9_3, phq9_4, phq9_5, phq9_6, phq9_7, phq9_8, phq9_9)"
+    },
+    {
+      "id": "8cd0c231-743b-51ad-8b7f-ae55307fe309",
+      "link_id": "phq9_difficulty",
+      "text": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Not difficult at all"
+        },
+        {
+          "value": "Somewhat difficult"
+        },
+        {
+          "value": "Very difficult"
+        },
+        {
+          "value": "Extremely difficult"
+        }
+      ]
     }
   ]
 }

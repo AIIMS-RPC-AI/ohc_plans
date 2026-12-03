@@ -142,6 +142,87 @@
       "type": "text"
     },
     {
+      "id": "4df6dbb6-fd89-5bed-a374-f84acacd4bbc",
+      "link_id": "items_used",
+      "text": "Items used",
+      "type": "group",
+      "questions": [
+        {
+          "id": "1adddc39-aef0-5d50-a6f1-6f4a6a99e610",
+          "link_id": "item_name",
+          "text": "Item / description",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "307413f8-86a3-5fbd-9782-2fceafd4f4ca",
+          "link_id": "item_qty",
+          "text": "Quantity",
+          "type": "integer"
+        },
+        {
+          "id": "c511c698-d835-5729-b12c-7664a6a62418",
+          "link_id": "item_size",
+          "text": "Size / specification",
+          "type": "string"
+        },
+        {
+          "id": "0bd79d34-dc9f-536d-9467-83eb3f8b63cc",
+          "link_id": "item_maker",
+          "text": "Manufacturer / brand",
+          "type": "string"
+        },
+        {
+          "id": "8a1d9704-b42f-5893-ad8e-1b9c7ff4c9c5",
+          "link_id": "item_lot",
+          "text": "Lot / batch no.",
+          "type": "string"
+        },
+        {
+          "id": "90bcdfa9-92d6-5b88-afb0-53848332131c",
+          "link_id": "item_serial",
+          "text": "Serial no.",
+          "type": "string"
+        },
+        {
+          "id": "3c8fd49e-8886-5a22-b4b6-20a67516bcf5",
+          "link_id": "item_implanted",
+          "text": "Implanted?",
+          "type": "boolean"
+        }
+      ],
+      "repeats": true,
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "cd4e8a33-c38b-5b9f-a31d-6c1b9c189687",
+      "link_id": "items_implant_note",
+      "text": "Record each implant with serial/lot in the Implant record form and add the patient alert tag.",
+      "type": "display"
+    },
+    {
+      "id": "bfd99d53-3fee-505a-ada8-2d068cbdaa07",
+      "link_id": "counts_correct",
+      "text": "Swab, patty/cottonoid, needle and instrument counts correct",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "4b033ba7-7837-57f7-b04d-66627f2f833e",
+      "link_id": "counts_actions",
+      "text": "Counts \u2013 actions taken",
+      "type": "text",
+      "enable_when": [
+        {
+          "question": "counts_correct",
+          "operator": "equals",
+          "answer": false
+        }
+      ]
+    },
+    {
       "id": "d82ec933-ad73-5006-ae01-a22ed761d3a6",
       "link_id": "haemostasis",
       "text": "Haemostasis",

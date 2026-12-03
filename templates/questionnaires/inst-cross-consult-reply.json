@@ -1,0 +1,177 @@
+{
+  "slug": "inst-cross-consult-reply",
+  "title": "Cross-consultation reply",
+  "description": "Consultant's opinion on a cross-consultation, including on-call capacity.",
+  "subject_type": "referral",
+  "questions": [
+    {
+      "id": "b547726e-2c94-5330-85b9-71888dba09ac",
+      "link_id": "seen_at",
+      "text": "Date and time seen",
+      "type": "dateTime",
+      "required": true
+    },
+    {
+      "id": "24d3b153-ee17-56b5-98e8-ae93e08f1d23",
+      "link_id": "on_call",
+      "text": "On-call details",
+      "type": "group",
+      "questions": [
+        {
+          "id": "f9258b15-a8e2-59be-a8b5-1005a98aec63",
+          "link_id": "on_call_seen",
+          "text": "Seen while on call?",
+          "type": "boolean"
+        },
+        {
+          "id": "2269057f-4ff6-50b1-96d4-13a70232a64a",
+          "link_id": "on_call_role",
+          "text": "On-call role",
+          "type": "choice",
+          "enable_when": [
+            {
+              "question": "on_call_seen",
+              "operator": "equals",
+              "answer": true
+            }
+          ],
+          "answer_option": [
+            {
+              "value": "JR on call"
+            },
+            {
+              "value": "SR on call"
+            },
+            {
+              "value": "Consultant on call"
+            }
+          ]
+        },
+        {
+          "id": "233f8254-bd1e-5012-b2c3-3ccc3d17e1cb",
+          "link_id": "on_call_consultant",
+          "text": "Consultant informed (name)",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "on_call_seen",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "bb3b5f60-3f94-5493-9319-3fee23f9b533",
+      "link_id": "history_exam",
+      "text": "History and examination",
+      "type": "text"
+    },
+    {
+      "id": "de95f1ef-1431-5866-87fd-a0ade620579d",
+      "link_id": "impression",
+      "text": "Impression or provisional diagnosis",
+      "type": "text"
+    },
+    {
+      "id": "bb58dd5d-d47c-5076-829a-6723ebe6eac3",
+      "link_id": "recommendations",
+      "text": "Recommendations",
+      "type": "text",
+      "templates": [
+        {
+          "name": "Review after investigations",
+          "content": "Advised the investigations below. Will review once reports are available."
+        },
+        {
+          "name": "Continue current management",
+          "content": "Continue current management. No change advised from our side."
+        },
+        {
+          "name": "Transfer of care",
+          "content": "Patient accepted under our care. Please arrange transfer."
+        }
+      ]
+    },
+    {
+      "id": "b3f01b6c-edb8-57d9-b246-5557ec39a698",
+      "link_id": "investigations",
+      "text": "Investigations advised",
+      "type": "text"
+    },
+    {
+      "id": "fe5d1ee5-c103-5aee-ae54-f4ae09cebae5",
+      "link_id": "medication_advice",
+      "text": "Medication advice (the primary team prescribes)",
+      "type": "text"
+    },
+    {
+      "id": "f779f1f0-5f70-57cc-8357-4dadd7f56220",
+      "link_id": "follow_up",
+      "text": "Follow-up",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Will review"
+        },
+        {
+          "value": "SOS (call if needed)"
+        },
+        {
+          "value": "Transfer of care accepted"
+        },
+        {
+          "value": "Signed off"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "a00b2e67-0fa9-57b3-a47b-c7c00dd3d8c7",
+      "link_id": "supervision",
+      "text": "Supervision",
+      "type": "group",
+      "questions": [
+        {
+          "id": "324a1eb9-d37d-5310-bf0d-5b3cf8df4c49",
+          "link_id": "replier_is_resident",
+          "text": "Replying doctor is a resident",
+          "type": "boolean"
+        },
+        {
+          "id": "ec6e104f-00b8-5750-9647-2dff3179ea19",
+          "link_id": "consultant_informed",
+          "text": "Consultant informed",
+          "type": "boolean",
+          "enable_when": [
+            {
+              "question": "replier_is_resident",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "36c0f5c9-1195-57c8-8c33-550ff2fd5043",
+          "link_id": "consultant_name",
+          "text": "Consultant's name",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "replier_is_resident",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    }
+  ]
+}

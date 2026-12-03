@@ -256,6 +256,55 @@
           "repeats": true
         },
         {
+          "id": "b89f60e6-4718-5966-9648-5dea6bf419df",
+          "link_id": "past_conditions_details",
+          "text": "Known conditions \u2013 details",
+          "type": "text",
+          "enable_when": [
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Diabetes mellitus"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Hypertension"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Coronary artery disease"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Asthma / COPD"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Tuberculosis"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Thyroid disease"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Epilepsy"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Chronic kidney disease"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "66261b67-b339-50be-abae-54eeb6d5091e",
           "link_id": "past_other",
           "text": "Other past history / surgeries",
@@ -585,6 +634,25 @@
           ]
         },
         {
+          "id": "fdf1332a-4a50-5014-8461-f69a7f89011d",
+          "link_id": "pupil_r_react_details",
+          "text": "Right pupil reaction \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "pupil_r_react",
+              "operator": "equals",
+              "answer": "Sluggish"
+            },
+            {
+              "question": "pupil_r_react",
+              "operator": "equals",
+              "answer": "Fixed"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "36e41b0e-a09f-5cda-a4f5-0271b6dc3d41",
           "link_id": "pupil_l_size",
           "text": "Left pupil size (mm)",
@@ -606,6 +674,25 @@
               "value": "Fixed"
             }
           ]
+        },
+        {
+          "id": "f6591b98-69e6-5171-9bad-2158f4c93146",
+          "link_id": "pupil_l_react_details",
+          "text": "Left pupil reaction \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "pupil_l_react",
+              "operator": "equals",
+              "answer": "Sluggish"
+            },
+            {
+              "question": "pupil_l_react",
+              "operator": "equals",
+              "answer": "Fixed"
+            }
+          ],
+          "enable_behavior": "any"
         }
       ],
       "styling_metadata": {

@@ -32,6 +32,60 @@
       ]
     },
     {
+      "id": "fbfffaaf-e956-5d8b-8f27-50d7c2855ed6",
+      "link_id": "on_call",
+      "text": "On-call details",
+      "type": "group",
+      "questions": [
+        {
+          "id": "701ef33b-dbf9-5380-9f2e-d00d5ac1fdc5",
+          "link_id": "on_call_seen",
+          "text": "Seen while on call?",
+          "type": "boolean"
+        },
+        {
+          "id": "31c915bb-fa44-518b-ba9d-77a953db38f5",
+          "link_id": "on_call_role",
+          "text": "On-call role",
+          "type": "choice",
+          "enable_when": [
+            {
+              "question": "on_call_seen",
+              "operator": "equals",
+              "answer": true
+            }
+          ],
+          "answer_option": [
+            {
+              "value": "JR on call"
+            },
+            {
+              "value": "SR on call"
+            },
+            {
+              "value": "Consultant on call"
+            }
+          ]
+        },
+        {
+          "id": "5389974a-2be7-570f-a828-fcd6963279db",
+          "link_id": "on_call_consultant",
+          "text": "Consultant informed (name)",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "on_call_seen",
+              "operator": "equals",
+              "answer": true
+            }
+          ]
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
       "id": "bd06d6de-acae-5794-971b-7352f862f5bb",
       "link_id": "subjective",
       "text": "Subjective",
@@ -270,6 +324,35 @@
           "answer": true
         }
       ]
+    },
+    {
+      "id": "8f98753a-264d-5dac-9cda-f9f570ac7c5b",
+      "link_id": "vg_followup",
+      "text": "Follow-up tasks",
+      "type": "group",
+      "questions": [
+        {
+          "id": "aad07774-6028-557d-adc2-e39ca419d579",
+          "link_id": "followup_task",
+          "text": "Task",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "d4a52322-b7fb-54a2-afc9-3e60f0d95c30",
+          "link_id": "followup_due",
+          "text": "Due date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "id": "8651f01e-e4c9-56d8-adca-45cdf1a2b045",
+          "link_id": "followup_note",
+          "text": "Note",
+          "type": "text"
+        }
+      ],
+      "repeats": true
     }
   ]
 }

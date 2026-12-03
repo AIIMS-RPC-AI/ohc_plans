@@ -76,6 +76,25 @@
           "required": true
         },
         {
+          "id": "7ccbc13e-af46-5039-9697-b06b2050724f",
+          "link_id": "mallampati_details",
+          "text": "Mallampati class \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "mallampati",
+              "operator": "equals",
+              "answer": "III"
+            },
+            {
+              "question": "mallampati",
+              "operator": "equals",
+              "answer": "IV"
+            }
+          ],
+          "enable_behavior": "any"
+        },
+        {
           "id": "e36adca0-e2dc-5402-aaba-34f161358d49",
           "link_id": "mouth_opening",
           "text": "Mouth opening (cm)",
@@ -92,6 +111,19 @@
             },
             {
               "value": "Restricted"
+            }
+          ]
+        },
+        {
+          "id": "4054269b-e683-5ab2-9b5b-5e1c70ee2e08",
+          "link_id": "neck_movement_details",
+          "text": "Neck movement \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "neck_movement",
+              "operator": "equals",
+              "answer": "Restricted"
             }
           ]
         },
@@ -118,6 +150,35 @@
             }
           ],
           "repeats": true
+        },
+        {
+          "id": "6eabcf2c-60b4-5db5-b751-6c953b4b6cd4",
+          "link_id": "dentition_details",
+          "text": "Dentition \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "dentition",
+              "operator": "equals",
+              "answer": "Loose teeth"
+            },
+            {
+              "question": "dentition",
+              "operator": "equals",
+              "answer": "Dentures"
+            },
+            {
+              "question": "dentition",
+              "operator": "equals",
+              "answer": "Missing teeth"
+            },
+            {
+              "question": "dentition",
+              "operator": "equals",
+              "answer": "Prominent incisors"
+            }
+          ],
+          "enable_behavior": "any"
         }
       ],
       "styling_metadata": {
@@ -165,6 +226,55 @@
             }
           ],
           "repeats": true
+        },
+        {
+          "id": "451cb6fe-14e3-54ba-956b-aeb5ecda72c6",
+          "link_id": "past_conditions_details",
+          "text": "Known conditions \u2013 details",
+          "type": "text",
+          "enable_when": [
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Diabetes mellitus"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Hypertension"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Coronary artery disease"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Asthma / COPD"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Tuberculosis"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Thyroid disease"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Epilepsy"
+            },
+            {
+              "question": "past_conditions",
+              "operator": "equals",
+              "answer": "Chronic kidney disease"
+            }
+          ],
+          "enable_behavior": "any"
         },
         {
           "id": "3b7239d3-25b5-5591-91d2-24aa76928878",
@@ -239,6 +349,30 @@
         }
       ],
       "required": true
+    },
+    {
+      "id": "494c0585-dcf8-5f0b-b8b4-ee57341733b7",
+      "link_id": "fitness_details",
+      "text": "Fit for surgery \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "fitness",
+          "operator": "equals",
+          "answer": "Fit with risk"
+        },
+        {
+          "question": "fitness",
+          "operator": "equals",
+          "answer": "Optimisation needed"
+        },
+        {
+          "question": "fitness",
+          "operator": "equals",
+          "answer": "Unfit"
+        }
+      ],
+      "enable_behavior": "any"
     }
   ]
 }

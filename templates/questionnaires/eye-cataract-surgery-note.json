@@ -1,0 +1,316 @@
+{
+  "slug": "eye-cataract-surgery-note",
+  "title": "Cataract surgery operation note",
+  "description": "Cataract operation note: eye, anaesthesia, procedure, steps, items used (IOL etc.), complications and post-op advice.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "2bad3107-ab6c-5b72-b671-e23159b6b81b",
+      "link_id": "eye",
+      "text": "Eye",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Right"
+        },
+        {
+          "value": "Left"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "1607ccb9-2990-5e8a-b10e-108375c56f01",
+      "link_id": "team",
+      "text": "Team",
+      "type": "group",
+      "questions": [
+        {
+          "id": "fb223abf-6c69-57da-9850-d4f1255e4a59",
+          "link_id": "surgeon",
+          "text": "Surgeon",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "03f2b9b2-cc29-5a30-9355-459764205182",
+          "link_id": "assistant",
+          "text": "Assistant",
+          "type": "string"
+        },
+        {
+          "id": "c614b878-32e0-5b20-85a2-805f8ed84da3",
+          "link_id": "duration_min",
+          "text": "Duration (minutes)",
+          "type": "integer"
+        }
+      ],
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "e122283d-d72e-5f67-b91c-5b50f76ff82b",
+      "link_id": "anaesthesia",
+      "text": "Anaesthesia",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Topical"
+        },
+        {
+          "value": "Intracameral"
+        },
+        {
+          "value": "Peribulbar"
+        },
+        {
+          "value": "Retrobulbar"
+        },
+        {
+          "value": "Sub-Tenon"
+        },
+        {
+          "value": "General"
+        }
+      ],
+      "repeats": true
+    },
+    {
+      "id": "d0374e53-ef13-593a-8381-5cc75fb6758a",
+      "link_id": "procedure",
+      "text": "Procedure",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Phacoemulsification"
+        },
+        {
+          "value": "Manual SICS"
+        },
+        {
+          "value": "ECCE"
+        },
+        {
+          "value": "Femtosecond laser-assisted"
+        },
+        {
+          "value": "ICCE"
+        },
+        {
+          "value": "Lens aspiration (paediatric)"
+        }
+      ],
+      "repeats": true,
+      "required": true
+    },
+    {
+      "id": "7a9f96c5-24a1-5f38-bc78-906af7e4b2bd",
+      "link_id": "incision",
+      "text": "Incision (site, size, side ports)",
+      "type": "string"
+    },
+    {
+      "id": "90a3aee8-58ce-510e-8722-7963f52fb149",
+      "link_id": "steps_used",
+      "text": "Steps",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Trypan blue"
+        },
+        {
+          "value": "Hydrodissection"
+        },
+        {
+          "value": "Iris hooks or ring"
+        },
+        {
+          "value": "Capsular tension ring"
+        },
+        {
+          "value": "Anterior vitrectomy"
+        }
+      ],
+      "repeats": true
+    },
+    {
+      "id": "89594e80-2024-52e8-b5e0-c21b7faee2fc",
+      "link_id": "items_used",
+      "text": "Items used",
+      "type": "group",
+      "questions": [
+        {
+          "id": "8c9d896b-de6c-5560-b6f6-6ceca1e092f6",
+          "link_id": "item_name",
+          "text": "Item / description",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "aef8ce69-e79b-5292-ab94-cce0fcf117fe",
+          "link_id": "item_qty",
+          "text": "Quantity",
+          "type": "integer"
+        },
+        {
+          "id": "b7f3d7fa-ce82-5d17-8546-9efa510165ed",
+          "link_id": "item_size",
+          "text": "Size / specification",
+          "type": "string"
+        },
+        {
+          "id": "c5720051-7452-5f78-834c-c8379d4fd512",
+          "link_id": "item_maker",
+          "text": "Manufacturer / brand",
+          "type": "string"
+        },
+        {
+          "id": "95f444b2-933a-582b-b8d4-ba2bccfd207c",
+          "link_id": "item_lot",
+          "text": "Lot / batch no.",
+          "type": "string"
+        },
+        {
+          "id": "6356d35b-e838-5852-8ea2-36f4ff6213ba",
+          "link_id": "item_serial",
+          "text": "Serial no.",
+          "type": "string"
+        },
+        {
+          "id": "284d5b02-1dee-5f94-928a-9bfe628d96a6",
+          "link_id": "item_implanted",
+          "text": "Implanted?",
+          "type": "boolean"
+        }
+      ],
+      "repeats": true,
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "6f814ee5-9f66-5413-b98e-b0425850be8f",
+      "link_id": "items_implant_note",
+      "text": "Record each implant with serial/lot in the Implant record form and add the patient alert tag.",
+      "type": "display"
+    },
+    {
+      "id": "169b8be1-ed29-59a8-8ff7-ccb0066f6567",
+      "link_id": "complications",
+      "text": "Intraoperative complications",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "None"
+        },
+        {
+          "value": "Posterior capsule rupture"
+        },
+        {
+          "value": "Vitreous loss"
+        },
+        {
+          "value": "Zonular dialysis"
+        },
+        {
+          "value": "Dropped nucleus/fragment"
+        },
+        {
+          "value": "Iris prolapse/trauma"
+        },
+        {
+          "value": "Descemet detachment"
+        },
+        {
+          "value": "Suprachoroidal haemorrhage"
+        },
+        {
+          "value": "Wound burn"
+        },
+        {
+          "value": "Other"
+        }
+      ],
+      "repeats": true,
+      "required": true
+    },
+    {
+      "id": "948fbe7f-d34d-5dfc-8685-39aec5ae67a8",
+      "link_id": "complications_details",
+      "text": "Intraoperative complications \u2013 details",
+      "type": "text",
+      "enable_when": [
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Posterior capsule rupture"
+        },
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Vitreous loss"
+        },
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Zonular dialysis"
+        },
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Dropped nucleus/fragment"
+        },
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Iris prolapse/trauma"
+        },
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Descemet detachment"
+        },
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Suprachoroidal haemorrhage"
+        },
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Wound burn"
+        },
+        {
+          "question": "complications",
+          "operator": "equals",
+          "answer": "Other"
+        }
+      ],
+      "enable_behavior": "any"
+    },
+    {
+      "id": "93f0e4b1-41c2-5d82-805b-0966e594ed16",
+      "link_id": "iop_end",
+      "text": "IOP at end of surgery",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Normal"
+        },
+        {
+          "value": "Soft"
+        },
+        {
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "id": "4cabaef2-0d2c-52b9-ab38-db3b0a12ffd1",
+      "link_id": "postop_medication",
+      "text": "Post-operative medication advice",
+      "type": "text"
+    }
+  ]
+}

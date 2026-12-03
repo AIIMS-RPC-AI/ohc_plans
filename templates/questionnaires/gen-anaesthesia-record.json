@@ -345,6 +345,19 @@
           ]
         },
         {
+          "id": "85fe4dd6-e6c0-5bd1-9ca5-9d2ed1061245",
+          "link_id": "reversal_details",
+          "text": "Reversal \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "reversal",
+              "operator": "equals",
+              "answer": "Not given"
+            }
+          ]
+        },
+        {
           "id": "245516ee-fa0f-5032-b0a8-c815df340b46",
           "link_id": "extubation_status",
           "text": "Extubation status",
@@ -358,6 +371,19 @@
             },
             {
               "value": "Not applicable"
+            }
+          ]
+        },
+        {
+          "id": "d20edfc3-e0bf-57ef-bd1b-5364aa283186",
+          "link_id": "extubation_status_details",
+          "text": "Extubation status \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "extubation_status",
+              "operator": "equals",
+              "answer": "Kept intubated"
             }
           ]
         }

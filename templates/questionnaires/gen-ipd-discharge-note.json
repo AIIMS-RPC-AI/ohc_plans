@@ -50,6 +50,30 @@
       "required": true
     },
     {
+      "id": "2277d9c3-e435-5a69-aa32-dc9b92397d38",
+      "link_id": "condition_details",
+      "text": "Condition at discharge \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "condition",
+          "operator": "equals",
+          "answer": "Worse"
+        },
+        {
+          "question": "condition",
+          "operator": "equals",
+          "answer": "Left against medical advice"
+        },
+        {
+          "question": "condition",
+          "operator": "equals",
+          "answer": "Referred"
+        }
+      ],
+      "enable_behavior": "any"
+    },
+    {
       "id": "55caebbb-a166-5d49-a712-5dc4b79fb516",
       "link_id": "discharge_rx",
       "text": "Discharge medications",

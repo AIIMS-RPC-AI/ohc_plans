@@ -1,0 +1,268 @@
+{
+  "slug": "inst-aefi-crf",
+  "title": "AEFI case reporting form (serious / severe)",
+  "description": "Internal capture of a serious or severe adverse event following immunisation (AEFI Case Reporting Form, SAFE-VAC). The District Immunization Officer section is not included.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "6572f016-47c7-5d5a-a64b-828483fca41f",
+      "link_id": "note",
+      "text": "Internal capture only; the doctor's form goes to the DIO within 24 hours, who enters it in SAFE-VAC.",
+      "type": "display"
+    },
+    {
+      "id": "d82d0655-66fc-5fd7-8a1a-edf5530a2bb7",
+      "link_id": "reporter_name",
+      "text": "Reporting doctor (name, designation, posting, phone, email)",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "362994fa-aa9f-5560-8ffa-7e923ab774ca",
+      "link_id": "vaccinated_at",
+      "text": "Date and time of vaccination",
+      "type": "dateTime",
+      "required": true
+    },
+    {
+      "id": "ac767193-e185-5b04-a750-71782a6012a5",
+      "link_id": "vaccines",
+      "text": "Vaccines and diluents given to the case in this session",
+      "type": "group",
+      "questions": [
+        {
+          "id": "7ece6192-e4bd-5025-bb01-915e42fa4ea2",
+          "link_id": "vaccine_name",
+          "text": "Vaccine or diluent",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "f6639a88-e12b-5b5e-9a8b-ab4a0f4edc5f",
+          "link_id": "dose_no",
+          "text": "Dose number",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Birth / zero"
+            },
+            {
+              "value": "1st"
+            },
+            {
+              "value": "2nd"
+            },
+            {
+              "value": "3rd"
+            },
+            {
+              "value": "Booster 1"
+            },
+            {
+              "value": "Booster 2"
+            },
+            {
+              "value": "Campaign"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "ed35919e-be80-5c2b-a45f-490b8e6490cd",
+          "link_id": "vaccine_manufacturer",
+          "text": "Manufacturer / brand name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "efad8e59-6a40-58ac-ae63-4e63cad4e875",
+          "link_id": "vaccine_batch",
+          "text": "Batch / lot number",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "repeats": true,
+      "required": true,
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "49d03030-9a6a-5234-a715-a6f2f39413cc",
+      "link_id": "event_type",
+      "text": "Type of adverse event",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Serious"
+        },
+        {
+          "value": "Severe"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "9769cc04-58e0-53cb-9cb1-84530ecef89d",
+      "link_id": "serious_criteria",
+      "text": "If serious, specify",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Death"
+        },
+        {
+          "value": "Hospitalization"
+        },
+        {
+          "value": "Cluster"
+        },
+        {
+          "value": "Persistent or significant disability"
+        },
+        {
+          "value": "Congenital anomaly or birth defect"
+        },
+        {
+          "value": "Media, community or parental concern"
+        }
+      ],
+      "repeats": true,
+      "enable_when": [
+        {
+          "question": "event_type",
+          "operator": "equals",
+          "answer": "Serious"
+        }
+      ]
+    },
+    {
+      "id": "131ff410-0fd0-56dc-8e02-9b7dd1ae5a0f",
+      "link_id": "cluster",
+      "text": "Part of a cluster?",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Yes"
+        },
+        {
+          "value": "No"
+        },
+        {
+          "value": "Unknown"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "d6843311-6659-5fd7-ad53-550608d18d91",
+      "link_id": "clinical_events",
+      "text": "Clinical adverse events",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Severe local reaction"
+        },
+        {
+          "value": "Fever"
+        },
+        {
+          "value": "Seizures"
+        },
+        {
+          "value": "Injection site abscess"
+        },
+        {
+          "value": "Sepsis"
+        },
+        {
+          "value": "Encephalopathy"
+        },
+        {
+          "value": "Toxic shock syndrome"
+        },
+        {
+          "value": "Thrombocytopenia"
+        },
+        {
+          "value": "Allergic reaction"
+        },
+        {
+          "value": "Anaphylaxis"
+        },
+        {
+          "value": "Intussusception"
+        },
+        {
+          "value": "Lymphadenitis"
+        },
+        {
+          "value": "Acute flaccid paralysis"
+        },
+        {
+          "value": "Hypotonic hypo-responsive episode (HHE)"
+        },
+        {
+          "value": "Unexplained death"
+        },
+        {
+          "value": "Anxiety reaction"
+        }
+      ],
+      "repeats": true,
+      "required": true
+    },
+    {
+      "id": "28b816de-18aa-5aca-bc3c-d3bbee973ec7",
+      "link_id": "onset_at",
+      "text": "Date and time of first symptom",
+      "type": "dateTime",
+      "required": true
+    },
+    {
+      "id": "65c601a1-9e6f-57f3-98c0-4c774cf7451e",
+      "link_id": "description",
+      "text": "Description of the AEFI (sequence of events, signs and symptoms after vaccination)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "36ca3d69-328a-570e-bace-f44775da4688",
+      "link_id": "hospitalised",
+      "text": "Hospitalised (in-patient admission)?",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "99af94ff-e947-5347-8be3-1734f6e38724",
+      "link_id": "current_status",
+      "text": "Current status of the patient",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Recovered completely"
+        },
+        {
+          "value": "Recovered with sequelae"
+        },
+        {
+          "value": "Still under treatment"
+        },
+        {
+          "value": "Death"
+        },
+        {
+          "value": "Unknown"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "8e50d332-d9c1-5a83-bd6a-c17a85561b0b",
+      "link_id": "other_details",
+      "text": "Other details",
+      "type": "text"
+    }
+  ]
+}

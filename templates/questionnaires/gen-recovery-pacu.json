@@ -145,6 +145,19 @@
       "type": "boolean"
     },
     {
+      "id": "caf5637a-1046-51a1-bf68-efe86b9d420b",
+      "link_id": "ponv_details",
+      "text": "Post-operative nausea or vomiting \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "ponv",
+          "operator": "equals",
+          "answer": true
+        }
+      ]
+    },
+    {
       "id": "b05d3df5-4376-568c-8863-0b230332c4b8",
       "link_id": "vitals_snapshot",
       "text": "Vitals",
@@ -229,6 +242,19 @@
       "text": "PACU discharge criteria met",
       "type": "boolean",
       "required": true
+    },
+    {
+      "id": "4e25a3fd-30f3-54ad-ac62-619c87442135",
+      "link_id": "discharge_criteria_met_details",
+      "text": "PACU discharge criteria met \u2013 details",
+      "type": "string",
+      "enable_when": [
+        {
+          "question": "discharge_criteria_met",
+          "operator": "equals",
+          "answer": false
+        }
+      ]
     },
     {
       "id": "fc4d9784-fa96-54af-8557-9541dcc8d996",

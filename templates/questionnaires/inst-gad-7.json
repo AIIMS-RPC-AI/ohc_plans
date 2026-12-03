@@ -1,13 +1,76 @@
 {
   "slug": "inst-gad-7",
   "title": "GAD-7 (anxiety)",
-  "description": "Over the last 2 weeks. Public domain (Pfizer). 0-4 minimal, 5-9 mild, 10-14 moderate, 15-21 severe.",
+  "description": "Over the last 2 weeks. 0-4 minimal, 5-9 mild, 10-14 moderate, 15-21 severe. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.",
   "subject_type": "encounter",
   "questions": [
     {
+      "id": "f22a82c1-428f-5773-b5dd-5b61a046b3a6",
+      "link_id": "prom_header",
+      "text": "Administration",
+      "type": "group",
+      "questions": [
+        {
+          "id": "95ae9d9e-dbeb-5652-9ea4-0cbec79aba63",
+          "link_id": "prom_completed_by",
+          "text": "Completed by",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Patient (self)"
+            },
+            {
+              "value": "Caregiver or proxy"
+            },
+            {
+              "value": "Staff read aloud and recorded the patient's answers"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "1c6cfaab-ed38-541c-a370-6e745c84863a",
+          "link_id": "prom_language",
+          "text": "Language administered",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "English"
+            },
+            {
+              "value": "Hindi"
+            },
+            {
+              "value": "Other"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "0260a3dc-b9b6-531a-8e77-0c72f8721037",
+          "link_id": "prom_language_details",
+          "text": "Language administered \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "prom_language",
+              "operator": "equals",
+              "answer": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "657bbbba-f3d6-5a4e-bb48-bd02cb45f8c3",
+      "link_id": "gad7_stem",
+      "text": "Over the last 2 weeks, how often have you been bothered by the following problems?",
+      "type": "display"
+    },
+    {
       "id": "8d4eaa55-5d59-5a9e-9fb0-3d4bcb00b7a7",
       "link_id": "gad7_1",
-      "text": "Feeling nervous, anxious, or on edge",
+      "text": "Feeling nervous, anxious or on edge",
       "type": "choice",
       "answer_option": [
         {
@@ -157,7 +220,7 @@
     {
       "id": "c428a2b9-6170-5ae1-adf5-86e40c2c5a24",
       "link_id": "gad7_7",
-      "text": "Feeling afraid, as if something awful might happen",
+      "text": "Feeling afraid as if something awful might happen",
       "type": "choice",
       "answer_option": [
         {

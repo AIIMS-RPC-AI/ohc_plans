@@ -67,6 +67,25 @@ def choice(slug, link_id, text, options, repeats=None, **extra):
     )
 
 
+def with_details(slug, q, triggers, label=None, qtype="string"):
+    """[q, details] where the free-text `<link_id>_details` shows only for the trigger answers.
+
+    triggers: option values (True/False for booleans) that count as abnormal/positive. Several
+    triggers use enable_behavior "any" so a multi-select shows it when any one is picked (care_fe
+    matches a condition against every selected value). Each trigger must equal an option exactly.
+    """
+    lid = q["link_id"]
+    details = _q(
+        slug,
+        f"{lid}_details",
+        f"{label or q['text']} \u2013 details",
+        qtype,
+        enable_when=[{"question": lid, "operator": "equals", "answer": t} for t in triggers],
+        enable_behavior="any" if len(triggers) > 1 else None,
+    )
+    return [q, details]
+
+
 def scored(slug, link_id, text, options):
     """Instrument item: option values are the item scores, displayed with labels."""
     return _q(
@@ -125,14 +144,21 @@ def past_history(s):
         "past_history",
         "Past history",
         [
-            choice(
+            *with_details(
                 s,
-                "past_conditions",
-                "Known conditions",
+                choice(
+                    s,
+                    "past_conditions",
+                    "Known conditions",
+                    ["Diabetes mellitus", "Hypertension", "Coronary artery disease",
+                     "Asthma / COPD", "Tuberculosis", "Thyroid disease", "Epilepsy",
+                     "Chronic kidney disease", "None"],
+                    repeats=True,
+                ),
                 ["Diabetes mellitus", "Hypertension", "Coronary artery disease",
                  "Asthma / COPD", "Tuberculosis", "Thyroid disease", "Epilepsy",
-                 "Chronic kidney disease", "None"],
-                repeats=True,
+                 "Chronic kidney disease"],
+                qtype="text",
             ),
             _q(s, "past_other", "Other past history / surgeries", "text"),
         ],
@@ -145,13 +171,18 @@ def general_exam(s):
         "general_exam",
         "General examination",
         [
-            choice(
+            *with_details(
                 s,
-                "ge_findings",
-                "Findings",
-                ["Pallor", "Icterus", "Cyanosis", "Clubbing", "Lymphadenopathy",
-                 "Pedal oedema", "None"],
-                repeats=True,
+                choice(
+                    s,
+                    "ge_findings",
+                    "Findings",
+                    ["Pallor", "Icterus", "Cyanosis", "Clubbing", "Lymphadenopathy",
+                     "Pedal oedema", "None"],
+                    repeats=True,
+                ),
+                ["Pallor", "Icterus", "Cyanosis", "Clubbing", "Lymphadenopathy", "Pedal oedema"],
+                qtype="text",
             ),
             _q(s, "ge_notes", "Notes", "text"),
         ],
@@ -178,6 +209,7 @@ def systemic_exam(s):
 
 # --- questionnaires --------------------------------------------------------------
 def opd_consultation():
+    from questionnaires_followup import followup_block  # lazy: that module imports this one
     s = "gen-opd-consultation"
     return {
         "slug": s,
@@ -206,11 +238,14 @@ def opd_consultation():
                 choice(s, "follow_up_in", "Review after", ["3 days", "1 week", "2 weeks", "1 month", "3 months", "As needed"]),
                 _q(s, "follow_up_date", "Review date", "date"),
             ]),
+            followup_block(s),
         ],
     }
 
 
 def ipd_admission():
+    from questionnaires_consult import on_call_block  # lazy: that module imports this one
+    from questionnaires_followup import followup_block
     s = "gen-ipd-admission-note"
     return {
         "slug": s,
@@ -220,28 +255,35 @@ def ipd_admission():
         "questions": [
             choice(s, "admission_type", "Admission type", ["Elective", "Emergency", "Transfer in"], required=True),
             _q(s, "reason", "Reason for admission", "text", required=True),
+            on_call_block(s),
             structured(s, "complaints", "Presenting complaints", "symptom"),
             _q(s, "hpi", "History of present illness", "text"),
             past_history(s),
             structured(s, "allergies", "Allergies", "allergy_intolerance"),
             structured(s, "home_meds", "Medications before admission", "medication_statement"),
             group(s, "personal", "Personal history", [
-                choice(s, "tobacco", "Tobacco", ["Never", "Current", "Former"]),
-                choice(s, "alcohol", "Alcohol", ["Never", "Current", "Former"]),
+                *with_details(s, choice(s, "tobacco", "Tobacco", ["Never", "Current", "Former"]),
+                              ["Current", "Former"], label="Tobacco (type, quantity, duration)"),
+                *with_details(s, choice(s, "alcohol", "Alcohol", ["Never", "Current", "Former"]),
+                              ["Current", "Former"], label="Alcohol (quantity, duration)"),
                 _q(s, "personal_notes", "Notes", "string"),
             ]),
             vitals(s),
             general_exam(s),
             systemic_exam(s),
-            choice(s, "condition", "Condition at admission", ["Stable", "Serious", "Critical"], required=True),
+            *with_details(s, choice(s, "condition", "Condition at admission", ["Stable", "Serious", "Critical"], required=True),
+                          ["Serious", "Critical"]),
             structured(s, "diagnosis", "Provisional diagnosis", "diagnosis"),
             structured(s, "orders_rx", "Medications started", "medication_request"),
             _q(s, "plan", "Plan", "text"),
+            followup_block(s),
         ],
     }
 
 
 def ipd_progress():
+    from questionnaires_consult import on_call_block  # lazy: that module imports this one
+    from questionnaires_followup import followup_block
     s = "gen-ipd-progress-note"
     return {
         "slug": s,
@@ -251,6 +293,7 @@ def ipd_progress():
         "questions": [
             _q(s, "round_time", "Round date and time", "dateTime", required=True),
             choice(s, "round_type", "Round", ["Morning", "Evening", "Night", "Consultant round"]),
+            on_call_block(s),
             _q(s, "subjective", "Subjective", "text"),
             vitals(s, bmi=False),
             group(s, "fluids", "Intake and output (last 24 h)", [
@@ -264,6 +307,7 @@ def ipd_progress():
             _q(s, "discharge_planned", "Discharge planned", "boolean"),
             _q(s, "expected_discharge", "Expected discharge date", "date",
                enable_when=[{"question": "discharge_planned", "operator": "equals", "answer": True}]),
+            followup_block(s),
         ],
     }
 
@@ -279,7 +323,8 @@ def discharge_note():
             structured(s, "final_diagnosis", "Final diagnosis", "diagnosis"),
             structured(s, "procedures", "Procedures done", "procedure"),
             _q(s, "course", "Course in hospital", "text", required=True),
-            choice(s, "condition", "Condition at discharge", ["Improved", "Same", "Worse", "Left against medical advice", "Referred"], required=True),
+            *with_details(s, choice(s, "condition", "Condition at discharge", ["Improved", "Same", "Worse", "Left against medical advice", "Referred"], required=True),
+                          ["Worse", "Left against medical advice", "Referred"]),
             structured(s, "discharge_rx", "Discharge medications", "medication_request"),
             _q(s, "advice", "Advice on discharge", "text"),
             _q(s, "follow_up_date", "Follow-up date", "date"),
@@ -296,19 +341,25 @@ def phq9():
         "Trouble falling or staying asleep, or sleeping too much",
         "Feeling tired or having little energy",
         "Poor appetite or overeating",
-        "Feeling bad about yourself, or that you are a failure or have let yourself or your family down",
+        "Feeling bad about yourself \u2014 or that you are a failure or have let yourself or your family down",
         "Trouble concentrating on things, such as reading the newspaper or watching television",
-        "Moving or speaking so slowly that other people could have noticed, or being so fidgety or restless that you have been moving around a lot more than usual",
-        "Thoughts that you would be better off dead, or of hurting yourself in some way",
+        "Moving or speaking so slowly that other people could have noticed? Or the opposite \u2014 being so fidgety or restless that you have been moving around a lot more than usual",
+        "Thoughts that you would be better off dead or of hurting yourself in some way",
     ]
-    qs = [scored(s, f"phq9_{i}", t, freq) for i, t in enumerate(items, 1)]
+    from questionnaires_prom import prom_header  # lazy: that module imports this one
+    qs = [prom_header(s),
+          _q(s, "phq9_stem", "Over the last 2 weeks, how often have you been bothered by any of the following problems?", "display"),
+          *[scored(s, f"phq9_{i}", t, freq) for i, t in enumerate(items, 1)]]
     qs.append(obs(s, "phq9_total", "PHQ-9 total score", "44261-6", "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]",
                   None, "integer", read_only=True,
                   formula="sum(" + ", ".join(f"phq9_{i}" for i in range(1, 10)) + ")"))
+    qs.append(choice(s, "phq9_difficulty",
+                     "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+                     ["Not difficult at all", "Somewhat difficult", "Very difficult", "Extremely difficult"]))
     return {
         "slug": s,
         "title": "PHQ-9 (depression)",
-        "description": "Over the last 2 weeks. Public domain (Pfizer). 0-4 minimal, 5-9 mild, 10-14 moderate, 15-19 moderately severe, 20-27 severe.",
+        "description": "Over the last 2 weeks. 0-4 minimal, 5-9 mild, 10-14 moderate, 15-19 moderately severe, 20-27 severe. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.",
         "subject_type": "encounter",
         "questions": qs,
     }
@@ -318,22 +369,25 @@ def gad7():
     s = "inst-gad-7"
     freq = [(0, "Not at all"), (1, "Several days"), (2, "More than half the days"), (3, "Nearly every day")]
     items = [
-        "Feeling nervous, anxious, or on edge",
+        "Feeling nervous, anxious or on edge",
         "Not being able to stop or control worrying",
         "Worrying too much about different things",
         "Trouble relaxing",
         "Being so restless that it is hard to sit still",
         "Becoming easily annoyed or irritable",
-        "Feeling afraid, as if something awful might happen",
+        "Feeling afraid as if something awful might happen",
     ]
-    qs = [scored(s, f"gad7_{i}", t, freq) for i, t in enumerate(items, 1)]
+    from questionnaires_prom import prom_header  # lazy: that module imports this one
+    qs = [prom_header(s),
+          _q(s, "gad7_stem", "Over the last 2 weeks, how often have you been bothered by the following problems?", "display"),
+          *[scored(s, f"gad7_{i}", t, freq) for i, t in enumerate(items, 1)]]
     qs.append(obs(s, "gad7_total", "GAD-7 total score", "70274-6", "Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]",
                   None, "integer", read_only=True,
                   formula="sum(" + ", ".join(f"gad7_{i}" for i in range(1, 8)) + ")"))
     return {
         "slug": s,
         "title": "GAD-7 (anxiety)",
-        "description": "Over the last 2 weeks. Public domain (Pfizer). 0-4 minimal, 5-9 mild, 10-14 moderate, 15-21 severe.",
+        "description": "Over the last 2 weeks. 0-4 minimal, 5-9 mild, 10-14 moderate, 15-21 severe. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.",
         "subject_type": "encounter",
         "questions": qs,
     }
@@ -366,26 +420,26 @@ def who_surgical_safety():
         "subject_type": "encounter",
         "questions": [
             group(s, "sign_in", "Sign in (before induction of anaesthesia)", [
-                choice(s, "si_identity", "Patient has confirmed identity, site, procedure and consent", yn, required=True),
-                choice(s, "si_site_marked", "Site marked", yn),
-                choice(s, "si_anaesthesia_check", "Anaesthesia safety check completed", yn),
-                choice(s, "si_oximeter", "Pulse oximeter on patient and functioning", yn),
-                choice(s, "si_allergy", "Known allergy", ["No", "Yes"]),
-                choice(s, "si_airway", "Difficult airway or aspiration risk", ["No", "Yes, equipment and assistance available"]),
-                choice(s, "si_blood_loss", "Risk of >500 ml blood loss (7 ml/kg in children)", ["No", "Yes, two IVs / central access and fluids planned"]),
+                *with_details(s, choice(s, "si_identity", "Patient has confirmed identity, site, procedure and consent", yn, required=True), ["No"]),
+                *with_details(s, choice(s, "si_site_marked", "Site marked", yn), ["No"]),
+                *with_details(s, choice(s, "si_anaesthesia_check", "Anaesthesia safety check completed", yn), ["No"]),
+                *with_details(s, choice(s, "si_oximeter", "Pulse oximeter on patient and functioning", yn), ["No"]),
+                *with_details(s, choice(s, "si_allergy", "Known allergy", ["No", "Yes"]), ["Yes"]),
+                *with_details(s, choice(s, "si_airway", "Difficult airway or aspiration risk", ["No", "Yes, equipment and assistance available"]), ["Yes, equipment and assistance available"]),
+                *with_details(s, choice(s, "si_blood_loss", "Risk of >500 ml blood loss (7 ml/kg in children)", ["No", "Yes, two IVs / central access and fluids planned"]), ["Yes, two IVs / central access and fluids planned"]),
             ]),
             group(s, "time_out", "Time out (before skin incision)", [
-                choice(s, "to_team", "All team members introduced by name and role", yn),
-                choice(s, "to_confirm", "Patient, site and procedure confirmed", yn, required=True),
-                choice(s, "to_antibiotic", "Antibiotic prophylaxis given within the last 60 minutes", yn),
+                *with_details(s, choice(s, "to_team", "All team members introduced by name and role", yn), ["No"]),
+                *with_details(s, choice(s, "to_confirm", "Patient, site and procedure confirmed", yn, required=True), ["No"]),
+                *with_details(s, choice(s, "to_antibiotic", "Antibiotic prophylaxis given within the last 60 minutes", yn), ["No"]),
                 _q(s, "to_critical_events", "Anticipated critical events (surgeon, anaesthetist, nursing)", "text"),
-                choice(s, "to_imaging", "Essential imaging displayed", yn),
+                *with_details(s, choice(s, "to_imaging", "Essential imaging displayed", yn), ["No"]),
             ]),
             group(s, "sign_out", "Sign out (before patient leaves the operating room)", [
                 _q(s, "so_procedure", "Name of the procedure recorded", "string"),
-                choice(s, "so_counts", "Instrument, sponge and needle counts correct", yn, required=True),
-                choice(s, "so_specimen", "Specimen labelled (including patient name)", yn),
-                choice(s, "so_equipment", "Equipment problems to be addressed", ["No", "Yes"]),
+                *with_details(s, choice(s, "so_counts", "Instrument, sponge and needle counts correct", yn, required=True), ["No"]),
+                *with_details(s, choice(s, "so_specimen", "Specimen labelled (including patient name)", yn), ["No"]),
+                *with_details(s, choice(s, "so_equipment", "Equipment problems to be addressed", ["No", "Yes"]), ["Yes"]),
                 _q(s, "so_recovery", "Key concerns for recovery and management", "text"),
             ]),
         ],
@@ -419,6 +473,30 @@ sys.modules.setdefault("questionnaires", sys.modules[__name__])
 from questionnaires_neurosurgery import ALL as _NS  # noqa: E402
 
 ALL += _NS
+
+from questionnaires_safety import ALL as _SAFETY  # noqa: E402
+
+ALL += _SAFETY
+
+from questionnaires_mlc import ALL as _MLC  # noqa: E402
+
+ALL += _MLC
+
+from questionnaires_consult import ALL as _CONSULT  # noqa: E402
+
+ALL += _CONSULT
+
+from questionnaires_carelevel import ALL as _CARELEVEL  # noqa: E402
+
+ALL += _CARELEVEL
+
+from questionnaires_eye import ALL as _EYE  # noqa: E402
+
+ALL += _EYE
+
+from questionnaires_prom import ALL as _PROM  # noqa: E402
+
+ALL += _PROM
 
 
 # --- loading ---------------------------------------------------------------------

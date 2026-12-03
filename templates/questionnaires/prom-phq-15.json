@@ -1,0 +1,387 @@
+{
+  "slug": "prom-phq-15",
+  "title": "PHQ-15 (somatic symptoms)",
+  "description": "Total 0-30; 5, 10 and 15 are the cut-points for low, medium and high somatic symptom severity. The total is not calculated here: item d is for women only and the formula engine cannot score with an unanswered item, so score it by hand. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "edf22e28-ac01-5493-9bec-09bf14dea4f3",
+      "link_id": "prom_header",
+      "text": "Administration",
+      "type": "group",
+      "questions": [
+        {
+          "id": "9e1e9c91-3a63-5231-9b3a-1f6e4dc7e277",
+          "link_id": "prom_completed_by",
+          "text": "Completed by",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Patient (self)"
+            },
+            {
+              "value": "Caregiver or proxy"
+            },
+            {
+              "value": "Staff read aloud and recorded the patient's answers"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "90a44c13-8cf0-5485-97ba-f34abb4f7f9f",
+          "link_id": "prom_language",
+          "text": "Language administered",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "English"
+            },
+            {
+              "value": "Hindi"
+            },
+            {
+              "value": "Other"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "7038e274-1a17-5175-ba6f-5e875f3e98b6",
+          "link_id": "prom_language_details",
+          "text": "Language administered \u2013 details",
+          "type": "string",
+          "enable_when": [
+            {
+              "question": "prom_language",
+              "operator": "equals",
+              "answer": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9cd6b531-bb0c-523f-a39b-e3c237e47e4a",
+      "link_id": "phq15_stem",
+      "text": "During the past 4 weeks, how much have you been bothered by any of the following problems?",
+      "type": "display"
+    },
+    {
+      "id": "6512ebf1-32a7-5f01-838a-ce4672e77b42",
+      "link_id": "phq15_a",
+      "text": "Stomach pain",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "59135b20-7d15-5c42-8f61-549f6ff7adb5",
+      "link_id": "phq15_b",
+      "text": "Back pain",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "a28fc4af-75d9-5732-83c2-a15003ea9b3a",
+      "link_id": "phq15_c",
+      "text": "Pain in your arms, legs, or joints (knees, hips, etc.)",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "463169b7-60b3-5e1a-b77c-f865ef75a07b",
+      "link_id": "phq15_d",
+      "text": "Menstrual cramps or other problems with your periods",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": false,
+      "description": "WOMEN ONLY"
+    },
+    {
+      "id": "f4fc88b5-6238-5253-af3f-721fe1cb420a",
+      "link_id": "phq15_e",
+      "text": "Headaches",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "4e3514cd-cb6a-58d9-9189-ce0ff8817e7f",
+      "link_id": "phq15_f",
+      "text": "Chest pain",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "798a64a5-6ff1-5d37-bb83-fbc670382c5c",
+      "link_id": "phq15_g",
+      "text": "Dizziness",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "9b41f0d9-95db-5c1f-a085-8a863adfa75a",
+      "link_id": "phq15_h",
+      "text": "Fainting spells",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "f99dfc92-6355-5956-9f27-79ac5b6d1aa4",
+      "link_id": "phq15_i",
+      "text": "Feeling your heart pound or race",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "19b5a9b6-a184-5682-8bdb-3555cfdf09bd",
+      "link_id": "phq15_j",
+      "text": "Shortness of breath",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "a2d55f34-0c21-5073-8b42-75208a59ab84",
+      "link_id": "phq15_k",
+      "text": "Pain or problems during sexual intercourse",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "ac08463d-cc33-585f-96ac-be9b3d71f596",
+      "link_id": "phq15_l",
+      "text": "Constipation, loose bowels, or diarrhea",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "43e1b32d-a0e4-52b1-9aea-7a12fdd28297",
+      "link_id": "phq15_m",
+      "text": "Nausea, gas, or indigestion",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "3ee9582d-d246-56bc-86ca-24cf1725c469",
+      "link_id": "phq15_n",
+      "text": "Feeling tired or having low energy",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "efc79806-49e9-5593-a198-5730edbcecdc",
+      "link_id": "phq15_o",
+      "text": "Trouble sleeping",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0",
+          "display": "Not bothered at all"
+        },
+        {
+          "value": "1",
+          "display": "Bothered a little"
+        },
+        {
+          "value": "2",
+          "display": "Bothered a lot"
+        }
+      ],
+      "required": true
+    }
+  ]
+}

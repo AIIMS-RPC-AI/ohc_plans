@@ -1,0 +1,265 @@
+{
+  "slug": "inst-hvpi-transfusion-reaction",
+  "title": "Transfusion reaction report (Haemovigilance)",
+  "description": "Internal capture of a transfusion reaction (HvPI / NIB Transfusion Reaction Reporting Form, version 2). The monthly denominator return is a blood-bank report and is not included.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "71815941-39d9-548c-a319-5ce0e692834a",
+      "link_id": "note",
+      "text": "Internal capture only; the haemovigilance coordinator or blood centre submits to HvPI. Patient identity comes from the CARE record.",
+      "type": "display"
+    },
+    {
+      "id": "a3d16601-1de4-57f1-bf63-1b2cffa9a4bd",
+      "link_id": "patient_blood_group",
+      "text": "Patient blood group",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "O+"
+        },
+        {
+          "value": "A+"
+        },
+        {
+          "value": "B+"
+        },
+        {
+          "value": "AB+"
+        },
+        {
+          "value": "O-"
+        },
+        {
+          "value": "A-"
+        },
+        {
+          "value": "B-"
+        },
+        {
+          "value": "AB-"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "640e75ab-400c-5424-8ee4-80a0e1703b97",
+      "link_id": "diagnosis",
+      "text": "Primary diagnosis",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "f6985670-090b-5b9f-aaec-320dd972d6a3",
+      "link_id": "components",
+      "text": "Transfusion products (blood components)",
+      "type": "group",
+      "questions": [
+        {
+          "id": "13b0aca0-e283-5d5b-8145-6d7407bd7f62",
+          "link_id": "component",
+          "text": "Component",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Saline washed red cells"
+            },
+            {
+              "value": "COVID-19 convalescent plasma"
+            },
+            {
+              "value": "Whole blood"
+            },
+            {
+              "value": "Packed red blood cells (PRBC)"
+            },
+            {
+              "value": "Buffy coat depleted PRBC"
+            },
+            {
+              "value": "Leucofiltered PRBC"
+            },
+            {
+              "value": "Random donor platelets / pooled"
+            },
+            {
+              "value": "Apheresis platelets"
+            },
+            {
+              "value": "Fresh frozen plasma"
+            },
+            {
+              "value": "Cryoprecipitate"
+            },
+            {
+              "value": "Any other"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "65224335-67ff-5cf8-988b-41b46d2dd09a",
+          "link_id": "bag_no",
+          "text": "Unit / bag number",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "bf5647e2-5a1f-5920-86b9-be92a46967f1",
+          "link_id": "started_at",
+          "text": "Date and time transfusion started",
+          "type": "dateTime"
+        }
+      ],
+      "repeats": true,
+      "required": true,
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "aece76f9-fcc5-52ab-b3f9-9d1b5ac4e4d3",
+      "link_id": "sx_other",
+      "text": "Description of the reaction (signs, symptoms, vitals, timing)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "5acdb3fa-7f2c-57e4-94b9-99c39a7d21a4",
+      "link_id": "reactions",
+      "text": "Nature of adverse reactions and imputability",
+      "type": "group",
+      "questions": [
+        {
+          "id": "562ca111-f3ae-54b0-9f22-53a12b36718e",
+          "link_id": "reaction",
+          "text": "Reaction",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "FNHTR: 1 \u00b0C rise in temperature"
+            },
+            {
+              "value": "FNHTR: 2 \u00b0C rise in temperature"
+            },
+            {
+              "value": "FNHTR: only chills and rigors"
+            },
+            {
+              "value": "Allergic reaction"
+            },
+            {
+              "value": "Anaphylaxis"
+            },
+            {
+              "value": "Immunological haemolysis due to ABO incompatibility"
+            },
+            {
+              "value": "Immunological haemolysis due to other allo-antibodies"
+            },
+            {
+              "value": "Non-immunological haemolysis"
+            },
+            {
+              "value": "Hypotensive transfusion reaction"
+            },
+            {
+              "value": "TRALI: definite"
+            },
+            {
+              "value": "TRALI: possible"
+            },
+            {
+              "value": "Transfusion associated dyspnoea (TAD)"
+            },
+            {
+              "value": "Transfusion associated circulatory overload (TACO)"
+            },
+            {
+              "value": "Transfusion transmitted bacterial infection"
+            },
+            {
+              "value": "Transfusion transmitted parasitic infection (malaria)"
+            },
+            {
+              "value": "Post transfusion purpura"
+            },
+            {
+              "value": "Transfusion associated graft versus host disease (TAGvHD)"
+            },
+            {
+              "value": "Other reaction"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "9d3d6eb6-f76b-5adc-b7c3-146e24b865d8",
+          "link_id": "reaction_onset",
+          "text": "Date and time of onset",
+          "type": "dateTime"
+        },
+        {
+          "id": "9c8b1dd4-b631-5a4a-ad9a-443b650c22f2",
+          "link_id": "reaction_outcome",
+          "text": "Outcome",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Death following the adverse reaction"
+            },
+            {
+              "value": "Recovered"
+            },
+            {
+              "value": "Recovered with sequelae"
+            },
+            {
+              "value": "Unknown"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "8d3b911c-62b2-5f7c-8135-38ad3ce65323",
+          "link_id": "imputability",
+          "text": "Imputability",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Definite (certain)"
+            },
+            {
+              "value": "Probable (likely)"
+            },
+            {
+              "value": "Possible"
+            },
+            {
+              "value": "Unlikely (doubtful)"
+            },
+            {
+              "value": "Excluded"
+            },
+            {
+              "value": "Not assessable"
+            }
+          ],
+          "required": true
+        }
+      ],
+      "repeats": true,
+      "required": true,
+      "styling_metadata": {
+        "containerClasses": "grid sm:grid-cols-2"
+      }
+    },
+    {
+      "id": "4c941585-bfbe-509f-8ee9-6b3105ebaede",
+      "link_id": "other_details",
+      "text": "Other details",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "slug": "eye-visual-acuity",
+  "title": "Visual acuity (distance, OD / OS)",
+  "description": "Distance visual acuity per eye and correction. Each value is kept as written (Snellen, ETDRS, logMAR, CF/HM/PL/NPL) with a normalised logMAR beside it.",
+  "subject_type": "encounter",
+  "questions": [
+    {
+      "id": "979f1205-38a0-5f77-986f-5b4b5da743d6",
+      "link_id": "distance_va",
+      "text": "Distance visual acuity",
+      "type": "group",
+      "structured_type": "vg_eye_va_fe.distance_va",
+      "questions": [
+        {
+          "id": "18238137-8945-59bf-b5e6-30550e4fd03f",
+          "link_id": "distance_va__va_chart_distance",
+          "text": "Chart distance",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "6 m"
+            },
+            {
+              "value": "4 m"
+            },
+            {
+              "value": "3 m"
+            }
+          ]
+        },
+        {
+          "id": "96e4fb74-4ebf-5570-be25-6ab4aee0e2d6",
+          "link_id": "distance_va__va_od_unaided_notation",
+          "text": "OD unaided notation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Snellen (m)"
+            },
+            {
+              "value": "Snellen (ft)"
+            },
+            {
+              "value": "Decimal"
+            },
+            {
+              "value": "logMAR"
+            },
+            {
+              "value": "ETDRS letters"
+            },
+            {
+              "value": "CF"
+            },
+            {
+              "value": "HM"
+            },
+            {
+              "value": "PL"
+            },
+            {
+              "value": "NPL"
+            },
+            {
+              "value": "Not tested"
+            }
+          ]
+        },
+        {
+          "id": "17dbb9e7-17cf-5619-a32d-7c05802961a7",
+          "link_id": "distance_va__va_od_unaided_value",
+          "text": "OD unaided value",
+          "type": "string"
+        },
+        {
+          "id": "159bf1a9-4b7a-5a31-93b5-853f528013f5",
+          "link_id": "distance_va__va_od_unaided_logmar",
+          "text": "OD unaided logMAR",
+          "type": "decimal"
+        },
+        {
+          "id": "bccd0264-aabf-5c4e-9111-99d9df40378e",
+          "link_id": "distance_va__va_od_pinhole_notation",
+          "text": "OD pinhole notation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Snellen (m)"
+            },
+            {
+              "value": "Snellen (ft)"
+            },
+            {
+              "value": "Decimal"
+            },
+            {
+              "value": "logMAR"
+            },
+            {
+              "value": "ETDRS letters"
+            },
+            {
+              "value": "CF"
+            },
+            {
+              "value": "HM"
+            },
+            {
+              "value": "PL"
+            },
+            {
+              "value": "NPL"
+            },
+            {
+              "value": "Not tested"
+            }
+          ]
+        },
+        {
+          "id": "d92e7671-91ef-5a83-a7cb-c7f43caa7f93",
+          "link_id": "distance_va__va_od_pinhole_value",
+          "text": "OD pinhole value",
+          "type": "string"
+        },
+        {
+          "id": "b12294fd-eabc-5e83-b791-1e42a65faa2d",
+          "link_id": "distance_va__va_od_pinhole_logmar",
+          "text": "OD pinhole logMAR",
+          "type": "decimal"
+        },
+        {
+          "id": "6f000909-f5cd-5bf3-97d4-1512f33fa500",
+          "link_id": "distance_va__va_od_habitual_notation",
+          "text": "OD with glasses (habitual) notation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Snellen (m)"
+            },
+            {
+              "value": "Snellen (ft)"
+            },
+            {
+              "value": "Decimal"
+            },
+            {
+              "value": "logMAR"
+            },
+            {
+              "value": "ETDRS letters"
+            },
+            {
+              "value": "CF"
+            },
+            {
+              "value": "HM"
+            },
+            {
+              "value": "PL"
+            },
+            {
+              "value": "NPL"
+            },
+            {
+              "value": "Not tested"
+            }
+          ]
+        },
+        {
+          "id": "0a451fbf-c2c5-5e13-86cc-6aef9979482b",
+          "link_id": "distance_va__va_od_habitual_value",
+          "text": "OD with glasses (habitual) value",
+          "type": "string"
+        },
+        {
+          "id": "1e29894a-880c-5fda-a944-5db5859caf98",
+          "link_id": "distance_va__va_od_habitual_logmar",
+          "text": "OD with glasses (habitual) logMAR",
+          "type": "decimal"
+        },
+        {
+          "id": "55cc2011-99e0-5805-b782-24b483d4e72e",
+          "link_id": "distance_va__va_od_bcva_notation",
+          "text": "OD best corrected notation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Snellen (m)"
+            },
+            {
+              "value": "Snellen (ft)"
+            },
+            {
+              "value": "Decimal"
+            },
+            {
+              "value": "logMAR"
+            },
+            {
+              "value": "ETDRS letters"
+            },
+            {
+              "value": "CF"
+            },
+            {
+              "value": "HM"
+            },
+            {
+              "value": "PL"
+            },
+            {
+              "value": "NPL"
+            },
+            {
+              "value": "Not tested"
+            }
+          ]
+        },
+        {
+          "id": "41b09730-e3c2-5011-998a-5234f6fbd7a2",
+          "link_id": "distance_va__va_od_bcva_value",
+          "text": "OD best corrected value",
+          "type": "string"
+        },
+        {
+          "id": "88e39f66-0f5a-5bef-8226-725e69348425",
+          "link_id": "distance_va__va_od_bcva_logmar",
+          "text": "OD best corrected logMAR",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "6616-7",
+            "display": "Visual acuity log MAR Eye - right"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "75766618-4664-5320-b85e-141afcd52a4e",
+          "link_id": "distance_va__va_os_unaided_notation",
+          "text": "OS unaided notation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Snellen (m)"
+            },
+            {
+              "value": "Snellen (ft)"
+            },
+            {
+              "value": "Decimal"
+            },
+            {
+              "value": "logMAR"
+            },
+            {
+              "value": "ETDRS letters"
+            },
+            {
+              "value": "CF"
+            },
+            {
+              "value": "HM"
+            },
+            {
+              "value": "PL"
+            },
+            {
+              "value": "NPL"
+            },
+            {
+              "value": "Not tested"
+            }
+          ]
+        },
+        {
+          "id": "f878f14c-93e5-5dfe-9c7e-a67c5ccab7a6",
+          "link_id": "distance_va__va_os_unaided_value",
+          "text": "OS unaided value",
+          "type": "string"
+        },
+        {
+          "id": "5c0dd931-8ec9-5aa9-9964-6d4459d66201",
+          "link_id": "distance_va__va_os_unaided_logmar",
+          "text": "OS unaided logMAR",
+          "type": "decimal"
+        },
+        {
+          "id": "4747eeed-7f37-58bb-8c6c-e0d69693d8aa",
+          "link_id": "distance_va__va_os_pinhole_notation",
+          "text": "OS pinhole notation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Snellen (m)"
+            },
+            {
+              "value": "Snellen (ft)"
+            },
+            {
+              "value": "Decimal"
+            },
+            {
+              "value": "logMAR"
+            },
+            {
+              "value": "ETDRS letters"
+            },
+            {
+              "value": "CF"
+            },
+            {
+              "value": "HM"
+            },
+            {
+              "value": "PL"
+            },
+            {
+              "value": "NPL"
+            },
+            {
+              "value": "Not tested"
+            }
+          ]
+        },
+        {
+          "id": "ec9609ef-e14a-5ac8-96a2-785c148fb8af",
+          "link_id": "distance_va__va_os_pinhole_value",
+          "text": "OS pinhole value",
+          "type": "string"
+        },
+        {
+          "id": "9ead9b54-ecbe-55ce-b452-f82fced3fbfc",
+          "link_id": "distance_va__va_os_pinhole_logmar",
+          "text": "OS pinhole logMAR",
+          "type": "decimal"
+        },
+        {
+          "id": "e5988a6e-bb12-5a1f-8e96-adc64f2c6c7d",
+          "link_id": "distance_va__va_os_habitual_notation",
+          "text": "OS with glasses (habitual) notation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Snellen (m)"
+            },
+            {
+              "value": "Snellen (ft)"
+            },
+            {
+              "value": "Decimal"
+            },
+            {
+              "value": "logMAR"
+            },
+            {
+              "value": "ETDRS letters"
+            },
+            {
+              "value": "CF"
+            },
+            {
+              "value": "HM"
+            },
+            {
+              "value": "PL"
+            },
+            {
+              "value": "NPL"
+            },
+            {
+              "value": "Not tested"
+            }
+          ]
+        },
+        {
+          "id": "4a9f7a83-7f6a-51a6-8be8-ae036164a89d",
+          "link_id": "distance_va__va_os_habitual_value",
+          "text": "OS with glasses (habitual) value",
+          "type": "string"
+        },
+        {
+          "id": "042a17ff-9bf5-592f-ab25-2fbf41854803",
+          "link_id": "distance_va__va_os_habitual_logmar",
+          "text": "OS with glasses (habitual) logMAR",
+          "type": "decimal"
+        },
+        {
+          "id": "be086d6c-f623-593e-911c-fde3e8eb151a",
+          "link_id": "distance_va__va_os_bcva_notation",
+          "text": "OS best corrected notation",
+          "type": "choice",
+          "answer_option": [
+            {
+              "value": "Snellen (m)"
+            },
+            {
+              "value": "Snellen (ft)"
+            },
+            {
+              "value": "Decimal"
+            },
+            {
+              "value": "logMAR"
+            },
+            {
+              "value": "ETDRS letters"
+            },
+            {
+              "value": "CF"
+            },
+            {
+              "value": "HM"
+            },
+            {
+              "value": "PL"
+            },
+            {
+              "value": "NPL"
+            },
+            {
+              "value": "Not tested"
+            }
+          ]
+        },
+        {
+          "id": "f66f5023-655b-530c-bbba-7c64884ea87c",
+          "link_id": "distance_va__va_os_bcva_value",
+          "text": "OS best corrected value",
+          "type": "string"
+        },
+        {
+          "id": "544e1e7a-b38e-5707-af20-4f18ad503e9f",
+          "link_id": "distance_va__va_os_bcva_logmar",
+          "text": "OS best corrected logMAR",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "6617-5",
+            "display": "Visual acuity log MAR Eye - left"
+          },
+          "is_observation": true
+        },
+        {
+          "id": "93cdc5fb-30e2-531e-9332-ed860285dbb4",
+          "link_id": "distance_va__va_who_category",
+          "text": "WHO category (better eye BCVA)",
+          "type": "string"
+        },
+        {
+          "id": "f77edb9b-4cf0-575c-bd48-526014319df4",
+          "link_id": "distance_va__va_flags",
+          "text": "Advisory flags",
+          "type": "string"
+        }
+      ],
+      "styling_metadata": {
+        "rows": [
+          "unaided",
+          "pinhole",
+          "bcva"
+        ]
+      }
+    }
+  ]
+}
