@@ -3,7 +3,7 @@
 **Status:** draft v2. Nothing here has been done yet, apart from phase 0's setup (§6).
 **Date:** 3 December 2026.
 **Supersedes:** `EMR/docs/plans/react-native-web-only.md` (in `~/workspace/EMR`, tag `pre-care`). This plan moved
-from `EMR/docs/plans/` to `~/workspace/ohc/plans/` on 3 Dec 2026; see the workspace [README](../README.md).
+from `EMR/docs/plans/` to the `ohc_plans` repo (`~/workspace/ohc/ohc_plans/`) on 3 Dec 2026; see its [README](../README.md).
 
 **Reviews folded into v2:**
 - Codex Sol;
@@ -262,4 +262,4 @@ Code fails upstream review if it has any of these:
 - **Decisions made on 3 Dec 2026:**
   - EMR is MIT-licensed;
   - vcms-app keeps its vendored copy;
-  - this plan lives in `~/workspace/ohc/plans/`.
+  - this plan lives in the `ohc_plans` repo, at `~/workspace/ohc/ohc_plans/plans/`.

@@ -1,7 +1,8 @@
 # AGENTS.md
 
-Workspace for extending CARE. Read [README.md](./README.md) for the layout and remotes, and
-[plans/care-contribution-plan.md](./plans/care-contribution-plan.md) for what is being built and why.
+Workspace for extending CARE, at `~/workspace/ohc`. This file lives in the `ohc_plans` repo and is symlinked to
+`~/workspace/ohc/AGENTS.md` and `CLAUDE.md`. Read `~/workspace/ohc/ohc_plans/README.md` for the layout and remotes,
+and `~/workspace/ohc/ohc_plans/plans/care-contribution-plan.md` for what is being built and why.
 
 ## Rules
 
