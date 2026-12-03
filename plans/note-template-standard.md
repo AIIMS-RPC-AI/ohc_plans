@@ -290,3 +290,5 @@ inside notes.
 6. **Allowing SNOMED or local codes as question codes.**
 7. **Patient-data placeholders inside notes.**
 8. **Whether a shared dictionary and block library is wanted upstream** as a starter pack for all CARE sites.
+9. **Apply a whole-note (condition) template** in the form-filling screens (plan §12, R1).
+10. **Repeat last prescription and carry forward the last note,** with confirmation marks (plan §12, R2).

@@ -264,3 +264,66 @@ Code fails upstream review if it has any of these:
   - EMR is MIT-licensed;
   - vcms-app keeps its vendored copy;
   - this plan lives in the `ohc_plans` repo, at `~/workspace/ohc/ohc_plans/plans/`.
+
+## 12. Open requirements (to work out)
+
+These are requirements, not designs. Each needs discussion before it is built. The note template standard covers the
+surrounding model ([note-template-standard.md](./note-template-standard.md)).
+
+### R1. Condition templates
+
+**Need:** a doctor picks "my note for diabetes", "glioma", "fracture of the neck of femur", "medico-legal case",
+"diabetic retinopathy" or "AMD". One click then:
+- opens the right note template, with the extra blocks for that condition (for diabetic retinopathy: visual
+  acuity, IOP, fundus and DR grading);
+- pre-fills default findings and advice;
+- adds the investigation panel;
+- adds the medication set.
+
+**What CARE has (checked 3 Dec 2026):**
+- Saved answer templates store questionnaire answers, medication orders, service requests and activity definitions,
+  scoped to users and departments (`care/emr/resources/questionnaire_response_template/spec.py:50-68`).
+- The UI applies them **only inside the medication and service-request questions**
+  (`care_fe/src/components/Questionnaire/ManageResponseTemplatesSheet.tsx`, `MedicationRequestQuestion.tsx`).
+- No "apply a whole-note template" exists in the new form-filling screens (`QuestionnaireV2/fill`).
+
+**To work out:**
+1. **Model.** A condition template as a fourth artefact owned by a level (hospital, department, unit, OPD or doctor),
+   alongside blocks and note templates. It names:
+   - the note template, plus extra blocks;
+   - default answers;
+   - an investigation panel;
+   - a medication set;
+   - advice.
+2. **Key:** a SNOMED-coded condition, so it can be **suggested** when that diagnosis is on the problem list. Also
+   chosen by hand.
+3. **Medico-legal cases** need required blocks, and possibly stricter signing. Is that a condition template, or its
+   own note kind?
+4. **Conflicts:** what happens when two condition templates apply (diabetes plus DR), or a template's drug clashes
+   with an active order or allergy?
+5. **Delivery:**
+   - **data:** the compiler publishes each condition template as CARE saved answer templates;
+   - **code:** an upstream "apply whole-note template" action in the form-filling screens. The backend already
+     stores what it needs.
+
+### R2. Copy forward
+
+**Need:**
+- "copy last prescription";
+- carrying forward last visit's note as a starting point.
+
+**What CARE has (checked 3 Dec 2026):**
+- An "add from history" picker (`HistoricalRecordSelector`) in the medication, diagnosis, symptom and medication
+  statement questions. It copies selected past records into the new note (`MedicationRequestQuestion.tsx:760`).
+- No single "repeat the last prescription" action.
+- No carry-forward of a whole previous note.
+
+**To work out:**
+1. **Repeat last prescription:** one action that copies every active order from the last visit, for the doctor to
+   edit. It's a small addition on top of the existing picker.
+2. **Carry forward the last note:** which sections may be copied (history, stable findings) and which must never be
+   (vitals, today's examination unless re-confirmed).
+3. **Safety:** copied fields stay **visibly marked** until the doctor confirms each one, and the note can't be
+   signed while any copied field is unconfirmed. This prevents stale findings passing as today's.
+4. **Audit:** record which fields were copied, and from which note.
+5. **Delivery:** an upstream proposal to the maintainers; it touches the form-filling screens.
