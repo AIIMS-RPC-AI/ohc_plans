@@ -197,6 +197,13 @@ Areas outside eye care that the reviews corrected:
 
 Sizes: S is under a day, M a few days, L a week or more.
 
+**Scope of this phase (owner, 4 Dec 2026):** templates for recording patient data in the EMR. No orders, drug
+dispensing or nursing drug administration (MAR); those belong to the HMIS. Prescriptions are intrinsic to the EMR and
+stay in scope.
+
+**Naming:** everything this project adds to CARE is `vg`-prefixed: branches `vg/...`, plugins `vg_*`, the Keycloak
+client `vg-care-local`. Behaviour isn't flagged; the prefix is only in names.
+
 | # | Step | Size | Done when |
 | --- | --- | --- | --- |
 | 0 | **Set up.** Done on 3 Dec: tag `pre-care`, fork remotes, the EMR MIT licence, and the `~/workspace/ohc` workspace with reference clones. **Done on 4 Dec:** CARE runs locally, the `ohcnetwork/skills` skills are installed, and the open items are verified (§6.1). | S | **Done** |
@@ -246,15 +253,26 @@ Sizes: S is under a day, M a few days, L a week or more.
 | --- | --- | --- |
 | **R20:** is a submitted questionnaire response editable? | **No, only its status.** The update spec carries only `status` (`completed` or `entered_in_error`). A PUT with changed answers returns 200 and changes nothing. Marking it entered in error also marks its Observations. That can be done only within **120 minutes** of submission (`QUESTIONNAIRE_ERRORED_TIME_LIMIT_MINUTES`; a superuser has no limit), and it is final: reverting returns 403, even for a superuser. | `questionnaire_response/spec.py:51-54`; `api/viewsets/questionnaire_response.py:70-96, 99-111`; `config/settings/config.py:339-340`; live check |
 | **Server drafts** (found on the way) | A **FormSubmission** resource holds server-side drafts: `draft`, then `submitted` (no way back), or `entered_in_error`. The V2 fill screen saves them (`useSaveServerDraft.ts`). So drafts are no longer only in the browser. | `api/viewsets/form_submission.py:66-77`; care_fe `QuestionnaireV2/fill/draft/` |
-| **Standard §4:** do lower organisations see what higher ones own? | **No. Visibility runs upward, not downward.** A questionnaire owned by an organisation is listed for members of that organisation **and of its ancestors**. A department member saw the unit's questionnaire. A unit member did **not** see the department's: it's absent from the list, and a direct GET returns 403. **Saved answer templates don't inherit at all:** only exact members of the named organisation (or the named users, or the creator) see them, in either direction. | `security/authorization/questionnaire.py:88-108`; `models/questionnaire.py:98-119` (cache = owner plus its parents); `api/viewsets/questionnaire_response_template.py:115-126`; live check with a dept → team pair |
+| **Standard §4:** do lower organisations see what higher ones own? | **Upstream: no. Changed on care `vg/core` (below).** Upstream, visibility runs upward, not downward. A questionnaire owned by an organisation is listed for members of that organisation **and of its ancestors**. A department member saw the unit's questionnaire. A unit member did **not** see the department's: it's absent from the list, and a direct GET returns 403. **Saved answer templates don't inherit at all:** only exact members of the named organisation (or the named users, or the creator) see them, in either direction. | `security/authorization/questionnaire.py:88-108`; `models/questionnaire.py:98-119` (cache = owner plus its parents); `api/viewsets/questionnaire_response_template.py:115-126`; live check with a dept → team pair |
 | **R16:** several identifiers of one type? | **No. One value per patient per identifier type.** Setting a second UHID through `update_identifier` **overwrites** the first (UH-0001 became UH-0002). Patient update also looks up one row per type. The table has no unique constraint, so supporting several values is a backend change, not a migration fight. | `api/viewsets/patient.py:403-440` (`.first()`, then overwrite), `:173`; `models/patient.py:170-176`; live check |
 | **R12, standard §7:** how are report templates written and rendered? | **Jinja2 HTML, stored in the database, rendered to PDF by WeasyPrint.** A `Template` row (facility, slug, `template_type` such as `discharge_summary`, `context` such as `encounter_base`, `template_data` as text) is edited in care_fe's template builder (`/facility/<id>/template`). Generating a report queues a Celery task, which renders it in a locked-down Jinja sandbox, sanitises the HTML, and saves a PDF as a file upload. External images are blocked unless allowlisted (the fixture's GitHub logo was refused). Report types: discharge summary, patient summary, encounter report and account report. Questionnaire answers are read by slug (`encounter.questionnaire_responses.filter(slug=…)`). The `care-report-templates` skill documents every context field. **This is separate from the Typst print of questionnaire responses** (§2.2). | `models/report/template.py`; `reports/report_types.py`; `reports/renderer/template_engine.py:23`; `generators/weasyprint_generator.py`; `api/viewsets/report/report_upload.py:103-160`; live check: the fixture "Treatment Summary" rendered as a PDF |
 | **R1:** apply a whole questionnaire's answers from a saved template? | **No, nowhere in the UI.** care_fe reads only `template_data.medication_request` and `activity_definition`, inside the medication and service-request questions. Nothing reads `template_data.questionnaire`. The V2 fill screen has per-question **text snippets** (`question.templates`, `TemplatePicker`) and a **"Copy last"** button, but no template picker. | `ManageResponseTemplatesSheet.tsx:426-427`; `QuestionnaireV2/form/engine/inputs/insertableTemplates.ts`; the fill screen, seen live |
 
 **Consequences for the plan:**
-- **Standard §4's five levels don't map directly.** A unit can't inherit department questionnaires or templates, so
-  either the compiler publishes each level's material to every organisation below it, or users are made members of
-  each ancestor, or we propose downward inheritance upstream. Decide in phase 3b.
+- **Standard §4: downward inheritance added in core (care branch `vg/core`, uncommitted).** The owner's reason:
+  "how will we prepare institute-wide questionnaires" otherwise. Now:
+  - a questionnaire owned by, or shared with, an organisation is visible to members of that organisation, its
+    ancestors (as before) **and its descendants**;
+  - a facility questionnaire shared with no organisation is facility-wide, and so is one owned by the facility's
+    root organisation (the natural place to author institute-wide material);
+  - saved answer templates shared with an organisation reach its descendants too;
+  - siblings never see each other's material, even though they share an ancestor.
+  - Writing is unchanged. Tests: `care/emr/tests/test_vg_questionnaire_inheritance.py` (7, including list and
+    retrieve over HTTP). The full care suite passes (2981 tests, fresh test databases). Live: the unit member who got 403 now opens the department's questionnaire, and the
+    SSO-created `demo.eye.doctor` lists and opens a root-owned questionnaire, but not other departments'.
+  - **Note:** departments created through the API sit at the top level (empty `parent_cache`), not under the
+    facility's root organisation. So every facility member's scope includes the root organisation explicitly.
+  - Propose upstream after the maintainers' talk (phase 3).
 - **R2 is partly there:** care_fe `93042d242` (#17419, 30 Nov 2026) added **"Copy last"**, which copies one form's
   answers from its last response. "Repeat the last prescription" and the confirm-each-field safety rule are still
   missing.
@@ -272,9 +290,10 @@ the Keycloak session. A forged callback is refused.
 
 | Piece | Where | Git state |
 | --- | --- | --- |
-| Backend plug `care_sso`: verifies the Keycloak ID and access tokens (JWKS, `iss`, `aud`/`azp`, `exp`, nonce, single use), creates or links the user, syncs departments and roles, and returns CARE's JWTs. 7 tests. | `care/care_sso/` (own repo, excluded from care) | New repo, **no commits** |
-| Frontend plugin `care_sso_fe`: login button, PKCE (S256), `state`/`nonce`, the callback page. 4 `node --test` checks. | `care_fe/apps/care_sso_fe/` (own repo) | New repo, **no commits** |
-| **care_fe core extension point**: `loginProviders` and `publicRoutes` in the plugin manifest; a `/public/$` splat so a direct visit waits for plugins; `signInWithTokens` on the auth context. Generic, so it can go upstream. | care_fe branch `feat/plugin-login-providers` | **Uncommitted** |
+| Backend plug `vg_care_sso`: verifies the Keycloak ID and access tokens (JWKS, `iss`, `aud`/`azp`, `exp`, nonce, single use), creates or links the user, syncs departments and roles, and returns CARE's JWTs. 9 tests. | `care/vg_care_sso/` (own repo, excluded from care) | New repo, **no commits** |
+| Frontend plugin `vg_care_sso_fe`: login button, PKCE (S256), `state`/`nonce`, the callback page. 4 `node --test` checks. | `care_fe/apps/vg_care_sso_fe/` (own repo) | New repo, **no commits** |
+| **care_fe core extension point**: `loginProviders` and `publicRoutes` in the plugin manifest; a `/public/$` splat so a direct visit waits for plugins; `signInWithTokens` on the auth context. Generic, so it can go upstream. Also: the user form accepts dots in usernames. | care_fe branch `vg/core` | **Uncommitted** |
+| **care core: dots in usernames.** vg_sso issues `firstname.lastname`. `is_valid_username` and the `/users/<username>/` route now accept dots (not first, last or doubled); the model validator already did. 2 tests. | care branch `vg/core` | **Uncommitted** |
 
 **Decisions (owner, 4 Dec 2026):**
 - a core extension point rather than a fork-only button;
@@ -289,16 +308,26 @@ the Keycloak session. A forged callback is refused.
   (`[{name: "Departments", grps: [{name, attrs: {dept_id}}]}]`), not the flat `path` list in
   `docs/Browser-app-configuration.md`. The plug accepts both.
 - **vg_sso's realm browser flow sends an SMS OTP through the institute's live gateway.** Locally, with
-  `LOCAL_SKIP_SMS_OTP=1` (opt-in), only the `care-localhost-4000` client overrides it with Keycloak's built-in
+  `LOCAL_SKIP_SMS_OTP=1` (opt-in), only the `vg-care-local` client overrides it with Keycloak's built-in
   browser flow, so synthetic users can sign in. It is set on the current local realm. Production keeps SMS OTP. CARE's own 2FA doesn't apply to SSO users.
 - **Port clash:** Keycloak's management port moves to 9002 next to CARE (`dev/vg_sso.ports.yml`).
 
 **Local setup:**
 - `dev/vg_sso.ports.yml` runs vg_sso next to CARE.
-- `dev/seed_vg_sso_care.sh` creates the client, two departments from the master and a synthetic user. Its
-  password goes in the git-ignored `dev/sso-test-user.local.env`.
-- `dev/care.plugins.yml` mounts and registers `care_sso`.
-- No tracked file in care or vg_sso changed.
+- `dev/seed_vg_sso_care.sh` creates the client `vg-care-local`, two departments from the master and five
+  synthetic demo users with dotted usernames: `demo.eye.doctor`, `demo.eye.nurse`, `demo.eye.staff` (Eye Centre),
+  `demo.cardio.doc` (Cardiology) and `demo.no.role` (no client role, so no department access in CARE). One generated
+  password, in the git-ignored `dev/sso-test-user.local.env`. Verified: `demo.eye.doctor` signed in and became CARE
+  user `demo.eye.doctor`, Doctor in the Eye Centre.
+- `dev/care.plugins.yml` mounts and registers `vg_care_sso`.
+- **vg_sso as a published image** (vg_sso branch `vg/ghcr-image`, committed locally, **not pushed**): the
+  Dockerfile builds the SPI jars in a Maven stage, so the host needs no Maven; every service built from it shares one
+  image name, `${VG_SSO_IMAGE:-vg-sso-keycloak:local}`; `VG_SSO_IMAGE=ghcr.io/drguptavivek/vg_sso:<tag> make up` pulls
+  instead of building. `.github/workflows/image.yml` publishes amd64 and arm64 to GHCR on a `v*` tag or
+  `gh workflow run image.yml -f tag=dev` (that works only once the workflow is on vg_sso's default branch; from the
+  branch, only a tag push triggers it). Built and checked locally (all 8 provider jars present). The published
+  image carries the default `assets/` branding; `.local/brand-assets` still needs a local build.
+  `make dev-reload-spi` still uses host Maven for hot reload.
 
 **Open:**
 - **Sign-out doesn't end the Keycloak session (shared computers).** After a CARE sign-out, the next "Sign in
@@ -311,6 +340,21 @@ the Keycloak session. A forged callback is refused.
 - Department sync runs only at sign-in.
 - Which vg_sso client roles map to which CARE roles (default: doctor, nurse and staff).
 - Whether to propose `loginProviders` and `publicRoutes` upstream.
+- The old local client `care-localhost-4000` still exists in the local realm; delete it once nothing uses it.
+
+### 6.3 From the Codex and sol reviews (4 Dec 2026), to verify
+
+Reported in `plans/carbon-suggestion.md` and `../sol-suggestons.md`. Not yet checked here unless marked.
+- **R20 may be wrong:** both say the V2 fill screen can replace a response within 120 minutes (`editResponse.ts`),
+  as a new response that supersedes the old one. §6.1 tested only PUT on the old one. Recheck.
+- **Entered-in-error doesn't cascade** to structured records (conditions, medications) created from a response.
+- **Template slugs can't contain dots** (`SlugType`). The compiler must emit `-` or `_`, not `ophth.iop`.
+- **IOP codes:** LOINC `79892-6` (right) and `79893-4` (left), unit `mm[Hg]` (phase 2).
+- **Batch requests cap at 20** sub-requests.
+- **DDInter is CC BY-NC-SA**; a commercial or hospital deployment needs a licence check before using it.
+- **Numbering clash:** carbon-suggestion.md proposes R23–R31, but R23 is SSO here. Renumber its items from R24.
+- **Agent directives in repository content, not acted on:** care_fe's `README.md` asks to star the repo;
+  `reference/care_scaffold/AGENTS.md` asks agents to file issues and pull requests.
 
 ## 7. Carrying over from this repo
 

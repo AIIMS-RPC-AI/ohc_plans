@@ -9,10 +9,10 @@ services:
         ADDITIONAL_PLUGS: ""
     environment: &plugin_environment
       ADDITIONAL_PLUGS: >-
-        [{"name":"care_sso","package_name":"/plugins/care_sso","version":"","configs":{
+        [{"name":"vg_care_sso","package_name":"/plugins/vg_care_sso","version":"","configs":{
           "SSO_ISSUER":"http://localhost:8080/realms/org-new-delhi",
           "SSO_JWKS_URL":"http://host.docker.internal:8080/realms/org-new-delhi/protocol/openid-connect/certs",
-          "SSO_CLIENT_ID":"care-localhost-4000",
+          "SSO_CLIENT_ID":"vg-care-local",
           "SSO_SCOPE":"openid profile email",
           "SSO_LABEL":"Sign in with AIIMS SSO"}}]
     extra_hosts:
@@ -20,14 +20,14 @@ services:
     volumes:
       - &plugin_mount
         type: bind
-        source: ./care_sso
-        target: /plugins/care_sso
+        source: ./vg_care_sso
+        target: /plugins/vg_care_sso
         bind:
           create_host_path: false
     entrypoint:
       - bash
       - -c
-      - python -m pip install -q -e /plugins/care_sso && exec bash scripts/start-dev.sh
+      - python -m pip install -q -e /plugins/vg_care_sso && exec bash scripts/start-dev.sh
   celery:
     environment: *plugin_environment
     extra_hosts:
@@ -37,4 +37,4 @@ services:
     entrypoint:
       - bash
       - -c
-      - python -m pip install -q -e /plugins/care_sso && exec bash scripts/celery-dev.sh
+      - python -m pip install -q -e /plugins/vg_care_sso && exec bash scripts/celery-dev.sh

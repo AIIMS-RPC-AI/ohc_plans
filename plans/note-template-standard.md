@@ -174,8 +174,11 @@ CARE on 4 Dec 2026** ([plan §6.1](./care-contribution-plan.md#61-phase-0-result
 - Saved answer templates are visible only to exact members of the named organisations, with no inheritance in either
   direction.
 
-So the compiler must publish each level's questionnaires and templates to every organisation below it (§5.3), until
-CARE supports downward inheritance.
+That was upstream CARE. **On care branch `vg/core` (4 Dec 2026), lower organisations now inherit:** a unit sees
+its department's and the facility's questionnaires and saved answer templates; siblings still don't see each other's
+([plan §6.1](./care-contribution-plan.md#61-phase-0-results-4-dec-2026)). So the compiler publishes each level once,
+to its own organisation. Until that change is upstream, a deployment on stock CARE still needs the compiler to
+publish to every organisation below (§5.3).
 
 ## 5. How it runs: the composer and CARE
 
