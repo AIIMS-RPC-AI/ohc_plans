@@ -1,0 +1,40 @@
+# Extra compose file: mounts and registers our backend plugs in local CARE without
+# touching care's tracked files (the care_scaffold Phase 6.1 pattern). Use with:
+#   cd care && docker compose -f docker-compose.yaml -f docker-compose.local.yaml \
+#     -f ../ohc_plans/dev/care.plugins.yml up -d
+services:
+  backend:
+    build:
+      args:
+        ADDITIONAL_PLUGS: ""
+    environment: &plugin_environment
+      ADDITIONAL_PLUGS: >-
+        [{"name":"care_sso","package_name":"/plugins/care_sso","version":"","configs":{
+          "SSO_ISSUER":"http://localhost:8080/realms/org-new-delhi",
+          "SSO_JWKS_URL":"http://host.docker.internal:8080/realms/org-new-delhi/protocol/openid-connect/certs",
+          "SSO_CLIENT_ID":"care-localhost-4000",
+          "SSO_SCOPE":"openid profile email",
+          "SSO_LABEL":"Sign in with AIIMS SSO"}}]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - &plugin_mount
+        type: bind
+        source: ./care_sso
+        target: /plugins/care_sso
+        bind:
+          create_host_path: false
+    entrypoint:
+      - bash
+      - -c
+      - python -m pip install -q -e /plugins/care_sso && exec bash scripts/start-dev.sh
+  celery:
+    environment: *plugin_environment
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - *plugin_mount
+    entrypoint:
+      - bash
+      - -c
+      - python -m pip install -q -e /plugins/care_sso && exec bash scripts/celery-dev.sh

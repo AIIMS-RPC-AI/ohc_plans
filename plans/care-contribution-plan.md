@@ -261,6 +261,51 @@ Sizes: S is under a day, M a few days, L a week or more.
 - **R16:** an old UHID needs its own "previous UHID" type today. Several values per type, and merges, are backend
   proposals.
 
+### 6.2 Sign-in through vg_sso (R23), built on 4 Dec 2026
+
+**Works locally, end to end.** "Sign in with AIIMS SSO" on CARE's login card → vg_sso Keycloak
+(`org-new-delhi`) → back to CARE as a newly created user. The user was placed in **R. P. Centre (Eye Centre)
+as Doctor**, because the token's `dept_id 5` matched that department's `hmis_dept_id 5`. Signing in again reused
+the Keycloak session. A forged callback is refused.
+
+**Three pieces:**
+
+| Piece | Where | Git state |
+| --- | --- | --- |
+| Backend plug `care_sso`: verifies the Keycloak ID and access tokens (JWKS, `iss`, `aud`/`azp`, `exp`, nonce, single use), creates or links the user, syncs departments and roles, and returns CARE's JWTs. 7 tests. | `care/care_sso/` (own repo, excluded from care) | New repo, **no commits** |
+| Frontend plugin `care_sso_fe`: login button, PKCE (S256), `state`/`nonce`, the callback page. 4 `node --test` checks. | `care_fe/apps/care_sso_fe/` (own repo) | New repo, **no commits** |
+| **care_fe core extension point**: `loginProviders` and `publicRoutes` in the plugin manifest; a `/public/$` splat so a direct visit waits for plugins; `signInWithTokens` on the auth context. Generic, so it can go upstream. | care_fe branch `feat/plugin-login-providers` | **Uncommitted** |
+
+**Decisions (owner, 4 Dec 2026):**
+- a core extension point rather than a fork-only button;
+- create CARE users on first sign-in;
+- department and role sync in the same slice;
+- run the full vg_sso stack locally.
+
+**Findings:**
+- **Plugin routes need sign-in.** Manifest `routes` hang under `/_app` (`requireStaff`), so a plugin couldn't
+  host a signed-out callback. Hence `publicRoutes`.
+- **The claim shape differs from the docs.** vg_sso's real `group_details` is a tree
+  (`[{name: "Departments", grps: [{name, attrs: {dept_id}}]}]`), not the flat `path` list in
+  `docs/Browser-app-configuration.md`. The plug accepts both.
+- **vg_sso's realm browser flow sends an SMS OTP through the institute's live gateway.** Locally, only the
+  `care-localhost-4000` client overrides it with Keycloak's built-in browser flow, so synthetic users can sign
+  in. Production keeps SMS OTP. CARE's own 2FA doesn't apply to SSO users.
+- **Port clash:** Keycloak's management port moves to 9002 next to CARE (`dev/vg_sso.ports.yml`).
+
+**Local setup:**
+- `dev/vg_sso.ports.yml` runs vg_sso next to CARE.
+- `dev/seed_vg_sso_care.sh` creates the client, two departments from the master and a synthetic user. Its
+  password goes in the git-ignored `dev/sso-test-user.local.env`.
+- `dev/care.plugins.yml` mounts and registers `care_sso`.
+- No tracked file in care or vg_sso changed.
+
+**Open:**
+- Sign-out doesn't end the Keycloak session.
+- Department sync runs only at sign-in.
+- Which vg_sso client roles map to which CARE roles (default: doctor, nurse and staff).
+- Whether to propose `loginProviders` and `publicRoutes` upstream.
+
 ## 7. Carrying over from this repo
 
 | Asset | Reuse? | How |
@@ -352,6 +397,7 @@ The note template standard covers the surrounding model ([note-template-standard
 | R20 | **Record lifecycle:** when a note locks, co-signing, addenda, and showing older vs newer versions (extends R7) | Both | Below; standard §9 |
 | R21 | **Diagnosis types:** admitting, provisional or working, differential, final and discharge, principal and secondary, comorbidity and complication | Standards and colleagues | Below |
 | R22 | **ABDM care contexts:** what groups a patient's records for sharing through ABDM | Standards | Below |
+| R23 | **Sign-in through the institute's SSO (vg_sso)**, with departments and roles synced from the token (ABAC) | Prerequisite | Works locally; §6.2 |
 
 ### R1. Condition templates
 

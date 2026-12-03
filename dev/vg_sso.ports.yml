@@ -1,0 +1,9 @@
+# Extra compose file for running vg_sso next to local CARE.
+# CARE's backend holds host port 9000, which vg_sso's dev override also publishes
+# for Keycloak management. Use with:
+#   make -C ../vg_sso up COMPOSE="docker compose -f docker-compose.yml -f docker-compose.override.yml -f $PWD/ohc_plans/dev/vg_sso.ports.yml"
+services:
+  keycloak:
+    ports: !override
+      - "8080:8080"
+      - "9002:9000"
