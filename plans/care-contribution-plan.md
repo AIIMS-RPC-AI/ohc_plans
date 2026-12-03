@@ -412,7 +412,7 @@ done by the form and the result saved as a coded Observation. Examples:
    body), DASH, WOMAC, and MMSE. Record each instrument's licence status before building it.
 2. **Coding.** Many instruments have **LOINC panels**: one code for the instrument, one per item, and one for the
    total score. Use them where they exist, and code the result as an Observation.
-3. **Scoring.** CARE questions support a `formula` (`spec.py:184`). Check whether it can compute totals and bands,
+3. **Scoring.** CARE questions support a `formula` (`spec.py:183`). Check whether it can compute totals and bands,
    or whether scoring needs a plugin.
 4. **Validation.** Item wording and scoring must match the published instrument exactly, with the source and
    version recorded. Each instrument is tested against its published worked examples.
@@ -429,7 +429,7 @@ done by the form and the result saved as a coded Observation. Examples:
 
 **To work out:**
 1. **Shape.** Each checklist is a block of yes/no or done/not-done items, with who did it and when (CARE questions
-   can collect the performer and time: `collect_performer` and `collect_time`, `spec.py:157-163`).
+   can collect the performer and time: `collect_time` and `collect_performer`, `spec.py:157-162`).
 2. **Required steps.** A checklist can be marked required for a note kind (for example, the WHO checklist for every
    operative note), and the note can't be signed until it is complete (R7).
 3. **Adapting the WHO checklist.** WHO encourages local adaptation. Keep its three phases, and record the
