@@ -29,7 +29,44 @@ Clinical notes are built in four layers:
 - **Codes marked "verify" were written from memory.** Check each one against the official LOINC, SNOMED or ABDM
   release before any template uses it.
 
-## 1. Decisions
+## 0. Everything is a note
+
+**One concept covers all clinical documentation:**
+- an OPD note and a discharge summary;
+- a glaucoma clinic intake form and its follow-up form;
+- a WHO checklist and a handover.
+
+Each is a **note definition**, and every note definition answers the same five questions:
+
+| Facet | Question it answers | Examples | In CARE today |
+| --- | --- | --- | --- |
+| **1. Applicability** | **Where and when** is this note used, and by whom? | Glaucoma clinic, outpatient visits, doctors only, only for patients enrolled in the clinic | The questionnaire's owning organisation (`facility_organization`, `spec.py:289`) and subject (`patient`, `encounter` and others, `spec.py:89-95`). Encounter class and roles: to work out. |
+| **2. Content** | **What fields** does it hold? | Blocks from the library, made of dictionary fields | Questions and groups, compiled from blocks (§3, §5) |
+| **3. Layout** | **How** are they arranged? | Sections, paired and matrix layouts, display options | Sections and groups, `styling_metadata`, registered groups (§13) |
+| **4. Validation** | **What makes it valid?** | Required fields, ranges, cross-field checks, **rules about other notes** | `required`, `answer_constraint`, `enable_when`, `formula`; plugin `validate` (browser only); submit-time `actions` |
+| **5. Terminology** | **What does each field mean?** | LOINC question, SNOMED answers, UCUM unit | `Question.code`, `answer_value_set`, `unit` (§2) |
+
+The rest of this standard is the detail of these five facets: the dictionary and blocks (content and terminology),
+the five levels (applicability), and the composer, which assembles them.
+
+### 0.1 Rules about other notes
+
+Some validation looks beyond the note itself. For example:
+- "a glaucoma follow-up only after the intake is complete";
+- "at most one follow-up per day";
+- "a post-op note only after an operative note".
+
+| Rule | Kind |
+| --- | --- |
+| **Hard rule:** blocks saving, for a real clinical reason | Rare; each needs a written justification |
+| **Soft rule (the default):** warns, and the clinician can proceed with a reason | Most sequence rules. Edge cases do happen (a patient seen twice in a day, an intake done on paper), so the default is to warn, never to block. |
+
+**In CARE:**
+- Submit-time actions evaluate a condition over the answers and some patient context, and can show a message
+  (`QuestionnaireV2/README.md`, "Actions"; the instruction `show_message`).
+- They **can't yet see the patient's other notes.** A context value such as "has a completed `<note>` for this
+  patient", or "count of `<note>` today", would let these rules work. That's a proposal for the maintainers (§12).
+
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -296,6 +333,8 @@ inside notes.
 10. **Repeat last prescription and carry forward the last note,** with confirmation marks (plan §12, R2).
 11. **Core question-type proposals** (§13.2): partial dates, scale and VAS display, macro text, and display options for
     choice and integer questions.
+12. **Rules about other notes** (§0.1): give submit-time actions context about the patient's other notes (has a
+    completed note of kind X; count of kind X today), so sequence rules can warn.
 
 ## 13. Question types: what EMR built, and where each goes in CARE
 

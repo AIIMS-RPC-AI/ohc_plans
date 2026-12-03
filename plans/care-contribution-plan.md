@@ -557,7 +557,9 @@ clinic, and it belongs in the EMR.
 
    Decide between a tag plus conventions (works today) and a real episode resource (a backend proposal, and the
    better fit).
-2. **Clinic templates.** Each clinic gets two note kinds: **enrolment** (detailed baseline) and **follow-up**
+2. **Clinic templates.** Under "everything is a note" ([standard §0](./note-template-standard.md#0-everything-is-a-note)),
+   a clinic's forms are ordinary note definitions whose **applicability** is that clinic, with soft sequence rules
+   (follow-up after intake). Each clinic gets two note kinds: **enrolment** (detailed baseline) and **follow-up**
    (shorter, focused on change since last visit), composed from the dictionary and blocks like any template.
    Follow-up forms show the baseline and the last visit's key values alongside (copy-forward rules from R2 apply).
 3. **The clinic view:** one screen per patient per clinic, showing:
