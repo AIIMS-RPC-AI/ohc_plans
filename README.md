@@ -39,6 +39,7 @@ Update them with `git -C reference/<repo> pull`. Never commit to them.
 - **Before a pull request:** run the plugin's or repo's own `typecheck`, `lint`, `build` and tests, then the
   `care-review` skill.
 - **The plan:** [plans/care-contribution-plan.md](plans/care-contribution-plan.md).
+- **The note template standard:** [plans/note-template-standard.md](plans/note-template-standard.md).
 
 **Agents:** `~/workspace/ohc/AGENTS.md` and `~/workspace/ohc/CLAUDE.md` are symlinks to [AGENTS.md](AGENTS.md), so a
 session started in `~/workspace/ohc` or any repo below it picks up the workspace rules. On a new machine, recreate
