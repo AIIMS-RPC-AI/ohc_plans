@@ -708,6 +708,16 @@ extra.**
    
    Decide the source before designing. **This is a patient-safety feature: no interaction check is safer than a
    wrong or incomplete one presented as complete.** Label coverage honestly.
+
+   **Candidate source (owner, 3 Dec 2026): DDInter.** DDInter is a drug–drug interaction database with severity
+   levels and mechanisms. Use it now, or keep it for later. Before adopting it, check:
+   - **its licence terms** for use inside a hospital system;
+   - **its coverage** of drugs used here;
+   - **mapping.** CARE codes medications with **SNOMED CT** (`care/emr/resources/medication/valueset/medication.py`),
+     while DDInter keys on drug names and its own or DrugBank-style identifiers. A mapping from DDInter drugs to the
+     SNOMED medication concepts in use, including Indian generics, must be built and checked.
+   - **how often it is updated,** and how updates are reviewed;
+   - **what it doesn't cover:** drug–allergy, drug–disease and dose checks need other sources.
 3. **Keeping the lists current:** chronic conditions and allergies are reconciled at admission, discharge and each
    clinic follow-up (the medication and allergy blocks in note templates do this).
 4. **Delivery:** a backend plug for checking (CARE already has the place to store results), and the safety banner
