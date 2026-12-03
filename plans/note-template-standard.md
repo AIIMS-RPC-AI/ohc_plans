@@ -97,6 +97,7 @@ Some validation looks beyond the note itself. For example:
 | Body site and laterality | Whether the field is captured per site or per eye | SNOMED CT (`collect_body_site`) |
 | Ranges and interpretation | Normal, abnormal and critical | CARE ObservationDefinition |
 | Becomes | An Observation, a structured record, or text | — |
+| **Scope** | **`life-history`** (belongs to the patient's lifetime: carried forward and reconciled) or **`episode`** (belongs to this visit) | Plan R19 |
 | Version and status | Draft, active or retired | — |
 
 **How it lives in CARE:**

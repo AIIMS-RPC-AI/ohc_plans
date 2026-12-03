@@ -302,14 +302,16 @@ The note template standard covers the surrounding model ([note-template-standard
 | R8 | Speech to note (Gemma on GCP, Eka) | Clinician | Decided; standard §10 |
 | R9 | Fast-entry question types: partial dates, VAS, dot-phrase macros, one-tap choices, paired and matrix layouts | Clinician | Standard §13; plan phases 5b and 5c |
 | R10 | Templates at five levels, with blocks pulled in at runtime | Both | Standard §§3–5 |
-| R11 | **HMIS integration:** patients and their movements (admission, ward transfer, discharge) come from the HMIS | Prerequisite | Below |
+| R11 | **HMIS integration:** patients and their movements (admission, ward transfer, discharge) come from the HMIS (**e-Hospital**) | Prerequisite | Below |
 | R12 | **The clinical data repository:** what colleagues see about a patient, quickly | Colleagues | Below |
-| R13 | **Results coming in** from lab and imaging systems, if they live outside CARE | Colleagues | Below; depends on the HMIS answer |
+| R13 | **Results coming in:** lab and radiology reports pulled from e-Hospital by API, and links into the **PACS** | Colleagues | Below |
 | R14 | **Specialty clinic tracks:** enrol a patient in a clinic (glaucoma, retinoblastoma, ROP, low vision, club foot…), then follow-ups over years | Clinician and colleagues | Below |
 | R15 | **Planned events from notes:** follow-ups and investigations due on dates, listed per patient and per date | Clinician and colleagues | Below |
 | R16 | **Indian patient identifiers:** several UHIDs with merges, ABHA number and address, and scheme IDs (mostly HMIS) | Prerequisite | Below |
 | R17 | **Clinical safety summary:** allergies, drug interactions and chronic conditions, always visible and checked | Clinician and colleagues | Below |
 | R18 | **Keyboard-driven notes:** shortcuts inside any note to open template groups, apply a template, add a block or switch note; clinicians can set their own | Clinician | Below |
+| R19 | **Life history vs this episode:** keep patient-lifetime data (obstetric history, allergies, chronic diseases) apart from the current episode's notes | Standards and colleagues | Below |
+| R20 | **Record lifecycle:** when a note locks, co-signing, addenda, and showing older vs newer versions (extends R7) | Both | Below; standard §9 |
 
 ### R1. Condition templates
 
@@ -516,13 +518,48 @@ a pile of forms.
    with every access logged.
 8. **Data out:** ABDM documents for exchange (standard §7), analytics, and ODM for research (standard §11).
 
-### R13. Results coming in
+### R13. Results coming in, and PACS
 
-**Need:** a repository is only useful if lab and imaging results are in it. If they live in the HMIS or separate
-lab and imaging systems, they need to flow into CARE as Observations and DiagnosticReports.
+**Need:** a repository is only useful if results are in it. The hospital already runs **e-Hospital**, which holds
+**lab reports and radiology reports**, and a **PACS** for images. Integration is by **API**:
+- lab results are pulled into CARE;
+- radiology reports are pulled into CARE;
+- each imaging study gets a **link into the PACS**.
 
-**To work out:** which systems hold results, and whether they can send HL7 v2 ORU messages, FHIR or files. This
-follows from the R11 answer.
+**What CARE has:**
+- **DiagnosticReport,** with result Observations, shown by `DiagnosticReportResultsTable.tsx` and the cumulative
+  results grid (`ObservationHistoryMatrix.tsx`);
+- file attachments;
+- Observation trends.
+
+No e-Hospital or PACS connector was found.
+
+**To work out:**
+1. **The e-Hospital API:**
+   - what it exposes (lab results, radiology reports, patient and ADT data for R11);
+   - in what format (JSON, HL7 v2, FHIR);
+   - how it authenticates;
+   - whether it can push on change or must be polled.
+2. **Lab results** become a DiagnosticReport per report, with one Observation per analyte:
+   - **mapped to LOINC** (a local test-code-to-LOINC map, built with the R3 agent and checked by a person);
+   - values with **UCUM** units, reference ranges and abnormal flags.
+   
+   So they trend and appear in the results grid. Keep the original report (PDF or text) as an attachment.
+3. **Radiology reports** become a DiagnosticReport holding the report text (or PDF), the modality and body part,
+   and the **study identifier** (DICOM Study Instance UID or the PACS accession number).
+4. **PACS links:**
+   - **first,** a "view images" link that opens the PACS viewer for that study (URL by accession number or study UID,
+     in the PACS's own viewer, with its own login);
+   - **later,** an embedded DICOMweb viewer such as OHIF, if the PACS supports DICOMweb. CARE explored this before
+     (`care_fe#7425`, `#2167`).
+   
+   Images stay in the PACS; CARE stores only links.
+5. **Matching:** results attach to the right patient (by UHID, R16) and, where possible, the right encounter.
+   Unmatched results go to a review queue. They are never dropped, and never guessed.
+6. **Corrections:** a corrected or amended lab or radiology report replaces the old one visibly. The old version
+   stays, marked as superseded (R20).
+7. **Delivery:** a backend plug for the e-Hospital connector, and a plug or a configuration for PACS links. Ask the
+   maintainers whether an integration framework already exists (`care_scaffold` has backend plugin templates).
 
 ### R14. Specialty clinic tracks
 
@@ -767,3 +804,77 @@ Clinicians can **set their own shortcut keys.**
    letter keys that fire while a clinician is typing in a field.
 7. **Delivery:** a care_fe core change, since the registry and palette are core. Propose it alongside R1's
    "apply whole-note template".
+
+### R19. Life history vs this episode
+
+**Need:** keep data that belongs to the **patient's whole life** apart from data that belongs to **the current
+episode**:
+- **life history:** obstetric history, allergies, chronic diseases, past surgeries, family and social history,
+  immunisations, long-term medications;
+- **episode:** today's complaints, examination, plan, and this admission's notes.
+
+Life-history data must be visible, and kept current, across every visit and department. Episode data stays with
+its visit.
+
+**What CARE has (checked 3 Dec 2026):**
+- **Conditions** distinguish `chronic_condition` and `problem_list_item` (life history) from
+  `encounter_diagnosis` (episode). A condition's encounter is optional (`care/emr/models/condition.py`).
+- **Questionnaires** can be patient-level, not tied to a visit (`subject_type: patient`).
+- **But AllergyIntolerance, MedicationStatement, Observation and Procedure each require an encounter**
+  (`care/emr/models/*.py`). A life-history fact recorded during a visit is stored against that visit. It is still
+  readable patient-wide, because lists query by patient.
+- **No obstetric history resource.** It would be Observations (LOINC has obstetric history codes, such as gravida
+  and para) or a patient-level questionnaire.
+
+**To work out:**
+1. **A scope on every dictionary field:**
+   - `life-history`: carried forward, reconciled, shown in the safety summary (R17);
+   - `episode`: belongs to this visit only.
+   
+   This is added to the dictionary in the standard (§2).
+2. **Blocks inherit scope.** A note can contain both: an OPD note's "allergies" block updates the life history, and
+   its "today's examination" block stays with the visit. The note shows which is which.
+3. **Reconciliation, not re-entry:** at each visit, life-history blocks open pre-filled with the current state.
+   The clinician confirms, adds or ends items. Allergies and chronic conditions are never silently copied as new
+   records.
+4. **One current view:** a patient-level "life history" panel (obstetric, surgical, family, social, allergies,
+   chronic conditions, immunisations) that every department sees. It feeds the R12 summary.
+5. **Ask the maintainers** whether allergies, medication statements and procedures could have an optional encounter
+   when recorded as history.
+
+### R20. Record lifecycle: locking, co-signing, addenda and versions
+
+**Need:** clear rules for when a note becomes permanent, how it is co-signed, how an addendum is added, and how
+colleagues can tell **older from newer**. This extends R7. The detailed FHIR shape is in the standard (§9).
+
+**What CARE has (checked 3 Dec 2026):**
+- **Once submitted, a questionnaire response appears to accept only a status change** (completed or entered in
+  error; `questionnaire_response/spec.py:51-54`). Marking it entered in error **also marks its Observations as
+  entered in error** (`api/viewsets/questionnaire_response.py:99-110`). So saved answers are already effectively
+  immutable. **Verify this in a running CARE.**
+- Responses carry a `revision`, and questionnaires have versions (`models/questionnaire.py`). All records carry a
+  `history` field (`models/base.py:9`).
+- **There is no draft, signing, co-signing or addendum.**
+
+**To work out:**
+1. **The states:** draft (the author can edit; autosaved), then **signed** (locked), then co-signed where required,
+   then **amended** (an addendum was added), or **entered in error**.
+2. **When a note locks:**
+   - on signing;
+   - an unsigned draft is flagged after a set time (for example, 24 hours), and listed on the author's and
+     supervisor's worklists;
+   - a policy decides whether it ever auto-locks unsigned.
+3. **Co-signing:** rules per note kind and author role (for example, a resident's IPD, operative and discharge
+   notes need a consultant). Co-signing doesn't change the content; the co-signer can add an addendum.
+4. **Addenda:** a new, signed entry linked to the original. It's shown **directly beneath it, in time order,
+   clearly labelled** "Addendum by …, on …".
+5. **Older vs newer:**
+   - **the timeline sorts by clinical time,** when the care happened, and **also shows the recorded time**, when it
+     was written, wherever they differ (late entries are labelled);
+   - **amended notes** show a badge and their addenda;
+   - **superseded versions** (a corrected lab report, an edited draft) stay viewable, behind the current one;
+   - **entered-in-error notes** stay visible, struck through, with the reason, but are excluded from summaries and
+     trends.
+6. **Audit:** every state change records who, when and why (FHIR `Provenance`).
+7. **Delivery:** backend work in core (statuses, signing, rules), plus the timeline display. **This is the first
+   thing to raise with the maintainers.** IPD, operative and discharge notes wait for it.
