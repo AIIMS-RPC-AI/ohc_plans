@@ -33,6 +33,18 @@ from `EMR/docs/plans/` to the `ohc_plans` repo (`~/workspace/ohc/ohc_plans/`) on
 
 The owner's goal is **a composable EMR with the facilities a doctor expects**.
 
+**Scope (owner, 3 Dec 2026):** the **clinical part** of CARE.
+- **In scope:**
+  - capturing clinical data;
+  - storing it as coded, structured records;
+  - making it meaningfully available, as a **clinical data repository**, to colleagues treating the same patients.
+- **Out of scope, for now:** registration, scheduling, ordering workflows, billing, inventory and pharmacy.
+- **The hospital already runs an HMIS** for the patient registry and patient movement: admission, ward transfer and
+  discharge. CARE receives patients and those events from the HMIS (§12, R11), rather than recording them itself.
+
+Everything in this plan and in [note-template-standard.md](./note-template-standard.md) together forms the owner's
+wish list. §12 indexes it.
+
 The decision:
 - Build it on **CARE**, Open Healthcare Network's EMR.
 - Work in the owner's forks (`drguptavivek/care`, `care_fe` and `careui`) and send changes upstream. The owner
@@ -269,10 +281,12 @@ Code fails upstream review if it has any of these:
 
 ## 12. Feature wish list (to work out)
 
-This is the owner's list of wanted features. It is not a design: each item needs discussion before it is built. It
-has two perspectives:
-- **Data organisation and standards:** every field coded, and every bundle conformant.
-- **Clinicians:** fast, easy data entry, with validated tools at hand.
+This indexes the owner's whole wish list: everything in this plan and in the note template standard. It is not a
+design: each item needs discussion before it is built. The scope is the clinical part of CARE (§1). Items are tagged
+by who benefits:
+- **Standards:** data organisation, with every field coded and every bundle conformant;
+- **Clinician:** fast, easy data entry, with validated tools at hand;
+- **Colleagues:** the record is useful to everyone treating the patient.
 
 The note template standard covers the surrounding model ([note-template-standard.md](./note-template-standard.md)).
 
@@ -288,6 +302,9 @@ The note template standard covers the surrounding model ([note-template-standard
 | R8 | Speech to note (Gemma on GCP, Eka) | Clinician | Decided; standard §10 |
 | R9 | Fast-entry question types: partial dates, VAS, dot-phrase macros, one-tap choices, paired and matrix layouts | Clinician | Standard §13; plan phases 5b and 5c |
 | R10 | Templates at five levels, with blocks pulled in at runtime | Both | Standard §§3–5 |
+| R11 | **HMIS integration:** patients and their movements (admission, ward transfer, discharge) come from the HMIS | Prerequisite | Below |
+| R12 | **The clinical data repository:** what colleagues see about a patient, quickly | Colleagues | Below |
+| R13 | **Results coming in** from lab and imaging systems, if they live outside CARE | Colleagues | Below; depends on the HMIS answer |
 
 ### R1. Condition templates
 
@@ -436,3 +453,68 @@ done by the form and the result saved as a coded Observation. Examples:
    adaptation.
 4. **Coding.** Code the items where LOINC or SNOMED has them, and use local codes otherwise (R3).
 5. **Reporting.** Completion rates by unit, as a later analytics item.
+
+### R11. HMIS integration
+
+**Need:** the hospital's HMIS already keeps the patient registry and patient movement. CARE should **receive**:
+- patients;
+- admissions, ward and bed transfers, and discharges.
+
+Clinicians then never re-enter them, and every note attaches to the right patient, encounter and ward.
+
+**What CARE has:**
+- patients, encounters (with classes such as outpatient and inpatient) and locations;
+- referrals;
+- an API.
+
+No HMIS interface was found.
+
+**To work out:**
+1. **Which HMIS, and what it can send.** HL7 v2 ADT messages, FHIR, a database view or an API. **This is the first
+   question to answer.**
+2. **Identity.** Map HMIS patient IDs to CARE patients, including ABHA where present. Handle duplicates and merges.
+3. **Encounters.** An HMIS admission becomes a CARE inpatient encounter. A transfer updates its location. A
+   discharge closes it. Decide how OPD visits map.
+4. **One-way, with HMIS as master.** CARE doesn't edit what the HMIS owns.
+5. **Where it lives:** a backend plug, so CARE core doesn't change.
+
+### R12. The clinical data repository
+
+**Need:** the data captured becomes a record that colleagues treating the same patient can use quickly. It is not
+a pile of forms.
+
+**What CARE has (checked 3 Dec 2026):**
+- Coded answers become typed records: Observations, Conditions, MedicationRequests, Procedures and others
+  (`care/emr/models`). Screens read these directly instead of re-reading old forms.
+- Trend charts (`ObservationChart`, the `plots.json` groups) and a results grid (`ObservationHistoryMatrix`).
+- Encounter overview, tabs and widgets, and saved questionnaire responses by encounter.
+- Discharge summary and patient summary reports (`care/emr/reports`).
+- `care_analytics_sql`, metabase queries over CARE's database.
+
+**To work out:**
+1. **The patient summary a colleague sees first:**
+   - active problems and diagnoses;
+   - allergies;
+   - current medications;
+   - latest vitals and key results with trends;
+   - recent procedures;
+   - the last note from each department.
+   
+   It should be one screen, and fast.
+2. **Timeline:** every note across departments and admissions, filterable by department, note kind and author.
+3. **Specialty views:** for example, eye care shows visual acuity and IOP trends per eye.
+4. **Search** across notes and coded data.
+5. **Ward and team lists:** my patients, my ward's patients, with what changed since the last round.
+6. **Speed at scale:** measure with realistic volumes (phase 0). Check database indexes, pagination and frontend
+   caching.
+7. **Access:** who may see what (department, treating team, sensitive notes such as medico-legal or psychiatry),
+   with every access logged.
+8. **Data out:** ABDM documents for exchange (standard §7), analytics, and ODM for research (standard §11).
+
+### R13. Results coming in
+
+**Need:** a repository is only useful if lab and imaging results are in it. If they live in the HMIS or separate
+lab and imaging systems, they need to flow into CARE as Observations and DiagnosticReports.
+
+**To work out:** which systems hold results, and whether they can send HL7 v2 ORU messages, FHIR or files. This
+follows from the R11 answer.
