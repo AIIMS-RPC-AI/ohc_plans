@@ -1,0 +1,6 @@
+# Each of these is its own git repo
+/care/
+/care_fe/
+/careui/
+/reference/
+.DS_Store
