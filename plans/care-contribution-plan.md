@@ -309,6 +309,7 @@ The note template standard covers the surrounding model ([note-template-standard
 | R15 | **Planned events from notes:** follow-ups and investigations due on dates, listed per patient and per date | Clinician and colleagues | Below |
 | R16 | **Indian patient identifiers:** several UHIDs with merges, ABHA number and address, and scheme IDs (mostly HMIS) | Prerequisite | Below |
 | R17 | **Clinical safety summary:** allergies, drug interactions and chronic conditions, always visible and checked | Clinician and colleagues | Below |
+| R18 | **Keyboard-driven notes:** shortcuts inside any note to open template groups, apply a template, add a block or switch note; clinicians can set their own | Clinician | Below |
 
 ### R1. Condition templates
 
@@ -711,3 +712,48 @@ extra.**
    clinic follow-up (the medication and allergy blocks in note templates do this).
 4. **Delivery:** a backend plug for checking (CARE already has the place to store results), and the safety banner
    as an encounter widget or core improvement.
+
+### R18. Keyboard-driven notes
+
+**Need:** inside an OPD note, or any note, a clinician can use the keyboard to:
+- **open the group of templates** available to them;
+- **pick and apply a template;**
+- **pick a note** to add or switch to.
+
+Clinicians can **set their own shortcut keys.**
+
+**What CARE has (checked 3 Dec 2026):**
+- **One shortcut registry,** `care_fe/src/config/keyboardShortcuts.json`, with groups per screen: global, patient,
+  billing, pharmacy, **encounter** and others.
+- **In an encounter:**
+  - **`f` opens "New questionnaire/form";**
+  - `a`, `s`, `d`, `r`, `k` and `c` add an allergy, symptom, diagnosis, investigation, medication or procedure;
+  - `g` chords navigate between encounter tabs;
+  - `shift+e` opens a command dialog.
+- **Globally:** `cmd+k` shows the shortcuts, `shift+enter` submits, and `escape` cancels.
+- **A command palette** (`ShortcutCommandDialog`, built on `cmdk`) and a shortcut context (`context/ShortcutContext.tsx`).
+
+**Missing:**
+- shortcuts **inside the note being filled** for templates and blocks;
+- shortcuts a user defines themselves (the registry is a fixed file).
+
+**To work out:**
+1. **Inside the fill screen:**
+   - a key that opens a **template picker** listing that user's templates by level (personal, OPD, unit, department,
+     hospital) and by condition (R1);
+   - type-ahead to filter, and Enter to apply;
+   - the same for **adding a block** (§3 of the standard) and **switching to or adding a note.**
+2. **One palette for everything:** extend the existing command palette with "apply template…", "add block…",
+   "add note…" and "go to section…", so one shortcut reaches all of them.
+3. **Personal shortcuts:**
+   - a clinician binds a key, or a short code, to a favourite template or block (for example, `alt+1` for "routine
+     glaucoma follow-up");
+   - stored as a user preference (CARE already stores per-user preferences, as `care_ask_fe` does);
+   - checked against the registry, so it can't override a built-in key.
+4. **Section navigation:** jump between a note's sections from the keyboard (next and previous section, or go to a
+   section by number).
+5. **Discoverability:** `cmd+k` lists the shortcuts active in the current screen, including personal ones.
+6. **Accessibility:** every shortcut has a visible, clickable equivalent. No shortcut-only features, and no single
+   letter keys that fire while a clinician is typing in a field.
+7. **Delivery:** a care_fe core change, since the registry and palette are core. Propose it alongside R1's
+   "apply whole-note template".
