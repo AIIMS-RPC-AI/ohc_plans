@@ -307,7 +307,8 @@ The note template standard covers the surrounding model ([note-template-standard
 | R13 | **Results coming in** from lab and imaging systems, if they live outside CARE | Colleagues | Below; depends on the HMIS answer |
 | R14 | **Specialty clinic tracks:** enrol a patient in a clinic (glaucoma, retinoblastoma, ROP, low vision, club foot…), then follow-ups over years | Clinician and colleagues | Below |
 | R15 | **Planned events from notes:** follow-ups and investigations due on dates, listed per patient and per date | Clinician and colleagues | Below |
-| R16 | **Indian patient identifiers:** several UHIDs with merges, ABHA number and address, CGHS, ECHS or state EHS, and others | Prerequisite | Below |
+| R16 | **Indian patient identifiers:** several UHIDs with merges, ABHA number and address, and scheme IDs (mostly HMIS) | Prerequisite | Below |
+| R17 | **Clinical safety summary:** allergies, drug interactions and chronic conditions, always visible and checked | Clinician and colleagues | Below |
 
 ### R1. Condition templates
 
@@ -639,7 +640,13 @@ when it is due.**
 **Need:** a patient is identified by:
 - **one or more hospital UHIDs:** duplicates get created and later **merged**;
 - their **ABHA number** and **ABHA address** (ABDM);
-- scheme IDs such as **CGHS**, **ECHS** or a state **EHS** (employees' health scheme), PM-JAY and ESIC, as relevant.
+- scheme and entitlement IDs: **EHS** (the institute's Employee Health Services, for staff entitled to free
+  services), CGHS, PM-JAY, ESIC and others.
+
+**Owner's note (3 Dec 2026):** scheme and entitlement IDs, and ABHA tags, are mostly **HMIS concepts**. The EMR
+doesn't need to depend on them. Store them if the HMIS sends them, so they show on the record, but don't build
+clinical features around them. **The EMR's identity essentials are the UHIDs (with merges), with ABHA as useful
+extra.**
 
 **What CARE has (checked 3 Dec 2026):**
 - **Configurable identifier types,** with system, display, regex, required, unique, a default value,
@@ -650,7 +657,7 @@ when it is due.**
 
 **To work out:**
 1. **Configuration.** Set up an identifier type for each: UHID, ABHA number (with its format check), ABHA address,
-   CGHS, ECHS or EHS (confirm which scheme "EHS" means here), PM-JAY and ESIC. Check whether a patient can hold
+   and, if the HMIS sends them, EHS (Employee Health Services), CGHS, PM-JAY and ESIC. Check whether a patient can hold
    **several UHIDs** under one type, or whether old UHIDs need their own "previous UHID" type.
 2. **Merges.** When the HMIS merges two UHIDs, CARE must merge the two patients' clinical records too:
    - every encounter, note, Observation, medication and track (R14) moves to the surviving patient;
@@ -660,3 +667,47 @@ when it is due.**
    This is a backend proposal. The HMIS should send merge events (R11).
 3. **Lookup.** Clinicians search by any identifier, including an old merged UHID, and land on the same record.
 4. **Source of truth.** The HMIS owns UHIDs, and ABDM owns ABHA. CARE stores them without editing them.
+
+### R17. Clinical safety summary
+
+**Need:** wherever a clinician is working on a patient, they can see and rely on:
+- **allergies;**
+- **drug interactions,** checked when prescribing;
+- **chronic diseases.**
+
+**What CARE has (checked 3 Dec 2026):**
+- **Allergies:** an AllergyIntolerance resource with type, category and **criticality**
+  (`care/emr/resources/allergy_intolerance/spec.py`), captured by the allergy question type.
+- **Chronic conditions:** conditions carry a category of **`chronic_condition`**, `problem_list_item` or
+  `encounter_diagnosis` (`care/emr/resources/condition/spec.py:41-43`). So a chronic disease list exists as data.
+- **Detected issues:** a resource for clinical alerts, using HL7 alert categories:
+  - **drug interaction (DRG);**
+  - food and therapeutic product alerts;
+  - age and dose-for-age alerts;
+  - 98 codes in all.
+
+  Each issue has a severity and records how it was mitigated (`care/emr/resources/detected_issue/`). **But nothing
+  in CARE creates them:** there's only the model and its API. CARE can store and show interaction alerts, but
+  doesn't detect them.
+
+**To work out:**
+1. **The safety banner:** allergies (with criticality), chronic conditions and current medications, shown on every
+   note and when prescribing, with "no known allergies" recorded explicitly, not assumed from silence.
+2. **Interaction checking.** Something must check each new prescription against:
+   - current medications (drug–drug);
+   - allergies (drug–allergy);
+   - conditions (drug–disease);
+   - age and dose;
+   
+   and write any findings as detected issues, which the prescriber must acknowledge or override with a reason.
+   **The hard part is the drug knowledge base.**
+   - Indian brands and generics aren't covered by RxNorm.
+   - Commercial interaction databases are licensed.
+   - Open lists, such as the ONC high-priority drug–drug interaction list, are small but a safe start.
+   
+   Decide the source before designing. **This is a patient-safety feature: no interaction check is safer than a
+   wrong or incomplete one presented as complete.** Label coverage honestly.
+3. **Keeping the lists current:** chronic conditions and allergies are reconciled at admission, discharge and each
+   clinic follow-up (the medication and allergy blocks in note templates do this).
+4. **Delivery:** a backend plug for checking (CARE already has the place to store results), and the safety banner
+   as an encounter widget or core improvement.
