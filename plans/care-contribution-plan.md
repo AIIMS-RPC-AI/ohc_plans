@@ -288,9 +288,9 @@ the Keycloak session. A forged callback is refused.
 - **The claim shape differs from the docs.** vg_sso's real `group_details` is a tree
   (`[{name: "Departments", grps: [{name, attrs: {dept_id}}]}]`), not the flat `path` list in
   `docs/Browser-app-configuration.md`. The plug accepts both.
-- **vg_sso's realm browser flow sends an SMS OTP through the institute's live gateway.** Locally, only the
-  `care-localhost-4000` client overrides it with Keycloak's built-in browser flow, so synthetic users can sign
-  in. Production keeps SMS OTP. CARE's own 2FA doesn't apply to SSO users.
+- **vg_sso's realm browser flow sends an SMS OTP through the institute's live gateway.** Locally, with
+  `LOCAL_SKIP_SMS_OTP=1` (opt-in), only the `care-localhost-4000` client overrides it with Keycloak's built-in
+  browser flow, so synthetic users can sign in. It is set on the current local realm. Production keeps SMS OTP. CARE's own 2FA doesn't apply to SSO users.
 - **Port clash:** Keycloak's management port moves to 9002 next to CARE (`dev/vg_sso.ports.yml`).
 
 **Local setup:**
@@ -301,7 +301,13 @@ the Keycloak session. A forged callback is refused.
 - No tracked file in care or vg_sso changed.
 
 **Open:**
-- Sign-out doesn't end the Keycloak session.
+- **Sign-out doesn't end the Keycloak session (shared computers).** After a CARE sign-out, the next "Sign in
+  with SSO" on that browser signs straight back in as the previous user. Fix before any ward use: end the
+  Keycloak session on sign-out, or send `prompt=login`.
+- Linking a first-time SSO identity to an existing same-username CARE account is **off** by default
+  (`SSO_LINK_EXISTING_USERS`); turn it on only for a supervised migration.
+- Tested only against the dev server, which imports `apps/` source directly. Not yet tested: the federated
+  `remoteEntry.js` against a production build of care_fe, and the Playwright auth tests.
 - Department sync runs only at sign-in.
 - Which vg_sso client roles map to which CARE roles (default: doctor, nurse and staff).
 - Whether to propose `loginProviders` and `publicRoutes` upstream.

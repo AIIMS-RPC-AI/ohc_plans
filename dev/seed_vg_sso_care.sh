@@ -34,10 +34,10 @@ for role in doctor nurse staff; do
 done
 
 # --- LOCAL ONLY: vg_sso's realm browser flow sends an SMS OTP through the institute's
-# real gateway, which a synthetic user can't receive. With LOCAL_SKIP_SMS_OTP=1 (default
-# here) this client alone uses Keycloak's built-in "browser" flow (password + TOTP if
+# real gateway, which a synthetic user can't receive. Opt in with LOCAL_SKIP_SMS_OTP=1:
+# this client alone then uses Keycloak's built-in "browser" flow (password + TOTP if
 # configured). The realm flow is untouched. Never set this on a real deployment.
-if [[ "${LOCAL_SKIP_SMS_OTP:-1}" == "1" ]]; then
+if [[ "${LOCAL_SKIP_SMS_OTP:-0}" == "1" ]]; then
   flow_id="$(kc get authentication/flows -r "$REALM" --fields id,alias --format csv --noquotes | awk -F, '$2=="browser"{print $1}')"
   kc update "clients/$cid" -r "$REALM" -s 'authenticationFlowBindingOverrides={"browser":"'"$flow_id"'"}' >/dev/null
   echo "LOCAL: $CLIENT bypasses SMS OTP (browser flow override)"
