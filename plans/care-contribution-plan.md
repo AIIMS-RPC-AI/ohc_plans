@@ -305,6 +305,7 @@ The note template standard covers the surrounding model ([note-template-standard
 | R11 | **HMIS integration:** patients and their movements (admission, ward transfer, discharge) come from the HMIS | Prerequisite | Below |
 | R12 | **The clinical data repository:** what colleagues see about a patient, quickly | Colleagues | Below |
 | R13 | **Results coming in** from lab and imaging systems, if they live outside CARE | Colleagues | Below; depends on the HMIS answer |
+| R14 | **Specialty clinic tracks:** enrol a patient in a clinic (glaucoma, retinoblastoma, ROP, low vision, club foot…), then follow-ups over years | Clinician and colleagues | Below |
 
 ### R1. Condition templates
 
@@ -518,3 +519,59 @@ lab and imaging systems, they need to flow into CARE as Observations and Diagnos
 
 **To work out:** which systems hold results, and whether they can send HL7 v2 ORU messages, FHIR or files. This
 follows from the R11 answer.
+
+### R14. Specialty clinic tracks
+
+**Need:** each department runs specialty clinics, for example:
+- the glaucoma, retinoblastoma, ROP and low vision clinics;
+- the club foot clinic.
+
+In each clinic, a patient is **enrolled** once, through an intake or detailed assessment form. They then have a
+**follow-up note at every return visit**. Together these make a **longitudinal track** for that patient in that
+clinic, and it belongs in the EMR.
+
+**What CARE has (checked 3 Dec 2026):**
+- **Patient-level questionnaires** (`subject_type` can be `patient`, not only `encounter`; `questionnaire/spec.py:89-95`).
+  An enrolment form can belong to the patient rather than to one visit.
+- **Clinics as organisations:** a `facility_organization` of type `team` under a department. Questionnaires and
+  saved templates can be scoped to it.
+- **Patient tags,** with categories including `clinical` and `research`, and optional expiry
+  (`care/emr/resources/tag/config_spec.py`, `care/emr/tagging/base.py`). A tag can mark "enrolled in the glaucoma
+  clinic".
+- **Longitudinal views:**
+  - Observations trend across encounters;
+  - a change merged today lets an encounter workspace's responses section **include the patient's other
+    encounters** (care_fe `185da95c6`, #17528);
+  - workspaces are configurable per area.
+- **No episode of care.** I found no `EpisodeOfCare` or `CarePlan` in `care/emr`.
+
+**To work out:**
+1. **The track as a record.** FHIR models this as an **EpisodeOfCare**, holding:
+   - the patient and the clinic;
+   - start and end;
+   - status (active, discharged from clinic, lost to follow-up, transferred, deceased);
+   - the care team;
+   - the encounters linked to it.
+
+   Decide between a tag plus conventions (works today) and a real episode resource (a backend proposal, and the
+   better fit).
+2. **Clinic templates.** Each clinic gets two note kinds: **enrolment** (detailed baseline) and **follow-up**
+   (shorter, focused on change since last visit), composed from the dictionary and blocks like any template.
+   Follow-up forms show the baseline and the last visit's key values alongside (copy-forward rules from R2 apply).
+3. **The clinic view:** one screen per patient per clinic, showing:
+   - the baseline;
+   - every follow-up in order;
+   - trend charts of the clinic's key measures (for glaucoma, IOP, cup-to-disc ratio, visual fields and medications
+     over time; for ROP, stage and zone by visit; for club foot, Pirani score and casting stage);
+   - events (surgeries, treatment changes).
+4. **The clinic register:**
+   - every enrolled patient, filterable by status;
+   - **due and overdue follow-ups**;
+   - lists of patients lost to follow-up.
+5. **Safety, for time-critical clinics.** ROP screening intervals are time-critical: a missed screen can cost a
+   child's sight. The next-due date must be computed from the clinic's protocol and the findings, and overdue
+   patients must surface on a worklist. This is not optional for ROP.
+6. **Clinic outcome measures** are coded Observations from the dictionary, so a clinic's audit and research data
+   come straight from the record (CDISC ODM export, standard §11).
+7. **Enrolling and leaving.** Who can enrol a patient. What discharge from a clinic means. Whether one patient can
+   be in several clinics at once (yes: for example, glaucoma and diabetic retinopathy).

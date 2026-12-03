@@ -199,6 +199,8 @@ Every template belongs to exactly one kind. The LOINC document codes are candida
 | Recovery (PACU) note | IPD | HealthDocumentRecord | To find |
 | Post-operative note | IPD | HealthDocumentRecord | Progress note, or a post-op code if one exists |
 | Discharge summary | IPD | DischargeSummaryRecord | 18842-5 Discharge summary |
+| Clinic enrolment (intake / detailed assessment) | Specialty clinic | HealthDocumentRecord | To find (an initial-evaluation note code) |
+| Clinic follow-up | Specialty clinic | OPConsultRecord or HealthDocumentRecord | To find (a follow-up note code) |
 
 **Skeletons:**
 - Each kind has **one fixed skeleton**: sections in a fixed order, each with a LOINC section code. It comes from the
