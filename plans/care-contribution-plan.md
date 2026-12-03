@@ -377,6 +377,20 @@ No orders: investigations are free text ("orders are placed in the HMIS").
 - Styling: a group's layout is `styling_metadata.containerClasses` as a string (for example
   `"grid sm:grid-cols-4"`), restricted to an allowlist of layout utilities.
 
+- Submission fixes from the Codex review, all verified as real bugs first:
+  - **Entered-in-error now cascades** to the diagnosis, symptom, allergy, prescription or procedure that a structured
+    response created (only records that response created, not ones it updated).
+    **Limit:** the fill screen saves each structured section as its own response, so marking the OPD note
+    entered-in-error does not reach its diagnosis or prescription; each is marked on its own. Fix in the UI
+    (offer to mark the whole submission) before ward use.
+  - Saved answer templates no longer fail with `MultipleObjectsReturned` once a questionnaire has an old revision.
+  - A repeating observation question now stores one Observation per answer, with body site, method and
+    measurement time (`taken_at`). Before, only the last answer survived and the time was always "now".
+  - Tests: `care/emr/tests/test_vg_questionnaire_submission_fixes.py` (5).
+- **IPD and department checks (API, as `demo.eye.doctor`):** on a synthetic IPD encounter in the Eye Centre,
+  `eye-iop` saved per-eye Observations with the 09:30 measurement time; the admission note was refused (400,
+  "Question not answered") until its required answers were given, so required fields are enforced on the server.
+
 **Already in CARE (found while filling):** per-field text snippets with `/` and "Insert template" (part of R9's
 macros); Indian frequency notation (1-0-1, 1-1-1, SOS) on prescriptions; diagnosis verification
 (confirmed, provisional, differential) and severity (part of R21).
