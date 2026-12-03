@@ -306,6 +306,8 @@ The note template standard covers the surrounding model ([note-template-standard
 | R12 | **The clinical data repository:** what colleagues see about a patient, quickly | Colleagues | Below |
 | R13 | **Results coming in** from lab and imaging systems, if they live outside CARE | Colleagues | Below; depends on the HMIS answer |
 | R14 | **Specialty clinic tracks:** enrol a patient in a clinic (glaucoma, retinoblastoma, ROP, low vision, club foot…), then follow-ups over years | Clinician and colleagues | Below |
+| R15 | **Planned events from notes:** follow-ups and investigations due on dates, listed per patient and per date | Clinician and colleagues | Below |
+| R16 | **Indian patient identifiers:** several UHIDs with merges, ABHA number and address, CGHS, ECHS or state EHS, and others | Prerequisite | Below |
 
 ### R1. Condition templates
 
@@ -575,3 +577,84 @@ clinic, and it belongs in the EMR.
    come straight from the record (CDISC ODM export, standard §11).
 7. **Enrolling and leaving.** Who can enrol a patient. What discharge from a clinic means. Whether one patient can
    be in several clinics at once (yes: for example, glaucoma and diabetic retinopathy).
+
+### R15. Planned events from notes
+
+**Need:** a note can set up a **schedule of events** for the patient. For example:
+- post-op review in one week;
+- diabetes review in 15 days, with **HbA1c and fasting and post-prandial blood sugar on day 10** and a chest X-ray;
+- dental visits on specific dates.
+
+The doctor can then see **which patients were advised to come on which date, and for what**.
+
+**Scope:** whether the patient books and attends is the HMIS's job (R11). **The EMR records what was advised and
+when it is due.**
+
+**What CARE has (checked 3 Dec 2026):**
+- **Service requests** record investigations and procedures, with status, intent and priority. They have **no due
+  date or schedule field** (`care/emr/resources/service_request/spec.py:85-92`).
+- **Activity definitions** and saved answer templates can bundle investigations (R1).
+- **Questionnaire actions** run rules when a form is submitted. The available instructions are setting encounter
+  priority, showing a message and tagging a resource (`care/action_evaluator/instruction_engine/instructions/`).
+  None of them schedules anything.
+- There is no care plan.
+
+**To work out:**
+1. **The record.** In FHIR this is a **CarePlan** whose activities have planned timing, each linked to what it
+   plans:
+   - a follow-up visit;
+   - a ServiceRequest for an investigation;
+   - a procedure.
+   
+   Alternatively, ServiceRequests with an occurrence date, plus a "follow-up due" record. Each event has:
+   - a due date (or a window);
+   - a reason;
+   - who advised it;
+   - a status: planned, done, missed or cancelled.
+2. **Relative timing.** "One week after surgery" and "day 10 of a 15-day review" are computed from an anchor date
+   (surgery date, note date), and recomputed if the anchor moves.
+3. **Protocol schedules.** Condition templates (R1) and clinic tracks (R14) carry standard schedules:
+   - post-op: day 1, day 7, one month;
+   - diabetes: three-monthly HbA1c;
+   - ROP screening intervals;
+   - club foot casting.
+
+   Applying a template proposes the schedule, and the doctor confirms or edits it.
+4. **Views:**
+   - **per patient:** upcoming and overdue events;
+   - **per date:** "who is due on 12 December, and for what", for a doctor, clinic or department;
+   - **overdue worklists**, which are safety-critical for ROP (R14).
+5. **Closing the loop.** An event is marked done when the matching visit or result arrives: a result from R13, or a
+   visit from the HMIS (R11). Otherwise it becomes overdue. Decide what is automatic and what is manual.
+6. **To the HMIS and patient,** later:
+   - send the schedule to the HMIS for appointment booking;
+   - print it on the prescription or discharge advice ("Next visit: …, HbA1c before that").
+7. **Delivery:** a backend proposal (CarePlan, or a due date on service requests) plus a plugin for the views. Raise
+   it with the maintainers alongside R14's episode of care.
+
+### R16. Indian patient identifiers
+
+**Need:** a patient is identified by:
+- **one or more hospital UHIDs:** duplicates get created and later **merged**;
+- their **ABHA number** and **ABHA address** (ABDM);
+- scheme IDs such as **CGHS**, **ECHS** or a state **EHS** (employees' health scheme), PM-JAY and ESIC, as relevant.
+
+**What CARE has (checked 3 Dec 2026):**
+- **Configurable identifier types,** with system, display, regex, required, unique, a default value,
+  `auto_maintained`, and lookup options such as date of birth or OTP (`care/emr/resources/patient_identifier/spec.py:28-44`).
+- Values are stored as one row per identifier, per patient, per type (`care/emr/models/patient.py:163-176`).
+- The `care-abdm` plugin handles ABHA.
+- **No patient merge** was found in `care/emr`.
+
+**To work out:**
+1. **Configuration.** Set up an identifier type for each: UHID, ABHA number (with its format check), ABHA address,
+   CGHS, ECHS or EHS (confirm which scheme "EHS" means here), PM-JAY and ESIC. Check whether a patient can hold
+   **several UHIDs** under one type, or whether old UHIDs need their own "previous UHID" type.
+2. **Merges.** When the HMIS merges two UHIDs, CARE must merge the two patients' clinical records too:
+   - every encounter, note, Observation, medication and track (R14) moves to the surviving patient;
+   - the old UHID stays searchable as an alias;
+   - the merge is audited, and can be undone if it was wrong.
+   
+   This is a backend proposal. The HMIS should send merge events (R11).
+3. **Lookup.** Clinicians search by any identifier, including an old merged UHID, and land on the same record.
+4. **Source of truth.** The HMIS owns UHIDs, and ABDM owns ABHA. CARE stores them without editing them.
