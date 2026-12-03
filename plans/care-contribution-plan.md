@@ -312,6 +312,8 @@ The note template standard covers the surrounding model ([note-template-standard
 | R18 | **Keyboard-driven notes:** shortcuts inside any note to open template groups, apply a template, add a block or switch note; clinicians can set their own | Clinician | Below |
 | R19 | **Life history vs this episode:** keep patient-lifetime data (obstetric history, allergies, chronic diseases) apart from the current episode's notes | Standards and colleagues | Below |
 | R20 | **Record lifecycle:** when a note locks, co-signing, addenda, and showing older vs newer versions (extends R7) | Both | Below; standard §9 |
+| R21 | **Diagnosis types:** admitting, provisional or working, differential, final and discharge, principal and secondary, comorbidity and complication | Standards and colleagues | Below |
+| R22 | **ABDM care contexts:** what groups a patient's records for sharing through ABDM | Standards | Below |
 
 ### R1. Condition templates
 
@@ -878,3 +880,71 @@ colleagues can tell **older from newer**. This extends R7. The detailed FHIR sha
 6. **Audit:** every state change records who, when and why (FHIR `Provenance`).
 7. **Delivery:** backend work in core (statuses, signing, rules), plus the timeline display. **This is the first
    thing to raise with the maintainers.** IPD, operative and discharge notes wait for it.
+
+### R21. Diagnosis types
+
+**Need:** record diagnoses by their role in care:
+- **admitting** diagnosis;
+- **provisional** (working or presumptive) and **differential** diagnoses;
+- **final** and **discharge** diagnoses;
+- **principal** and **secondary**;
+- **comorbidities** and **complications**;
+- pre- and post-operative diagnoses.
+
+A colleague must be able to see how a diagnosis evolved over an admission.
+
+**What CARE has (checked 3 Dec 2026):**
+- Conditions carry a **verification status**: `unconfirmed`, `provisional`, `differential`, `confirmed`, `refuted`
+  or `entered_in_error` (`care/emr/resources/condition/spec.py:32-37`).
+- Conditions carry a **category**: `encounter_diagnosis`, `problem_list_item` or `chronic_condition` (R19).
+- The diagnosis question type records them, SNOMED-coded.
+- **No "use" or rank on an encounter's diagnoses** (admitting, discharge, principal) was found.
+
+**To work out:**
+1. **Two separate axes, as in FHIR:**
+   - **certainty**, on the Condition itself: provisional, differential, confirmed, refuted. CARE has this.
+   - **role in this encounter**, on the encounter's diagnosis list: admission, discharge, pre-op, post-op,
+     comorbidity, complication, billing, plus a **rank** for principal and secondary. This is FHIR
+     `Encounter.diagnosis.use` and `rank`, which CARE lacks: a backend proposal.
+2. **Evolution:** a provisional diagnosis that is later confirmed or refuted keeps its history. The admission note
+   shows the admitting diagnosis, and the discharge summary shows the final diagnosis, both linked to the same
+   episode.
+3. **Note kinds set the role:** the admission note's diagnosis block records admitting diagnoses; the discharge
+   summary's records discharge diagnoses, principal first. ABDM's DischargeSummaryRecord and the discharge summary
+   report (`care/emr/reports`) then use them.
+4. **Coding:** SNOMED CT for the clinical record; ICD-10 (or ICD-11) for reporting and claims, mapped from SNOMED
+   rather than entered twice.
+
+### R22. ABDM care contexts
+
+**Need:** know what a **care context** is under ABDM, and track them for each patient, so records can be shared
+correctly.
+
+**What a care context is.** Under ABDM, a care context is **a unit of a patient's health records at a provider**,
+usually **one visit or one admission**. The provider (as a Health Information Provider) **links** each care
+context to the patient's ABHA. Each has:
+- a reference number and a display label, with no clinical detail in the label;
+- the record types (HI types) it holds: OPConsultRecord, DischargeSummaryRecord, Prescription, DiagnosticReport and
+  others.
+
+When the patient consents, a requester receives the records of the care contexts covered by that consent.
+
+**What CARE has:** OHC's `care-abdm` plugin already links care contexts. It builds the display from the
+**encounter class and date** (`backend/src/abdm/hip/rules.py:41`), so **one care context per CARE encounter**. It
+also handles the HIP flows: linking, consent and data sharing (`backend/src/abdm/hip/`).
+
+**To work out:**
+1. **Granularity:**
+   - one care context per OPD visit, and one per admission (covering all its daily notes)?
+   - and for specialty clinic tracks (R14): one per visit, or one per enrolment?
+   
+   Follow care-abdm's encounter rule unless there's a reason not to.
+2. **What each care context holds:** which note kinds map to which HI types (standard §6). For example, OPD
+   consultation and prescription are OPConsultRecord plus Prescription; admission notes, progress notes and
+   discharge are DischargeSummaryRecord plus documents.
+3. **When to link:** at the end of a visit, or at discharge, once the notes are signed (R20). Unsigned drafts are
+   never shared.
+4. **Results from e-Hospital (R13):** decide whether they become part of CARE's care contexts, or whether e-Hospital
+   links its own. Avoid sharing the same report twice.
+5. **Corrections:** when a shared note gets an addendum or is marked entered in error, decide how the change reaches
+   ABDM.
