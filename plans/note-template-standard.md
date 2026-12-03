@@ -1,47 +1,185 @@
 # Note template standard
 
-**Status:** draft for review.
+**Status:** draft v2 for review.
 **Date:** 3 December 2026.
 **Applies to:** every clinical note template built for CARE in this workspace.
 **Related:** [care-contribution-plan.md](./care-contribution-plan.md).
 
-This is a standard for how clinical notes are defined, coded, captured, signed and exchanged. It follows the
-VistA CPRS approach: standard note types, a template library with tiers, and signature rules. It is built on
-current standards:
-- HL7 FHIR documents and the Indian ABDM profiles for the note;
-- LOINC, SNOMED CT and UCUM for the fields;
-- CDISC ODM for research export.
+## The idea
 
-Facts about CARE are cited from code in `~/workspace/ohc/care` and `care_fe`. **Codes marked "verify" were written
-from memory. Check each one against the official LOINC, SNOMED or ABDM release before any template uses it.**
+Clinical notes are built in four layers:
+- **a data dictionary** of governed, coded clinical fields;
+- **building blocks**: reusable groups of those fields;
+- **templates** that compose blocks into a standard note, defined at five levels: hospital, department, unit, clinic or
+  OPD, and doctor;
+- **blocks pulled in at runtime** while a note is being written.
+
+**What it borrows:**
+- **from openEHR:** governed archetypes, composed into templates;
+- **from VistA CPRS:** standard note kinds, template tiers and signature rules.
+
+**What it runs on:**
+- the note: FHIR documents and India's ABDM profiles;
+- fields: LOINC, SNOMED CT and UCUM;
+- capture: CARE's own resources;
+- research export: CDISC ODM.
+
+**How facts and codes are marked:**
+- Facts about CARE cite code in `~/workspace/ohc/care` and `care_fe`.
+- **Codes marked "verify" were written from memory.** Check each one against the official LOINC, SNOMED or ABDM
+  release before any template uses it.
 
 ## 1. Decisions
 
 | # | Decision | Status |
 | --- | --- | --- |
-| 1 | **Data first.** Notes are structured, coded answers. Narrative text is an output, plus one free-text section per note. | Decided |
-| 2 | A fixed catalogue of note kinds (§3); departments create titles only within a kind | Recommended |
-| 3 | A clinical documentation group owns the core skeletons; departments own their sections' content | Recommended; the owner starts as that group |
-| 4 | **Signing, co-signing and addenda are required** (§6) | Decided |
-| 5 | Drugs are captured once, as medication orders inside the note; the prescription is printed from them | Recommended |
-| 6 | **Cloud speech-to-note is acceptable.** Trials use Gemma models on GCP and Eka models (§7). | Decided |
-| 7 | This standard lives in `ohc_plans` until it becomes an importable pack | Recommended |
-| 8 | **Fields: LOINC asks, SNOMED CT answers, UCUM measures** (§4) | Agreed; the SNOMED licence and the terminology server are still open |
-| 9 | **Every note template must export as a valid ABDM/FHIR document** (§5) | Decided |
-| 10 | CDISC ODM export, so REDCap can import forms and data (§8) | Later |
+| 1 | **Data first.** Notes are structured, coded answers. Narrative is an output, plus one free-text section per note. | Decided |
+| 2 | A fixed catalogue of note kinds (§6). Departments and other levels create templates only within a kind. | Recommended |
+| 3 | A clinical documentation group owns the dictionary, the core blocks and the hospital templates. Each level owns its own additions. | Recommended; the owner starts as that group |
+| 4 | **Signing, co-signing and addenda are required** (§9) | Decided |
+| 5 | Drugs are captured once, as medication orders in the note. The prescription is printed from them. | Recommended |
+| 6 | **Cloud speech-to-note is acceptable.** Trials use Gemma models on GCP and Eka models (§10). | Decided |
+| 7 | The dictionary, blocks and templates live as versioned files in a repo, the **source of truth**. They are compiled and imported into CARE (§5). | Recommended |
+| 8 | **Fields: LOINC asks, SNOMED CT answers, UCUM measures** (§2) | Agreed; the SNOMED licence and terminology server are still open |
+| 9 | **Every note template must export as a valid ABDM/FHIR document** (§7) | Decided |
+| 10 | CDISC ODM export, so REDCap can import forms and data (§11) | Later |
+| 11 | **Dictionary, then blocks, then templates at levels, then runtime pull-in** (this document) | Decided |
 
-## 2. Layers
+## 2. Layer 1: the data dictionary
 
-| Layer | Standard | In CARE |
+**One governed entry per clinical field.** A field is defined once and reused everywhere.
+
+| Attribute | Meaning | Standard |
 | --- | --- | --- |
-| Note kind and sections | FHIR document (`Composition`), descended from C-CDA; ABDM profiles | Questionnaire, with section groups |
-| Fields | LOINC (question), SNOMED CT (answer), UCUM (unit) | `Question.code` (LOINC only), `answer_value_set`, `unit` (`care/emr/resources/questionnaire/spec.py:151-186`) |
-| Fast entry | Templates in tiers; speech | Saved answer templates; scribe plugins |
-| Generated documents | Discharge summary and encounter report | Report templates (`care/emr/reports/report_types.py`) |
-| Signature | FHIR `Composition.status`, `attester`, `Provenance` | **Missing:** proposed upstream (§6) |
-| Research | CDISC ODM (and CDASH field names) | **Missing:** later (§8) |
+| `id` | A stable key, for example `vitals.bp.systolic` or `eye.iop` | Local |
+| Label and help | What the clinician sees | i18n keys |
+| Question code | What is asked or measured | **LOINC** |
+| Data type | Decimal, integer, choice, text, date… | CARE `QuestionType` (`spec.py:59-75`) |
+| Unit | For measured fields | **UCUM** |
+| Answer value set | For coded answers | **SNOMED CT**, or a LOINC answer list |
+| Body site and laterality | Whether the field is captured per site or per eye | SNOMED CT (`collect_body_site`) |
+| Ranges and interpretation | Normal, abnormal and critical | CARE ObservationDefinition |
+| Becomes | An Observation, a structured record, or text | — |
+| Version and status | Draft, active or retired | — |
 
-## 3. Catalogue of note kinds
+**How it lives in CARE:**
+- Measured and coded fields are published as **ObservationDefinitions**. These already hold the LOINC code, data
+  type, UCUM unit, and qualified ranges with interpretation (`observation_definition/spec.py:147-150`). Coded answers
+  are published as **value sets**.
+- Diagnoses, procedures, drugs and allergies are not dictionary fields. They use CARE's **structured question
+  types**, which are already SNOMED-coded.
+- Narrative fields have no code. Their **section** carries a LOINC section code (§6).
+
+**Rules:**
+- **Coded fields use value sets, not `answer_option`.** Answer options hold plain values with no coding
+  (`spec.py:116-118`).
+- **Never define the same concept twice.** Before adding a field, search the dictionary by LOINC code.
+- **Gaps:**
+  - a question can't point at an ObservationDefinition; it only repeats the code, so the link is kept by the
+    compiler (§5);
+  - question codes accept LOINC only (`observation/valueset.py:10-11`), so a measured field with no LOINC code can't
+    become an Observation. Both go to the maintainers (§12).
+- **Open:**
+  - the SNOMED CT licence: India is a SNOMED member through NRCeS; confirm the institution's affiliate status;
+  - the terminology server: the default `SNOWSTORM_DEPLOYMENT_URL` (`config/settings/base.py:764`) points at a
+    server elsewhere.
+
+## 3. Layer 2: building blocks
+
+**A block is a named, versioned group of dictionary fields that is clinically meaningful on its own.** Examples:
+- BP panel;
+- vitals set;
+- pain score;
+- GCS;
+- ASA grade;
+- visual acuity per eye;
+- IOP per eye;
+- slit-lamp anterior segment;
+- wound check;
+- airway assessment;
+- SBAR item;
+- discharge advice.
+
+| Rule | Why |
+| --- | --- |
+| A block references dictionary fields by `id`; it never defines a field inline | One meaning per field |
+| A block is used inside a **section** of a note kind (§6) | Keeps notes aligned across departments |
+| A block declares the sections it fits | Stops a block landing in the wrong place |
+| Blocks are versioned. A template pins a block version, and a new version never changes past notes. | Saved notes stay readable |
+| Per-eye or per-side blocks flatten side × field into child questions | CARE allows no nested repeats (`registry.ts:123-126`) |
+| **When a block needs a plugin:** a block that needs a custom layout (bilateral grids, charts, diagrams) is a **registered question group** in a CARE plugin, over the same dictionary fields | CARE renders plain groups automatically; layouts beyond that need code |
+
+**How it lives in CARE:**
+- **At design time,** a block is expanded into its template by the compiler (§5).
+- **At runtime,** each block is also published as a **small standalone questionnaire,** so it can be pulled into
+  any open note (§5.4).
+
+## 4. Layer 3: templates at five levels
+
+A template is one note kind's sections, filled with blocks. Each level adds to the one above it.
+
+| Level | CARE home | May | May not |
+| --- | --- | --- | --- |
+| **Hospital (core)** | The facility's root organisation | Fix the sections of each note kind; set required blocks (identity, allergies, signature) | — |
+| **Department** | `facility_organization` of type `dept` | Add department blocks to sections (for example, ophthalmology adds VA, IOP and slit lamp to the OPD consultation) | Remove or reorder sections; remove required blocks |
+| **Unit** | A nested organisation (`team`) | Add or reorder optional blocks within a section; set defaults | Remove department-required blocks |
+| **Clinic / OPD** | A nested organisation (`team`) | The same as a unit, for a particular clinic | The same |
+| **Doctor** | The user | Personal default answers (CARE saved answer templates scoped to `users`); a list of favourite blocks | Change the structure |
+
+Departments, units and teams in CARE already nest: `facility_organization` has a `parent` and an `org_type` of
+`dept`, `team`, `role`, `root` or `other`. Questionnaires carry one `facility_organization`. Saved answer templates
+carry `users` and `facility_organizations` (`questionnaire_response_template/spec.py:58-68`). They can also include
+medication orders, service requests and activity definitions, which covers order sets. **Still to check in a
+running CARE:** whether a user automatically sees questionnaires and templates from higher organisations.
+
+## 5. How it runs: the composer and CARE
+
+### 5.1 Source of truth
+
+A repo holds, as plain files:
+- `dictionary/`: one file per field, or per domain;
+- `blocks/`: one file per block;
+- `templates/<level>/`: one file per note kind per level.
+
+Each level's file lists only its **additions** to the level above. The repo is the master: editing a compiled
+questionnaire in CARE's studio makes it drift, so changes go through the repo.
+
+### 5.2 Compile
+
+A small compiler takes the repo and, for each organisation in the tree and each note kind:
+1. **Resolves inheritance:** core, plus department, plus unit, plus OPD.
+2. **Expands blocks into fields,** copying each field's code, type, unit and value set from the dictionary.
+3. **Checks the result:**
+   - every field binds to the dictionary;
+   - required blocks are present;
+   - sections are in skeleton order;
+   - the export is a valid ABDM/FHIR document (§7).
+4. **Writes one CARE questionnaire,** with a slug of the form `<org>.<setting>.<kind>` and owned by that organisation.
+
+This is the same pattern as the vcms-app XLSForm compiler (`vcms-app/packages/forms`).
+
+### 5.3 Import
+
+Publish the results through CARE's API, at three levels:
+- **dictionary:** ObservationDefinitions and value sets;
+- **questionnaires:** one per organisation per note kind, plus one per block;
+- **saved answer templates:** one per level.
+
+Each import is versioned and repeatable.
+
+### 5.4 Runtime pull-in
+
+**This already works in CARE.** A fill session can hold several questionnaires added during the session and submits
+them as one batch (`care_fe/src/components/QuestionnaireV2/README.md`, `fill/`). Any block questionnaire can be
+added to the note being written. A doctor's favourite blocks are shortcuts to these.
+
+### 5.5 Later: "include block" in CARE itself
+
+Propose to the maintainers a question type that **references a block questionnaire by slug and version**, resolved
+when the form is rendered and submitted. Bring the compiler as working evidence. That would let admins compose in
+the studio and retire the compiler.
+
+## 6. Note kinds and section skeletons
 
 Every template belongs to exactly one kind. The LOINC document codes are candidates and must be verified.
 
@@ -62,112 +200,93 @@ Every template belongs to exactly one kind. The LOINC document codes are candida
 | Post-operative note | IPD | HealthDocumentRecord | Progress note, or a post-op code if one exists |
 | Discharge summary | IPD | DischargeSummaryRecord | 18842-5 Discharge summary |
 
-CARE's `care-abdm` plugin already builds OPConsultRecord and DischargeSummaryRecord documents
-(`ohcnetwork/care-abdm`, `backend/src/abdm/fhir/`). Reuse its mapping, rather than inventing a new one.
-
-### Naming: slugs
-
-Use `<department>.<setting>.<kind>[.<role>]`. For example:
-- `gen.opd.consultation`;
-- `ophth.ipd.operative`;
-- `anaes.ipd.pre-op.anaesthetist`;
-- `nursing.ipd.handover`.
-
-Titles shown to users can be friendlier, but the slug fixes the kind.
-
-## 4. Fields and terminology
-
-| Field type | Question code | Answer | Becomes |
-| --- | --- | --- | --- |
-| Measured or scored (vitals, IOP, visual acuity, labs, pain, GCS, ASA, APGAR) | LOINC | A number with a UCUM unit, or a LOINC answer list | An Observation that can be trended |
-| Clinical finding (examination, operative findings, complications, anaesthesia events) | LOINC where one exists | A SNOMED CT value set, curated per department | An Observation, or a coded answer |
-| Diagnosis, procedure, drug, allergy | CARE's structured question types | SNOMED CT (already used by CARE) | Condition, Procedure, MedicationRequest, AllergyIntolerance |
-| Body site and laterality | `collect_body_site` | SNOMED CT (for example, right or left eye) | Part of the record |
-| Narrative (history, impression, plan) | None on the text; the **section** carries a LOINC section code | Free text | Text in the document |
-
-Rules:
-- **Coded fields use value sets, not `answer_option`.** Answer options hold plain values with no coding
-  (`spec.py:116-118`).
-- **Every template ships with a binding table:** field, LOINC code, value set, unit, and whether it becomes an
-  Observation.
-- **Gap to raise upstream:** question codes accept LOINC only (`care/emr/resources/observation/valueset.py:10-11`).
-  A measured field with no LOINC code can't become an Observation. Ask whether SNOMED observable entities or local
-  codes can be allowed.
-- **Open:**
-  - the SNOMED CT licence (India is a SNOMED member through NRCeS; confirm the institution's affiliate status);
-  - which terminology server a local CARE uses: its own Snowstorm, or OHC's terminology server, which is marked as
-    testing. The default `SNOWSTORM_DEPLOYMENT_URL` (`config/settings/base.py:764`) points at a server elsewhere.
-
-## 5. Section skeletons
-
-- Each note kind has **one fixed skeleton**: sections in a fixed order, each with a LOINC section code.
-- The skeleton comes from the matching ABDM profile, or failing that, the matching C-CDA document. For example, the
-  OPD consultation follows OPConsultRecord's sections: chief complaints, allergies, medical history, examination,
-  investigation advice, medications, procedures, referral, follow-up and plan (verify the list against the
+**Skeletons:**
+- Each kind has **one fixed skeleton**: sections in a fixed order, each with a LOINC section code. It comes from the
+  matching ABDM profile, or failing that, the matching C-CDA document.
+- For example, the OPD consultation follows OPConsultRecord: chief complaints, allergies, medical history,
+  examination, investigation advice, medications, procedures, referral, follow-up and plan (verify against the
   profile).
-- **Departments add questions only inside sections.** They never add or reorder sections.
-- **Every skeleton ends with a free-text section** for what doesn't fit.
-- **Test:** each template is exported to an ABDM/FHIR document, and the document must pass profile validation.
+- **Every skeleton ends with a free-text section.**
 
-## 6. Signing, co-signing and addenda (required)
+CARE's `care-abdm` plugin already builds OPConsultRecord and DischargeSummaryRecord documents
+(`ohcnetwork/care-abdm`, `backend/src/abdm/fhir/`). Reuse its mapping.
 
-CARE has none of this today: no sign, co-sign, attestation or addendum in `care/emr/resources`. Propose it to the
-maintainers early, as backend work, shaped on FHIR.
+## 7. Exchange: ABDM/FHIR documents
+
+- **Every compiled template must export as a valid FHIR document** (`Composition` plus Bundle) under its ABDM
+  profile, and pass profile validation. The compiler checks this (§5.2).
+- Note kinds with no ABDM profile of their own are exchanged as a HealthDocumentRecord, carrying their LOINC document
+  code.
+
+## 8. Slugs
+
+| What | Format | Examples |
+| --- | --- | --- |
+| Templates | `<org>.<setting>.<kind>[.<role>]` | `gen.opd.consultation`, `ophth.ipd.operative`, `anaes.ipd.pre-op.anaesthetist` |
+| Blocks | `block.<domain>.<name>` | `block.eye.va-distance`, `block.vitals.bp` |
+| Dictionary fields | `<domain>.<concept>[.<part>]` | `vitals.bp.systolic`, `eye.iop` |
+
+## 9. Signing, co-signing and addenda (required)
+
+CARE has none of this today: no sign, co-sign, attestation or addendum in `care/emr/resources`. It is backend work,
+shaped on FHIR, to propose to the maintainers early.
 
 | Requirement | FHIR shape |
 | --- | --- |
 | A note is **draft** until its author signs it | `Composition.status`: `preliminary` until signed, then `final` |
 | A signed note can't be edited | Server-enforced |
-| A correction is an **addendum**, linked to the original | A new document related to the original (`relatesTo`), and the original marked `amended` |
-| **Co-signature** is required where the author's role needs it (for example, a resident's IPD, operative and discharge notes need a consultant) | `Composition.attester` with mode `legal` or `professional`; who must co-sign is set per note kind and role |
+| A correction is an **addendum**, linked to the original | A new document related to the original (`relatesTo`); the original becomes `amended` |
+| **Co-signature** where the author's role needs it (for example, a resident's IPD, operative and discharge notes) | `Composition.attester`, mode `legal` or `professional`; rules set per note kind and role |
 | A note entered in error is withdrawn with a reason, never deleted | `entered-in-error`, with the reason recorded |
 | Every signature is audited | `Provenance` |
 
-**Until this lands:** OPD notes can go live; IPD, operative and discharge notes wait.
+**Until this lands,** OPD notes can go live; IPD, operative and discharge notes wait.
 
-## 7. Fast entry
+## 10. Speech to note
 
-1. **Template tiers,** as in CPRS:
-   - **core:** every department;
-   - **department:** a CARE facility organisation;
-   - **facility;**
-   - **personal:** a doctor's own.
-   
-   The first three are versioned JSON, imported into CARE. Personal templates live only in CARE. CARE's saved
-   answer templates already support user and department scope, and can carry medication orders, service requests
-   and activity definitions (`questionnaire_response_template/spec.py:50-68`), which covers order sets.
-2. **Per-question boilerplate** through `Question.templates` (`spec.py:133-137`).
-3. **Speech to note.** Data first, so the scribe fills **structured fields**, not free text.
-   - **Eka:** `ohcnetwork/care_eka_scribe_fe` already exists. It builds its AI template from the open form's fields.
-   - **Gemma on GCP:** no plugin exists. Adapt the scribe pattern (`care_filly_fe` / `care_eka_scribe_fe`) to call
-     your own backend.
-   - **Conditions for both:**
-     - patient consent under the DPDP Act;
-     - a data-processing agreement with each provider;
-     - an Indian cloud region for audio and transcripts;
-     - log the model version that produced each note.
-     
-     Gemma's open weights also allow moving it on-site later.
-   - **Stable, well-named sections (§5) make extraction more accurate.** That's another reason for fixed skeletons.
-4. **Patient data inside notes** (CPRS "objects" such as active medications or the latest vitals): CARE's report
-   templates have data points (`care/emr/reports/context_builder/data_points`). Ask the maintainers about using them
-   inside notes.
+Notes are data first, so the scribe fills **dictionary fields**, not free text. The dictionary's labels and codes
+give the model a precise target.
 
-## 8. Research export (later)
+| Option | Status |
+| --- | --- |
+| **Eka** | `ohcnetwork/care_eka_scribe_fe` already exists and builds its AI template from the open form's fields |
+| **Gemma on GCP** | No plugin yet. Adapt the scribe pattern (`care_filly_fe`, `care_eka_scribe_fe`) to call your own backend. |
 
-- Export a template as a CDISC ODM `FormDef`: groups become `ItemGroupDef`s, questions become `ItemDef`s, and LOINC
-  and SNOMED codes go in as `Alias`.
-- Export responses as ODM clinical data.
-- **REDCap** can create a project from ODM XML and export as ODM. Test the round trip, because REDCap's own field
-  types and logic map only partly. Put the codes in the field annotations so they survive.
-- REDCap can't pull live from CARE: its EHR connection needs a FHIR R4 server with SMART login, and CARE has only
-  a terminology client (`care/emr/fhir/`).
-- Use **CDASH** field names on templates meant to feed research.
+**Conditions for both:**
+- patient consent under the DPDP Act;
+- a data-processing agreement with each provider;
+- an Indian cloud region for audio and transcripts;
+- the model version recorded on every note.
 
-## 9. Questions for the CARE maintainers
+Gemma's open weights also allow moving it on-site later.
 
-1. Signing, co-signing and addenda (§6): would they take it in core, and in what shape?
-2. A LOINC document code on questionnaires, so each note kind is coded.
-3. Allowing SNOMED or local codes as question codes.
-4. Patient-data placeholders inside notes.
-5. Whether a shared "clinical notes pack" (skeletons, value sets and templates) is wanted upstream.
+**Patient data inside notes** (CPRS "objects" such as active medications or the latest vitals): CARE's report
+templates have data points (`care/emr/reports/context_builder/data_points`). Ask the maintainers about using them
+inside notes.
+
+## 11. Research export (later)
+
+**Export:**
+- A template exports as a CDISC ODM `FormDef`: blocks become `ItemGroupDef`s, and dictionary fields become
+  `ItemDef`s, with LOINC and SNOMED codes as `Alias`. The dictionary makes this mapping mechanical.
+- Responses export as ODM clinical data.
+
+**REDCap:**
+- REDCap can create a project from ODM XML and export as ODM. Test the round trip, and put the codes in the field
+  annotations so they survive.
+- REDCap can't pull live from CARE: its EHR connection needs a FHIR R4 server with SMART login, and CARE has only a
+  terminology client (`care/emr/fhir/`).
+
+**CDASH:** use CDASH names for dictionary fields that feed research.
+
+## 12. Questions for the CARE maintainers
+
+1. **Signing, co-signing and addenda** (§9): would they take it in core, and in what shape?
+2. **An "include block" question type** (§5.5).
+3. **Linking a question to an ObservationDefinition,** so the dictionary binding is explicit.
+4. **Template inheritance down the organisation tree:** do lower organisations see higher ones' questionnaires and
+   saved templates?
+5. **A LOINC document code on questionnaires,** so each note kind is coded.
+6. **Allowing SNOMED or local codes as question codes.**
+7. **Patient-data placeholders inside notes.**
+8. **Whether a shared dictionary and block library is wanted upstream** as a starter pack for all CARE sites.
