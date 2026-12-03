@@ -267,10 +267,27 @@ Code fails upstream review if it has any of these:
   - vcms-app keeps its vendored copy;
   - this plan lives in the `ohc_plans` repo, at `~/workspace/ohc/ohc_plans/plans/`.
 
-## 12. Open requirements (to work out)
+## 12. Feature wish list (to work out)
 
-These are requirements, not designs. Each needs discussion before it is built. The note template standard covers the
-surrounding model ([note-template-standard.md](./note-template-standard.md)).
+This is the owner's list of wanted features. It is not a design: each item needs discussion before it is built. It
+has two perspectives:
+- **Data organisation and standards:** every field coded, and every bundle conformant.
+- **Clinicians:** fast, easy data entry, with validated tools at hand.
+
+The note template standard covers the surrounding model ([note-template-standard.md](./note-template-standard.md)).
+
+| # | Feature | Perspective | Where it stands |
+| --- | --- | --- | --- |
+| R1 | Condition templates (one click: note, blocks, defaults, investigations, medications, advice) | Clinician | Below |
+| R2 | Copy forward (repeat the last prescription; carry the last note forward with confirmation) | Clinician | Below |
+| R3 | **Coding assisted by an agent:** codes proposed for every field and answer, then approved by a person | Standards | Below |
+| R4 | **Every bundle conforms:** templates and exported documents pass terminology and profile checks | Standards | Below |
+| R5 | **A library of standardised instruments** (scores and scales) | Clinician and standards | Below |
+| R6 | **Standard checklists** (WHO surgical safety, infection control, and others) | Clinician and standards | Below |
+| R7 | Signing, co-signing and addenda | Both | Required; standard §9 |
+| R8 | Speech to note (Gemma on GCP, Eka) | Clinician | Decided; standard §10 |
+| R9 | Fast-entry question types: partial dates, VAS, dot-phrase macros, one-tap choices, paired and matrix layouts | Clinician | Standard §13; plan phases 5b and 5c |
+| R10 | Templates at five levels, with blocks pulled in at runtime | Both | Standard §§3–5 |
 
 ### R1. Condition templates
 
@@ -329,3 +346,93 @@ surrounding model ([note-template-standard.md](./note-template-standard.md)).
    signed while any copied field is unconfirmed. This prevents stale findings passing as today's.
 4. **Audit:** record which fields were copied, and from which note.
 5. **Delivery:** an upstream proposal to the maintainers; it touches the form-filling screens.
+
+### R3. Coding assisted by an agent
+
+**Need:** every dictionary field and every coded answer gets its codes:
+- a LOINC code for what is asked or measured;
+- SNOMED CT concepts for coded answers, findings and body sites;
+- UCUM for units.
+
+Coding happens **after** a block or questionnaire has been defined by clinicians. An agent does the first pass, so
+clinicians design in plain clinical language and aren't slowed down by terminology.
+
+**To work out:**
+1. **Pipeline.** A clinician writes the field (label, type, options). The agent searches the terminology server and
+   proposes codes, each with a confidence and its reasoning. A **terminology curator approves or corrects** each
+   one. Only approved codes enter the dictionary.
+2. **Search.** OHC's open-healthcare-terminology-server already combines lexical and **embedding search** over
+   SNOMED CT, LOINC and ICD (`ohcnetwork/open-healthcare-terminology-server`), which suits an agent. Snowstorm is
+   the alternative. **Still open:** which terminology server to use, and the SNOMED licence (standard §2).
+3. **Provenance.** Each code records who proposed it (which model and version), who approved it, when, and the
+   terminology release. A code is never applied without that record.
+4. **No code found.** The field is flagged, never silently coded, and the gap goes to a list for local codes or
+   LOINC and SNOMED submission requests.
+5. **Re-coding.** When a terminology release retires a concept, the agent proposes a replacement, and a person
+   approves it.
+6. **Where it runs:** in the template repo, as part of the composer (standard §5), not in CARE.
+
+### R4. Every bundle conforms
+
+**Need:** whatever is generated (dictionary entries, blocks, compiled questionnaires, saved answer templates and
+exported clinical documents) follows the standards, and is checked automatically.
+
+**Checks to work out:**
+1. **Terminology:**
+   - every coded field has an approved code;
+   - every code exists and is active in the pinned terminology release;
+   - every unit is valid UCUM;
+   - every value set resolves.
+2. **Structure:**
+   - sections are in skeleton order;
+   - required blocks are present;
+   - block versions are pinned;
+   - there are no duplicate concepts.
+3. **Exchange:** each note kind exports as a FHIR document that passes the **ABDM profile validator**, and later as
+   valid CDISC ODM (standard §11).
+4. **Gate.** The composer refuses to publish anything that fails, and reports why.
+
+### R5. A library of standardised instruments
+
+**Need:** validated scores and scales, ready to pull into any note. Each is a **block** (standard §3), with scoring
+done by the form and the result saved as a coded Observation. Examples:
+
+| Area | Instruments |
+| --- | --- |
+| General and critical care | GCS, APGAR, NEWS2, qSOFA, Braden (pressure sores), Morse (falls), pain NRS/VAS |
+| Orthopaedics | **Oswestry Disability Index**, DASH (assuming "Dues score" meant DASH), WOMAC, Harris Hip Score |
+| Thrombosis | Caprini and Wells DVT scores (assuming "DTT" meant DVT risk) |
+| Anaesthesia and surgery | ASA grade, Mallampati, Aldrete (recovery) |
+| Mental health and screening | PHQ-9, GAD-7, MMSE or MoCA |
+| Ophthalmology | Visual acuity, DR and maculopathy grading, AMD staging |
+
+**To work out:**
+1. **Licensing, per instrument.** Some are free, such as GCS, APGAR, PHQ-9 and the WHO tools. **Some are copyrighted
+   and need a licence for use in software**, such as the Oswestry Disability Index (distributed through a licensing
+   body), DASH, WOMAC, and MMSE. Record each instrument's licence status before building it.
+2. **Coding.** Many instruments have **LOINC panels**: one code for the instrument, one per item, and one for the
+   total score. Use them where they exist, and code the result as an Observation.
+3. **Scoring.** CARE questions support a `formula` (`spec.py:184`). Check whether it can compute totals and bands,
+   or whether scoring needs a plugin.
+4. **Validation.** Item wording and scoring must match the published instrument exactly, with the source and
+   version recorded. Each instrument is tested against its published worked examples.
+5. **Interpretation.** Bands (for example, mild, moderate or severe) come from the instrument, with the source
+   cited. They are not invented locally.
+
+### R6. Standard checklists
+
+**Need:** checklists ready to use in the right note:
+- the **WHO Surgical Safety Checklist** (sign in, time out, sign out);
+- **infection prevention and control** checklists (hand hygiene, central line and catheter bundles, surgical site
+  infection);
+- pre-operative and discharge checklists.
+
+**To work out:**
+1. **Shape.** Each checklist is a block of yes/no or done/not-done items, with who did it and when (CARE questions
+   can collect the performer and time: `collect_performer` and `collect_time`, `spec.py:157-163`).
+2. **Required steps.** A checklist can be marked required for a note kind (for example, the WHO checklist for every
+   operative note), and the note can't be signed until it is complete (R7).
+3. **Adapting the WHO checklist.** WHO encourages local adaptation. Keep its three phases, and record the
+   adaptation.
+4. **Coding.** Code the items where LOINC or SNOMED has them, and use local codes otherwise (R3).
+5. **Reporting.** Completion rates by unit, as a later analytics item.
