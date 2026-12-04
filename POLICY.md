@@ -38,8 +38,9 @@ The policies in force for the AIIMS CARE work, each with where it is enforced. A
 
 - **Who does what:**
   - Form Editors draft and propose changes.
-  - Only Form Publisher, Admin and Facility Admin can publish, or change who sees an active form.
-  - This is the default and still needs the owner's confirmation.
+  - Form Publisher, Admin and Facility Admin can publish, or change who sees an active form.
+  - Faculty can also publish, but only at their own level: forms of their own department (facility-organisation
+    forms), not facility-wide ones (owner's decision, 4 Dec 2026; not built yet).
 - **Which forms it covers:** facility and facility-organisation forms. Personal forms are outside governance.
 - **What it does not cover:** superusers, management commands, the Django shell and raw SQL.
 
@@ -53,7 +54,27 @@ The policies in force for the AIIMS CARE work, each with where it is enforced. A
   someone else.
 - **Policy per record kind**, in `VG_SIGN_POLICY`:
   - the discharge summary needs a co-signature;
+  - the death summary needs a consultant's co-signature (owner's decision, 4 Dec 2026; not in
+    `VG_SIGN_POLICY` yet);
   - MLC registration needs no co-signature.
+  - No other note type is signable for now.
+- **Consult targets are clinical departments only.** Hospital administration, NCA and dietetics are deactivated,
+  as are test fixtures (owner's decision, 4 Dec 2026).
+- **Consults stay within a campus.** AIIMS has five campuses: Main, Safdarjung, Jhajjar, Ghaziabad and
+  Ballabgarh. Each is planned as its own CARE facility with its own departments, so a campus's departments take
+  consults only from that campus. Until the other campuses exist, the 9 `JHAJJAR …` departments are inactive in
+  the Main facility (owner's decision, 4 Dec 2026).
+- **Residents and faculty move freely between campuses.** So a user may belong to several campus facilities.
+  `vg_care_sso` already gives a user a membership in every facility organisation, on any campus, whose
+  `hmis_dept_id` matches one of their Keycloak department groups. Keycloak lists every campus department a user
+  works in, and that list changes over time (owner, 4 Dec 2026). The sync runs at each sign-in: it adds new
+  departments and removes the memberships it made for departments the user has left, so a change takes effect
+  at the next sign-in.
+- **Known gap, left as is (owner, 4 Dec 2026):** the sync also gives memberships in inactive departments. A
+  Jhajjar-only user therefore gets Main-facility access through the inactive `JHAJJAR …` departments there.
+  The fix is to filter on `active=True` in `vg_care_sso/utils/provision.py` `sync_departments`.
+- **Production Keycloak:** AIIMS IT applies the `care-stepup` flow to the real realm, from our runbook and seed
+  script. We don't change `vg_sso` (owner's decision, 4 Dec 2026).
 - **A signed record is locked.** Changes after signing are made as addenda.
 - **A record marked entered-in-error can't be signed.**
 - **Open gaps, to close before clinical use:**
