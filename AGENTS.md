@@ -26,7 +26,8 @@ and `~/workspace/ohc/ohc_plans/plans/care-contribution-plan.md` for what is bein
    them to the owner instead.
 7. **Use synthetic data only.** Never use real patient data.
 8. **Never read `.env` files.** A permission rule blocks them; don't work around it. Secrets go in git-ignored
-   `ohc_plans/dev/*.local.env` files that the owner fills in. Never print passwords or tokens.
+   `ohc_plans/dev/*.local.env` files that the owner fills in; key files (such as the Vertex service-account JSON)
+   go in the git-ignored `ohc_plans/dev/secrets/`, which the backend mounts read-only at `/secrets`. Never print passwords or tokens.
 9. **Everything we add is `vg`-prefixed:** plug and plugin names, link_ids for registered groups, i18n keys,
    permission slugs.
 10. **Keep forms short.** Clinicians won't fill long forms: about 10-15 questions plus a free-text `other_details`.
@@ -45,8 +46,8 @@ and `~/workspace/ohc/ohc_plans/plans/care-contribution-plan.md` for what is bein
   and labels (`type:`, `area:`, `priority:`). Issues are public: no patient data, no secrets.
 - **Never close, assign, re-prioritise or merge without the owner,** and never change GitHub settings without
   their go-ahead.
-- `plans/next-session-prompt.md` holds the backlog until it is migrated to issues; after that it becomes a short
-  handover that points at issues.
+- `plans/next-session-prompt.md` is a short handover that points at the issues; the backlog itself is only in
+  issues.
 
 ## Signing in to local CARE (browser)
 

@@ -4,17 +4,25 @@
 - **Done:** the 15 repos moved to `AIIMS-RPC-AI` and local remotes updated; issues only in `ohc_plans` (off in the
   plug repos); wiki off; private vulnerability reporting on; labels created (`scripts/gh_labels.sh`); the
   [AIIMS CARE board](https://github.com/orgs/AIIMS-RPC-AI/projects/1) with Status, Priority, Size, Target and
-  Iteration (two weeks from 7 Dec 2026), linked to all 15 repos.
+  Iteration (two weeks from 7 Dec 2026), linked to all 16 repos.
 - **Written, not yet committed:** `LICENSE` (MIT) in 12 repos; `CONTRIBUTING.md`, `SECURITY.md`,
   `CODE_OF_CONDUCT.md`, `docs/setup.md`, `scripts/bootstrap_workspace.sh` (tested fresh and as a rerun), the issue
   forms and PR template in `.github/`, and the README and AGENTS.md links.
 - **Board workflows set in the web page (the API can't):** auto-add open issues and pull requests from
   `ohc_plans`; item added → Inbox; pull request linked → In review; item closed or pull request merged → Done;
   status Done → close the issue. Issue forms also add their issue to the board (`projects:` key).
-- **Still to do in the web page:** the saved views in §3.3 (My work, Needs owner decision, By area, Roadmap).
-- **Not started:** backlog migration (phase 4), rulesets and CI (phase 5), the team (phase 6).
+- **Saved views (4 Dec 2026):** Board by Status, My work, Needs owner decision, By area (sliced by label) and
+  Roadmap. Roadmap needs a date or iteration field on items; `Target` is text, so it shows nothing yet.
+- **Backlog migrated (4 Dec 2026):** issues #2–#20 in `ohc_plans`, each linking its source.
+- **Phase 5 (4 Dec 2026):** secret scanning and push protection on all 16 repos (no open alerts). CI pilot
+  pull requests in `vg_care_sign_fe` (test, build) and `vg_care_sign` (`ruff format --check`); both pass, merging
+  is the owner's. `ruff check` fails today (19 findings standalone) and plugin lint has no eslint installed, so
+  both are left out. Ruleset `protect-default-branch` on all 16 repos' default branches, plus `vg/core` on the
+  `care` and `care_fe` forks: pull request with one approval, no deletion, no force push; repository admins
+  bypass. No required status checks yet.
+- **Not started:** two-factor requirement and the team (phase 6, issue #20).
 
-**Goal:** a small team works on the 15 repos with one way to plan, report bugs, track progress and see who is
+**Goal:** a small team works on the 16 repos with one way to plan, report bugs, track progress and see who is
 doing what. Policies, environment setup, contribution rules and how to file an issue live in one place, so
 everyone (people and agents) follows the same mechanism.
 
@@ -87,7 +95,7 @@ everyone (people and agents) follows the same mechanism.
 
 ### 3.3 One project board for all repos
 
-One GitHub Project, **"AIIMS CARE"**, owned by the `AIIMS-RPC-AI` organisation, links all 15 repos. (A repo's
+One GitHub Project, **"AIIMS CARE"**, owned by the `AIIMS-RPC-AI` organisation, links all 16 repos. (A repo's
 "Projects" switch only shows linked projects; the project itself belongs to the owner.)
 
 | Field | Values |
@@ -150,7 +158,7 @@ passwords, tokens or `.env` contents.
 The repos nest (plugs inside `care/`, plugins inside `care_fe/apps/`), and the nesting depends on local-only
 `.git/info/exclude` entries. `ohc_plans/scripts/bootstrap_workspace.sh` will:
 
-1. clone the 15 repos into the layout in the README, on the right branches, with `upstream` set for the forks;
+1. clone the 16 repos into the layout in the README, on the right branches, with `upstream` set for the forks;
 2. add the `info/exclude` entries in `care` and `care_fe`, and the workspace links `AGENTS.md` and `CLAUDE.md`
    to `ohc_plans/AGENTS.md`;
 3. run `npm install` in `care_fe` and each plugin (skip with `--no-install`);
@@ -177,10 +185,10 @@ Update [AGENTS.md](../AGENTS.md):
 | 1b | Commit and push the `LICENSE` files | Agent, when the owner says | Files written |
 | 2 | `CONTRIBUTING.md`, `docs/setup.md`, `SECURITY.md`, code of conduct, README links, the bootstrap script | Agent drafts, owner reviews | |
 | 3 | Labels, issue forms, the project with its fields, views and auto-add | Agent | Issues off in the plug repos: **done** |
-| 4 | **Migrate the backlog** into issues: next work and waiting-on-owner from next-session-prompt.md, every "not yet built" item in POLICY.md, deferred review findings, and the plan's open items. Each issue links its source | Agent; owner checks | |
-| 5 | Rulesets, secret scanning, CI per repo; two-factor requirement | Agent, with the owner's go-ahead (settings) | |
+| 4 | **Migrate the backlog** into issues: next work and waiting-on-owner from next-session-prompt.md, every "not yet built" item in POLICY.md, deferred review findings, and the plan's open items. Each issue links its source | Agent; owner checks | **Done:** #2–#20 |
+| 5 | Rulesets, secret scanning, CI per repo; two-factor requirement | Agent, with the owner's go-ahead (settings) | Secret scanning and rulesets done; CI pilot open |
 | 6 | Invite the team (teams per area), assign first issues, a short walkthrough | Owner | |
-| 7 | Update AGENTS.md; turn next-session-prompt.md into a pointer | Agent | |
+| 7 | Update AGENTS.md; turn next-session-prompt.md into a pointer | Agent | **Done** |
 
 ## 5. Not planned
 

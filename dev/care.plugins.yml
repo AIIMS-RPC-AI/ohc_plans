@@ -8,6 +8,8 @@ services:
       args:
         ADDITIONAL_PLUGS: ""
     environment: &plugin_environment
+      # Vertex (Gemini) for vg_care_ai: owner-provided key in the git-ignored dev/secrets/. Missing file = Vertex off.
+      GOOGLE_APPLICATION_CREDENTIALS: /secrets/vertex-sa-key.json
       ADDITIONAL_PLUGS: >-
         [{"name":"vg_care_sso","package_name":"/plugins/vg_care_sso","version":"","configs":{
           "SSO_ISSUER":"http://localhost:8080/realms/org-new-delhi",
@@ -21,6 +23,10 @@ services:
         {"name":"vg_care_sign","package_name":"/plugins/vg_care_sign","version":"","configs":{}},
         {"name":"vg_care_qgov","package_name":"/plugins/vg_care_qgov","version":"","configs":{}},
         {"name":"vg_care_task","package_name":"/plugins/vg_care_task","version":"","configs":{}}]
+    env_file: &ai_env
+      # Owner-filled, git-ignored: ANTHROPIC_API_KEY=... (vg_care_ai). Optional, so compose still starts without it.
+      - path: ../ohc_plans/dev/ai.local.env
+        required: false
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -48,6 +54,11 @@ services:
         target: /plugins/vg_care_qgov
         bind:
           create_host_path: false
+      - &secrets_mount
+        type: bind
+        source: ../ohc_plans/dev/secrets
+        target: /secrets
+        read_only: true
       - &plugin_mount_task
         type: bind
         source: ./vg_care_task
@@ -60,6 +71,7 @@ services:
       - python -m pip install -q -e /plugins/vg_care_sso -e /plugins/vg_care_ai -e /plugins/vg_care_sign -e /plugins/vg_care_qgov -e /plugins/vg_care_task && exec bash scripts/start-dev.sh
   celery:
     environment: *plugin_environment
+    env_file: *ai_env
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -68,6 +80,7 @@ services:
       - *plugin_mount_sign
       - *plugin_mount_qgov
       - *plugin_mount_task
+      - *secrets_mount
     entrypoint:
       - bash
       - -c

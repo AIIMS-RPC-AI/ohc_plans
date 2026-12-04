@@ -1,1 +1,3 @@
 *.local.env
+dev/secrets/
+*sa-key*.json
