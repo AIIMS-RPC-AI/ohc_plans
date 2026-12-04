@@ -76,7 +76,7 @@ Some validation looks beyond the note itself. For example:
 | 4 | **Signing, co-signing and addenda are required** (§9) | Decided |
 | 5 | Drugs are captured once, as medication orders in the note. The prescription is printed from them. | Recommended |
 | 6 | **Cloud speech-to-note is acceptable.** Trials use Gemma models on GCP and Eka models (§10). | Decided |
-| 7 | The dictionary, blocks and templates live as versioned files in a repo, the **source of truth**. They are compiled and imported into CARE (§5). | Recommended |
+| 7 | **Forms are built in CARE's form builder,** at the institute, department, unit and personal levels. The repo and compiler (§5) only **seed** the forms we predefine; once imported, CARE's copy is the master (owner's decision, 4 Dec 2026). | Decided |
 | 8 | **Fields: LOINC asks, SNOMED CT answers, UCUM measures** (§2) | Agreed; the SNOMED licence and terminology server are still open |
 | 9 | **Every note template must export as a valid ABDM/FHIR document** (§7) | Decided |
 | 10 | CDISC ODM export, so REDCap can import forms and data (§11) | Later |
@@ -189,8 +189,10 @@ A repo holds, as plain files:
 - `blocks/`: one file per block;
 - `templates/<level>/`: one file per note kind per level.
 
-Each level's file lists only its **additions** to the level above. The repo is the master: editing a compiled
-questionnaire in CARE's studio makes it drift, so changes go through the repo.
+Each level's file lists only its **additions** to the level above. **The repo is only a seed** (owner's decision,
+4 Dec 2026): clinicians build and change forms in CARE's form builder, and that is the master copy. The compiler
+imports our predefined forms once; after that, edits in CARE are expected, and the compiler must not overwrite them
+(re-importing a form that has changed in CARE needs a person's decision).
 
 ### 5.2 Compile
 

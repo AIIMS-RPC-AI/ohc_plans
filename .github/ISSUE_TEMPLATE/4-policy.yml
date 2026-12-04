@@ -1,0 +1,57 @@
+name: Policy decision
+description: "A question only the owner can decide"
+title: "[Decision] "
+labels: [type:policy, needs-owner-decision]
+projects: ["AIIMS-RPC-AI/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **This repository is public.** Never include patient data (names, IDs, photos, record numbers), passwords,
+        > tokens, keys or `.env` contents. Use synthetic test data only. Security problems: report privately
+        > ([SECURITY.md](https://github.com/AIIMS-RPC-AI/ohc_plans/blob/main/SECURITY.md)), not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Area"
+      description: "The repo or topic. The triager sets the matching area label."
+      options:
+        - "ohc_plans (plans, policy, docs, scripts)"
+        - "core backend (care)"
+        - "core frontend (care_fe)"
+        - "careui"
+        - "vg_care_sso / vg_care_sso_fe (SSO sign-in)"
+        - "vg_care_sign / vg_care_sign_fe (signing)"
+        - "vg_care_qgov / vg_care_qgov_fe (form governance)"
+        - "vg_care_task / vg_care_task_fe (follow-ups)"
+        - "vg_care_ai (AI form drafts)"
+        - "vg_eye_va_fe (visual acuity)"
+        - "vg_annotation_fe (image annotation)"
+        - "forms and PROMs"
+        - "consults, calls and boards"
+        - "infrastructure and deployment"
+        - "not sure"
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: "The question"
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: "Options"
+      description: "Each option with its consequences."
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: "Recommendation"
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: "Once decided, the decision is copied into POLICY.md with the date and who decided, and this issue is closed."

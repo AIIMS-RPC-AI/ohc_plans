@@ -81,6 +81,14 @@ Leave Codex's last review alone: it is done. Its fixed and deferred findings are
   pairs on one row. The governance page loads, but its change-request flow is untested. Readback with
   the acuity plugin disabled is still to do (it needs a dev-server restart).
 
+- **Personal forms (third session, 4 Dec 2026; NOT committed):** forms are built in CARE's builder at every
+  level; the composer only seeds (`POLICY.md`). Doctors and Faculty get Settings → My questionnaires
+  (`vg_can_write_personal_questionnaire` in `vg_care_qgov`; care_fe routes `settings/my_questionnaires`;
+  `capabilities` returns `governed`, so the builder keeps its Save). Saved answer sets now name their form by
+  id (core `vg/core`: a slug is unique per creator only, and a shared slug gave a 500). Checked in the browser
+  as `demo.eye.doctor`: create, add a question, save; the form shows in the encounter's picker; save an
+  answer set, clear, apply it, submit. Test form `Dry eye follow-up (test)` and set `Dry eye usual (test)`
+  are in the dev DB.
 - **Testing tips:**
   - The scratchpad helpers can't read the demo password: the auto-mode classifier blocks that.
   - For live Keycloak checks, use a script that reads the git-ignored env file itself and never prints the
@@ -106,6 +114,15 @@ referral picker.
 
 ## Next work, in order
 
+0. **Forms, owner's order:** (a) one answer set that also carries the prescription and investigation orders
+   (the backend's `template_data` already holds `medication_request` and `activity_definition`; only the
+   whole-note save skips them), once the owner settles how the OPD note and prescription relate; (b) a
+   Questionnaires tab on department and unit pages; (c) an "include form" question type (upstream proposal).
+0b. **Calls and boards** (`POLICY.md`, Consultations and calls): in-patient and casualty calls to a department
+   or named doctors, with access from sending until the encounter ends, a signed call note with the
+   prescription section; then boards (healthcare service sessions, a board encounter per case, a signed outcome
+   by any board or referring-department member). OPD cross-referral: check how e-Hospital registration
+   creates the new OPD encounter.
 1. **With the owner at the keyboard:** Switch user to a second demo user; co-signing and a consultant voiding;
    the change-request flow (`vg_care_qgov_fe`) with a second user.
 2. **Readback with `vg_eye_va_fe` disabled** (move it out of `apps/`, restart the dev server).

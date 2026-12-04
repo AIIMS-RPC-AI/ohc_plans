@@ -1,0 +1,65 @@
+name: Clinical form or PROM
+description: "A new or changed questionnaire"
+title: "[Form] "
+labels: [type:form]
+projects: ["AIIMS-RPC-AI/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **This repository is public.** Never include patient data (names, IDs, photos, record numbers), passwords,
+        > tokens, keys or `.env` contents. Use synthetic test data only. Security problems: report privately
+        > ([SECURITY.md](https://github.com/AIIMS-RPC-AI/ohc_plans/blob/main/SECURITY.md)), not here.
+  - type: input
+    id: instrument
+    attributes:
+      label: "Form or instrument"
+      description: "Name, and the department that uses it"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: "Source"
+      description: "Paper, guideline or gazette URL for the instrument and any thresholds"
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: "Licence"
+      description: "POLICY: free-to-use instruments only. State the licence and link it"
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: "Questions"
+      description: "About 10-15 questions plus a free-text other_details. List them, or attach a PDF of a blank form."
+    validations:
+      required: true
+  - type: textarea
+    id: codes
+    attributes:
+      label: "Codes"
+      description: "LOINC/SNOMED codes, each checked against its source (LOINC: the NLM Clinical Tables API)."
+    validations:
+      required: false
+  - type: dropdown
+    id: level
+    attributes:
+      label: "Level"
+      options:
+        - "Institute (facility-wide)"
+        - "Department"
+        - "Unit"
+        - "Personal"
+    validations:
+      required: true
+  - type: checkboxes
+    id: data
+    attributes:
+      label: "Data check"
+      options:
+        - label: This issue contains no real patient data and no secrets.
+          required: true

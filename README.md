@@ -3,6 +3,12 @@
 Plans and workspace notes for building a composable EMR by extending [CARE](https://github.com/ohcnetwork), the EMR
 from Open Healthcare Network. The work happens in forks, and changes go back upstream as pull requests.
 
+**Working on this project?** Start with [CONTRIBUTING.md](CONTRIBUTING.md) (how we work, how to file an issue),
+[docs/setup.md](docs/setup.md) (the environment: one bootstrap script) and [POLICY.md](POLICY.md) (the rules in
+force). All issues live in this repo; progress is on the
+[AIIMS CARE board](https://github.com/orgs/AIIMS-RPC-AI/projects/1). Security problems:
+[SECURITY.md](SECURITY.md).
+
 This repo lives at `~/workspace/ohc/ohc_plans/`. `~/workspace/ohc` is a plain folder, not a git repo. Every folder
 inside it is a standalone git repo. Paths below are relative to `~/workspace/ohc`.
 
@@ -10,12 +16,12 @@ inside it is a standalone git repo. Paths below are relative to `~/workspace/ohc
 
 | Path | What | `origin` | `upstream` | Branch |
 | --- | --- | --- | --- | --- |
-| `ohc_plans/` | This repo: plans, decisions, agent rules | `drguptavivek/ohc_plans` | none | `main` |
-| `care/` | Backend (Django) | `drguptavivek/care` | `ohcnetwork/care` | `vg/core` (our work), `develop` |
-| `care/<plug>/` | **Our backend plugs**, one git repo each | `drguptavivek/<plug>` | none | `main` |
-| `care_fe/` | Frontend (React, Vite) | `drguptavivek/care_fe` | `ohcnetwork/care_fe` | `vg/core` (our work), `develop` |
-| `care_fe/apps/<plugin>/` | **Our frontend plugins**, one git repo each | `drguptavivek/<plugin>` | none | `main` |
-| `careui/` | Shared component registry (`careui.ohc.network`) | `drguptavivek/careui` | `ohcnetwork/careui` | `main` |
+| `ohc_plans/` | This repo: plans, decisions, agent rules | `AIIMS-RPC-AI/ohc_plans` | none | `main` |
+| `care/` | Backend (Django) | `AIIMS-RPC-AI/care` | `ohcnetwork/care` | `vg/core` (our work), `develop` |
+| `care/<plug>/` | **Our backend plugs**, one git repo each | `AIIMS-RPC-AI/<plug>` | none | `main` |
+| `care_fe/` | Frontend (React, Vite) | `AIIMS-RPC-AI/care_fe` | `ohcnetwork/care_fe` | `vg/core` (our work), `develop` |
+| `care_fe/apps/<plugin>/` | **Our frontend plugins**, one git repo each | `AIIMS-RPC-AI/<plugin>` | none | `main` |
+| `careui/` | Shared component registry (`careui.ohc.network`) | `AIIMS-RPC-AI/careui` | `ohcnetwork/careui` | `main` |
 | `reference/` | A plain folder of read-only clones to learn from (see below) | `ohcnetwork/*` | none | default |
 
 **Plugins must be real folders inside `care_fe/apps/`.** The dev server finds plugins only there and does not
@@ -35,6 +41,8 @@ follow symlinks. `care_fe/.git/info/exclude` lists `/apps/`, so they never show 
 | none | `vg_eye_va_fe` | Paired OD/OS visual acuity → logMAR, with advisory WHO and LVA flags |
 
 ## Running locally
+
+Full setup, from a clean machine: [docs/setup.md](docs/setup.md). Day to day:
 
 ```bash
 cd care && docker compose -f docker-compose.yaml -f docker-compose.local.yaml -f ../ohc_plans/dev/care.plugins.yml up -d backend celery

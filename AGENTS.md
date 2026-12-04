@@ -34,6 +34,20 @@ and `~/workspace/ohc/ohc_plans/plans/care-contribution-plan.md` for what is bein
 11. **Commit and push only when the owner asks.** Before pushing, scan for secrets and large files. Every repo here
     is public, plugins included.
 
+## Work tracking
+
+- **GitHub is the only tracker.** All issues live in `AIIMS-RPC-AI/ohc_plans` (issues are off in the other repos);
+  progress is on the [AIIMS CARE board](https://github.com/orgs/AIIMS-RPC-AI/projects/1). Follow
+  [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Read the issue before working,** and reference it in commits (`Part of AIIMS-RPC-AI/ohc_plans#N`) and pull
+  requests (`Closes AIIMS-RPC-AI/ohc_plans#N`).
+- **File new work as issues** with `gh issue create -R AIIMS-RPC-AI/ohc_plans`, using the matching form's fields
+  and labels (`type:`, `area:`, `priority:`). Issues are public: no patient data, no secrets.
+- **Never close, assign, re-prioritise or merge without the owner,** and never change GitHub settings without
+  their go-ahead.
+- `plans/next-session-prompt.md` holds the backlog until it is migrated to issues; after that it becomes a short
+  handover that points at issues.
+
 ## Gotchas
 
 - **Plugin buttons must use host Tailwind tokens:** `bg-primary`, `text-primary-foreground`, `hover:bg-primary/90`,

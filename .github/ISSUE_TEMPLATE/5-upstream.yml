@@ -1,0 +1,40 @@
+name: Upstream (CARE)
+description: "A problem or proposal for ohcnetwork, drafted here first"
+title: "[Upstream] "
+labels: [type:upstream]
+projects: ["AIIMS-RPC-AI/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **This repository is public.** Never include patient data (names, IDs, photos, record numbers), passwords,
+        > tokens, keys or `.env` contents. Use synthetic test data only. Security problems: report privately
+        > ([SECURITY.md](https://github.com/AIIMS-RPC-AI/ohc_plans/blob/main/SECURITY.md)), not here.
+  - type: dropdown
+    id: repo
+    attributes:
+      label: "Upstream repo"
+      options:
+        - "ohcnetwork/care"
+        - "ohcnetwork/care_fe"
+        - "ohcnetwork/careui"
+        - "other"
+    validations:
+      required: true
+  - type: textarea
+    id: draft
+    attributes:
+      label: "Draft issue text"
+      description: "As it would be filed upstream: problem, evidence (file:line), proposal."
+    validations:
+      required: true
+  - type: textarea
+    id: our_side
+    attributes:
+      label: "Our workaround"
+      description: "What we do in our fork or plugs meanwhile."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: "Filed upstream only when the owner says so."

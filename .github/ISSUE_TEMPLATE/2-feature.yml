@@ -1,0 +1,70 @@
+name: Feature or requirement
+description: "A clinical or technical need"
+title: "[Feature] "
+labels: [type:feature]
+projects: ["AIIMS-RPC-AI/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **This repository is public.** Never include patient data (names, IDs, photos, record numbers), passwords,
+        > tokens, keys or `.env` contents. Use synthetic test data only. Security problems: report privately
+        > ([SECURITY.md](https://github.com/AIIMS-RPC-AI/ohc_plans/blob/main/SECURITY.md)), not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Area"
+      description: "The repo or topic. The triager sets the matching area label."
+      options:
+        - "ohc_plans (plans, policy, docs, scripts)"
+        - "core backend (care)"
+        - "core frontend (care_fe)"
+        - "careui"
+        - "vg_care_sso / vg_care_sso_fe (SSO sign-in)"
+        - "vg_care_sign / vg_care_sign_fe (signing)"
+        - "vg_care_qgov / vg_care_qgov_fe (form governance)"
+        - "vg_care_task / vg_care_task_fe (follow-ups)"
+        - "vg_care_ai (AI form drafts)"
+        - "vg_eye_va_fe (visual acuity)"
+        - "vg_annotation_fe (image annotation)"
+        - "forms and PROMs"
+        - "consults, calls and boards"
+        - "infrastructure and deployment"
+        - "not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: "The need"
+      description: "In the user's words: who needs what, and why. For example: \"As an on-call endocrinology resident, I need ...\""
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Done when"
+      description: "Acceptance criteria: what must be true for this to be finished."
+    validations:
+      required: true
+  - type: input
+    id: policy
+    attributes:
+      label: "Related policy or plan"
+      description: "A section of POLICY.md or a plan in plans/, if any"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Notes"
+      description: "Designs, links, alternatives considered."
+    validations:
+      required: false
+  - type: checkboxes
+    id: data
+    attributes:
+      label: "Data check"
+      options:
+        - label: This issue contains no real patient data and no secrets.
+          required: true

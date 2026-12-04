@@ -1,0 +1,76 @@
+name: Bug
+description: "Something that worked, or should work, and doesn't"
+title: "[Bug] "
+labels: [type:bug]
+projects: ["AIIMS-RPC-AI/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **This repository is public.** Never include patient data (names, IDs, photos, record numbers), passwords,
+        > tokens, keys or `.env` contents. Use synthetic test data only. Security problems: report privately
+        > ([SECURITY.md](https://github.com/AIIMS-RPC-AI/ohc_plans/blob/main/SECURITY.md)), not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Area"
+      description: "The repo or topic. The triager sets the matching area label."
+      options:
+        - "ohc_plans (plans, policy, docs, scripts)"
+        - "core backend (care)"
+        - "core frontend (care_fe)"
+        - "careui"
+        - "vg_care_sso / vg_care_sso_fe (SSO sign-in)"
+        - "vg_care_sign / vg_care_sign_fe (signing)"
+        - "vg_care_qgov / vg_care_qgov_fe (form governance)"
+        - "vg_care_task / vg_care_task_fe (follow-ups)"
+        - "vg_care_ai (AI form drafts)"
+        - "vg_eye_va_fe (visual acuity)"
+        - "vg_annotation_fe (image annotation)"
+        - "forms and PROMs"
+        - "consults, calls and boards"
+        - "infrastructure and deployment"
+        - "not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened"
+      description: "What you did and what you saw. Screenshots of synthetic data only."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What you expected"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      placeholder: "1. Sign in as care-doctor\n2. Open ...\n3. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Where"
+      description: "Branch or commit, or the environment (local dev, staging)"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Error messages or logs"
+      description: "Remove any secrets or patient data first."
+    validations:
+      required: false
+  - type: checkboxes
+    id: data
+    attributes:
+      label: "Data check"
+      options:
+        - label: This issue contains no real patient data and no secrets.
+          required: true

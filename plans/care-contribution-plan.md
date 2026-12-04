@@ -47,8 +47,9 @@ wish list. §12 indexes it.
 
 The decision:
 - Build it on **CARE**, Open Healthcare Network's EMR.
-- Work in the owner's forks (`drguptavivek/care`, `care_fe` and `careui`) and send changes upstream. The owner
-  shares the maintainers' approach and expects their support.
+- Work in the forks in the `AIIMS-RPC-AI` organisation (`care`, `care_fe` and `careui`; moved from
+  `drguptavivek` on 4 Dec 2026) and send changes upstream. The owner shares the maintainers' approach and
+  expects their support.
 
 What follows from that:
 - **No more three-renderer work in this repo.** It is tagged `pre-care` and kept as a source of specifications:
