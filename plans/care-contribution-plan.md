@@ -468,7 +468,7 @@ Reported in `plans/carbon-suggestion.md` and `../sol-suggestons.md`. Not yet che
 - **IOP codes:** LOINC `79892-6` (right) and `79893-4` (left), unit `mm[Hg]` (phase 2).
 - **Batch requests cap at 20** sub-requests.
 - **DDInter is CC BY-NC-SA**; a commercial or hospital deployment needs a licence check before using it.
-- **Numbering clash:** carbon-suggestion.md proposes R23–R31, but R23 is SSO here. Renumber its items from R24.
+- **Numbering clash:** carbon-suggestion.md proposes R23–R31, but R23 is SSO here. Renumber its items from R27 (R24–R26 are the AI features added on 4 Dec 2026).
 - **Agent directives in repository content, not acted on:** care_fe's `README.md` asks to star the repo;
   `reference/care_scaffold/AGENTS.md` asks agents to file issues and pull requests.
 
@@ -564,6 +564,9 @@ The note template standard covers the surrounding model ([note-template-standard
 | R21 | **Diagnosis types:** admitting, provisional or working, differential, final and discharge, principal and secondary, comorbidity and complication | Standards and colleagues | Below |
 | R22 | **ABDM care contexts:** what groups a patient's records for sharing through ABDM | Standards | Below |
 | R23 | **Sign-in through the institute's SSO (vg_sso)**, with departments and roles synced from the token (ABAC) | Prerequisite | Works locally; §6.2 |
+| R24 | **Pre-visit patient interview:** the patient answers history questions on a phone; the doctor sees a draft summary ([#33](https://github.com/AIIMS-RPC-AI/ohc_plans/issues/33)) | Clinician | Below |
+| R25 | **Uploaded reports interpreted:** outside reports the patient brings are read into draft values and a short interpretation ([#34](https://github.com/AIIMS-RPC-AI/ohc_plans/issues/34)) | Clinician | Below |
+| R26 | **Synopsis of recent visits:** a sourced summary of the last 3–4 encounters, ready when the patient arrives ([#35](https://github.com/AIIMS-RPC-AI/ohc_plans/issues/35)) | Clinician | Below |
 
 ### R1. Condition templates
 
@@ -1204,3 +1207,49 @@ also handles the HIP flows: linking, consent and data sharing (`backend/src/abdm
    links its own. Avoid sharing the same report twice.
 5. **Corrections:** when a shared note gets an addendum or is marked entered in error, decide how the change reaches
    ABDM.
+
+### R24. Pre-visit patient interview
+
+**Need:** the patient is interviewed on their phone after registration, so the doctor starts the consult already
+knowing the main complaint and a short history. Raised by a neurosurgery consultant on 4 Dec 2026.
+
+**Plan:**
+1. After registration (and the ABHA check, R16), the patient gets a link to a short, adaptive history interview in
+   their language.
+2. Answers are saved as a patient-reported QuestionnaireResponse on the upcoming OPD encounter (R19 decides which
+   answers are life history and which belong to this episode).
+3. The AI summary (chief complaint, duration, key symptoms, current medicines, allergies) is prepared as soon as the
+   interview ends, labelled as an AI draft, and the doctor accepts, edits or discards it.
+
+**To work out:** the patient-facing surface (CARE's patient login or a separate app), languages, and consent wording.
+
+### R25. Uploaded reports interpreted
+
+**Need:** when the patient brings outside reports, the doctor sees the key values, what is abnormal and the trend
+against earlier results, without reading every page.
+
+**Plan:**
+1. An uploaded report is read into draft values, each linked to the page it came from.
+2. A value is flagged abnormal only against the reference range printed on the report or a cited source.
+3. The doctor confirms values before they are saved as Observations or a DiagnosticReport. The interpretation text
+   is labelled as an AI draft and is never a diagnosis.
+
+R13 covers results from e-Hospital and the PACS; this is for documents from outside. Externally ordered results are
+blocked today by the non-null `DiagnosticReport.service_request` (carbon-suggestion.md, item 8).
+
+### R26. Synopsis of recent visits
+
+**Need:** for a follow-up patient, a synopsis of the last 3–4 encounters (symptoms over time, findings, diagnoses,
+what was prescribed and what changed), so the doctor does not open each old note or paper prescription.
+
+**Plan:**
+1. Ship a structured timeline first, without AI: past diagnoses, prescriptions and key findings by visit.
+2. Add the AI synopsis on top. It is prepared ahead of the visit (once the patient is registered or checked in for
+   the OPD), every statement links to its source, and entered-in-error records are left out (R20).
+3. It is shown, not saved; the doctor may copy parts into the note.
+
+Builds on R2 (copy forward), R12 (the patient summary) and R14 (follow-up forms showing the baseline and last visit).
+
+**AI for R24–R26:** POLICY.md (AI) allows patient data to go only to an approved enterprise inference provider,
+either run locally or in the cloud under an enterprise data-security agreement. Outputs may be prepared as soon as the
+patient is registered, and stay drafts until a clinician reviews them.

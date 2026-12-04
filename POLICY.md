@@ -194,7 +194,14 @@ Owner's decisions, 4 Dec 2026. Not yet built.
 ## AI (`vg_care_ai`)
 
 - **Output is a draft** that a person reviews before it becomes a form.
-- **Only form PDFs go to the provider,** never patient records.
+- **Form drafting (`vg_care_ai`) sends only form PDFs,** never patient records.
+- **Patient data may go to an AI model only through an approved enterprise inference provider** (owner, 4 Dec
+  2026; plan R24–R26):
+  - either run locally (on the institute's own hardware);
+  - or in the cloud under an enterprise agreement with data-security terms. Consumer or free AI services are never used.
+- **Patient-facing AI outputs may be prepared ahead of the visit,** as soon as the patient is registered (pre-visit
+  summary, report reading, synopsis of recent visits). They stay labelled drafts until a clinician reviews them.
+- **Development and tests still use synthetic data only.**
 - **API keys:**
   - they live only in git-ignored `dev/*.local.env` files, which the owner fills in;
   - agents never read `.env` files.
