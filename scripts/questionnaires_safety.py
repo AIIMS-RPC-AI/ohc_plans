@@ -1,7 +1,8 @@
 """Institute-wide patient-safety forms: suspected ADR (pharmacovigilance), safety incident report, and the
 national adverse-event capture forms (MvPI device AE, HvPI transfusion reaction, AEFI CRF, clinical-trial SAE).
 
-No "owner" key, so both load facility-wide like the other gen-* / inst-* specs. Imported by questionnaires.py.
+Facility-wide like the other gen-* / inst-* specs, except the clinical-trial SAE report, which the
+`trials` investigators org owns (--org trials=<uuid>). Imported by questionnaires.py.
 Kept short for busy clinicians: structured fields only where a national programme form, counting or safety needs
 them; everything else goes in one free-text "other_details". Labels are our own.
 Sources: PvPI ADR form v1.3 (ipc.gov.in; v1.4 was not reachable), MvPI MDAE form v1.2 (ipc.gov.in), NIB TRRF v2,
@@ -219,6 +220,9 @@ def inst_ct_sae_report():
     return {
         "slug": s,
         "title": "Clinical trial serious adverse event report (CDSCO)",
+        # Investigators only (review finding 7): owned by a top-level investigators org, so
+        # only its members can see or submit it. Load with --org trials=<uuid>.
+        "owner": "trials",
         "description": "INVESTIGATOR USE ONLY. Internal capture of a serious adverse event in a clinical trial or BA/BE study (NDCT Rules 2019, Third Schedule, Table 5; initial or follow-up report).",
         "subject_type": "encounter",
         "questions": [
