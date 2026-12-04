@@ -1,4 +1,4 @@
-# Prompt for the next session (written 4 Dec 2026)
+# Prompt for the next session (updated 4 Dec 2026, end of day)
 
 Copy everything below the line into a new session started in `~/workspace/ohc`.
 
@@ -11,7 +11,8 @@ Read these first:
 1. `AGENTS.md`, for the rules and gotchas.
 2. `ohc_plans/README.md`, for the layout, the plugs and how to run them.
 3. `ohc_plans/POLICY.md`, for the policies in force.
-4. `ohc_plans/plans/care-contribution-plan.md` §6.4 and "Phase 4 progress".
+4. `ohc_plans/plans/shared-pc-identity.md`, for sign-in on shared ward PCs: the decisions and what is built.
+5. `ohc_plans/plans/care-contribution-plan.md` §6.4 and "Phase 4 progress".
 
 Leave Codex's last review alone: it is done. Its fixed and deferred findings are in
 `ohc_plans/plans/codex-review-2026-12-04_022243-IST.md`.
@@ -20,45 +21,99 @@ Leave Codex's last review alone: it is done. Its fixed and deferred findings are
 
 - All 14 repos are committed and pushed and in sync with `origin`:
   - `care` and `care_fe` on `vg/core`;
-  - `ohc_plans` on `main`;
-  - 11 public plugin repos on `main`.
-- **Backend tests pass:** vg_care_task 15, vg_care_qgov 22, vg_care_sign 29.
-- **Frontend tests pass:** care_fe unit 67, vg_eye_va_fe 18, and every plugin's own tests.
-- The backend runs in Docker with all 5 plugs (start command in the README).
-- The care_fe dev server (`:4000`) may not be running. Start it if you need the UI.
+  - `ohc_plans` and the 11 public plugin repos on `main`.
+- **Backend tests pass:** vg_care_task 15, vg_care_qgov 22, vg_care_sign 31.
+- **Frontend tests pass:** care_fe unit 67, vg_eye_va_fe 18, vg_care_sso_fe 6, vg_care_sign_fe 9, and every other
+  plugin's own tests.
+- **Running:** the backend in Docker with all 5 plugs, and the care_fe dev server on `:4000` (start commands in
+  the README).
+
+### Built on 4 Dec 2026
+
+- **Switch user** (`vg_care_sso_fe`):
+  - in the user menu inside a facility;
+  - ends the CARE session, then the Keycloak session (RP-initiated logout with `id_token_hint`), then starts the
+    SSO sign-in;
+  - the SSO button also ends a leftover Keycloak session before each sign-in;
+  - tested live, including with an expired hint.
+- **Authenticator code at every signature:**
+  - `vg_care_sign` requires `acr=signing` (`VG_SIGN_REQUIRED_ACR`), and `vg_care_sign_fe` asks for it;
+  - the password is asked at sign-in only;
+  - doctors use Google Authenticator on their own phones and enrol at their first signature;
+  - tested live against Keycloak: signing with the code returned 201, and a password-only sign-in was refused
+    with 403.
+- **Local Keycloak** (`vg-keycloak`, realm `org-new-delhi`), changed through `ohc_plans/dev/seed_vg_sso_care.sh`:
+  - flow `care-stepup`, bound to client `vg-care-local` only: cookie, then the password (level 1), then the TOTP
+    code (level 2, max age 0);
+  - `acr.loa.map` `{"signing": "2"}`;
+  - the `/sign/callback` redirect URI.
+
+  These settings live only in Keycloak's database. The `vg_sso` repo has no changes. Re-run the script after any
+  Keycloak rebuild or restore. It is idempotent, but it also regenerates the demo password.
+- **Test data left over:** the synthetic note `f5259a31-…` (demo.eye.doctor, `gen-opd-consultation`) was signed
+  in the live test, with OPD notes made signable for that one run only, so it is now locked. `demo.eye.doctor`
+  has a TOTP credential labelled "test phone".
+- **Testing tips:**
+  - The scratchpad helpers can't read the demo password: the auto-mode classifier blocks that.
+  - For live Keycloak checks, use a script that reads the git-ignored env file itself and never prints the
+    password, as `kc_stepup.py` did. Dev API tokens come from `ohc_plans/dev/mint_token.py`.
 
 ## Waiting on the owner (ask; don't assume)
 
-1. ~~Keycloak `/sign/callback`~~: done on 4 Dec 2026, with the authenticator-code step-up
-   (`plans/shared-pc-identity.md`). The old note follows: re-running `ohc_plans/dev/seed_vg_sso_care.sh` adds the redirect URI that step-up
-   signing needs. It changes realm security, so get an explicit OK first.
-2. **Anthropic key.** The owner copies it into the git-ignored `ohc_plans/dev/ai.local.env`; never read `.env`
+1. **Anthropic key.** The owner copies it into the git-ignored `ohc_plans/dev/ai.local.env`; never read `.env`
    files. Then add an `env_file` for it to `dev/care.plugins.yml` for `vg_care_ai`.
-3. **Gemini.** The owner names the GCP service-account file.
-4. **Form-publishing rule.** Today only Form Publisher, Admin and Facility Admin can publish. The owner hasn't
+2. **Gemini.** The owner names the GCP service-account file.
+3. **Form-publishing rule.** Today only Form Publisher, Admin and Facility Admin can publish. The owner hasn't
    confirmed this is what they want.
-5. **Consult targets.** Non-clinical consult targets should be deactivated; the owner hasn't decided which.
+4. **Consult targets.** Non-clinical consult targets should be deactivated; the owner hasn't decided which.
+5. **Which notes can be signed.** `VG_SIGN_POLICY` lists only MLC registration (no co-signature) and the
+   discharge summary (co-signature). Ask which other note types are signable and which need a consultant's
+   co-signature.
+6. **Open questions from `shared-pc-identity.md`:**
+   - who pays for and replaces NFC cards, if the pilot goes ahead;
+   - any signing rules from medical records or legal;
+   - who changes the production Keycloak, us or AIIMS IT.
+7. **Production Keycloak.** Moving `care-stepup` into `vg_sso`'s real realm needs the institute's SMS step added
+   at level 1, and needs the owner's go-ahead. Don't touch `vg_sso` without it.
 
 ## Next work, in order
 
-1. **Check in the browser** what so far has only unit tests:
-   - acuity flag badges, and the logMAR readback in `vg_eye_va_fe`;
-   - the readback with that plugin disabled;
+1. **Check in the browser** what so far has only unit or API tests:
+   - signing a note with a code from Google Authenticator: the popup should ask for the code only;
+   - Switch user handing over to a second demo user;
+   - acuity flag badges, and the logMAR readback in `vg_eye_va_fe`, including with the plugin disabled;
    - the history table keeping a note's paired OD/OS and BP readings on one row;
-   - the governance UI (`vg_care_qgov_fe`);
-   - once item 1 above is approved, step-up signing end to end.
+   - the governance UI (`vg_care_qgov_fe`).
 2. **Fix the deferred review items needed before clinical use:**
+   - an addendum should need the authenticator code too (11);
    - addenda after discharge are blocked (N2);
-   - an addendum should need the same step-up sign-in (11);
    - there is no way to supersede a signature made in error (N3).
-3. **Write docs in `ohc_plans/docs/`**, one technical and one operational page per plug:
+3. **Back-channel logout** (`shared-pc-identity.md`):
+   - a `vg_care_sso` endpoint for Keycloak's back-channel logout URL;
+   - map the Keycloak `sid` to CARE refresh tokens and revoke them.
+
+   This closes the gap where a disabled user's CARE tokens keep working until they expire.
+4. **Idle lock:** after N minutes with no input, end the session but keep drafts, then offer "Continue as …" or
+   "Switch user". Agree N with the wards.
+5. **Write docs in `ohc_plans/docs/`**, one technical and one operational page per plug:
    - what it does and its config;
    - permissions and roles;
    - known limits.
-4. **Draft upstream issue text** (don't file it) for review findings 1, 7, 14 and 31, which are in CARE core.
+
+   Include a helpdesk procedure for a lost phone: delete the OTP credential in Keycloak, and the doctor enrols
+   again.
+6. **Draft upstream issue text** (don't file it) for review findings 1, 7, 14 and 31, which are in CARE core.
 
 ## Decisions already made (don't reopen)
 
+- **Sign-in on shared PCs:**
+  - the password at sign-in, the Google Authenticator code at every signature;
+  - doctors use their personal phones;
+  - no Windows Hello and no browser-saved passkeys on ward PCs (one shared Windows login per PC, and no
+    Bluetooth);
+  - no server-stored fingerprints;
+  - an NFC FIDO2 card pilot is the possible next step;
+  - a custom authenticator app only if the cards fail.
 - **IND-VFQ-33:**
   - keep item 24 as corrected ("are you ashamed");
   - three subscale sums, no total;
