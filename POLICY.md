@@ -12,6 +12,19 @@ The policies in force for the AIIMS CARE work, each with where it is enforced. A
 - **Use is non-commercial.** The owner confirmed this on 4 Dec 2026. That meets the licence conditions of AUDIT and
   RAND-36.
 
+## Shared computers (`vg_care_sso_fe`)
+
+- **One person per session.** Never work in someone else's open session: whatever you write is recorded as theirs.
+- **Use Switch user** in the user menu to hand over a PC. It ends both the CARE session and the SSO session, so the
+  next person signs in as themself.
+- **A plain Log out** also ends the SSO session, at the next SSO sign-in.
+- **Unsaved drafts belong to one user.** They are deleted when a different user signs in on that PC, because they
+  contain patient data.
+- **Never use Windows Hello or browser-saved passkeys on ward PCs.** With one shared Windows login, they confirm
+  the PC, not the person.
+- **Planned, not built:** authenticator codes for signing, an NFC FIDO2 card pilot, back-channel logout and an
+  idle lock. See [plans/shared-pc-identity.md](plans/shared-pc-identity.md).
+
 ## Questionnaires and PROMs
 
 - **Free-to-use instruments only.** Each one needs a cited source and licence in the plan
@@ -32,7 +45,10 @@ The policies in force for the AIIMS CARE work, each with where it is enforced. A
 
 ## Signing (`vg_care_sign`)
 
-- **Signing needs a fresh SSO sign-in.** The sign-in must come after the signing request.
+- **Password at sign-in; the authenticator-app code at every signature.** Doctors use Google Authenticator on their
+  own phones, and enrol by scanning a QR code at their first signature. A password-only sign-in can't sign. The code
+  must be entered after the signing request (owner's decision, 4 Dec 2026).
+- **A lost or changed phone:** an admin deletes the doctor's OTP credential in Keycloak and the doctor enrols again.
 - **Only the author can sign their own record** (`author_must_be_creator`, default on). A co-signer must be
   someone else.
 - **Policy per record kind**, in `VG_SIGN_POLICY`:
@@ -41,7 +57,7 @@ The policies in force for the AIIMS CARE work, each with where it is enforced. A
 - **A signed record is locked.** Changes after signing are made as addenda.
 - **A record marked entered-in-error can't be signed.**
 - **Open gaps, to close before clinical use:**
-  - an addendum doesn't yet need the step-up sign-in;
+  - an addendum doesn't yet need the authenticator code;
   - no addendum can be added after discharge;
   - there is no way to supersede a signature made in error.
 

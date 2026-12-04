@@ -54,6 +54,55 @@ if [[ "${LOCAL_SKIP_SMS_OTP:-0}" == "1" ]]; then
   echo "LOCAL: $CLIENT bypasses SMS OTP (browser flow override)"
 fi
 
+# --- step-up for e-signing (plans/shared-pc-identity.md, option A). This client gets its own
+# browser flow: the SSO cookie first (an existing sign-in is reused, unless a higher level is
+# requested), then level 1 = password, asked once per sign-in (max age 10 h); level 2 =
+# authenticator-app code (TOTP), asked fresh every time (max age 0). The sign pop-up requests
+# acr_values=signing, mapped to level 2. A user without a code yet is sent through "Configure OTP"
+# (scan a QR code with Google Authenticator) the first time. Replaces the LOCAL_SKIP_SMS_OTP
+# override above; on a real deployment the institute's SMS step would have to be added to level 1.
+FLOW=care-stepup
+if ! kc get authentication/flows -r "$REALM" --fields alias --format csv --noquotes | grep -qx "$FLOW"; then
+  kc create authentication/flows -r "$REALM" -s alias="$FLOW" -s providerId=basic-flow \
+    -s topLevel=true -s builtIn=false -s description="CARE: password at sign-in, TOTP at each e-signature" >/dev/null
+  FORMS="$FLOW-forms"
+  add_level() { # level max_age authenticator
+    local sub="$FLOW-level-$1" exec_id
+    kc create "authentication/flows/$FORMS/executions/flow" -r "$REALM" \
+      -s alias="$sub" -s type=basic-flow -s provider=registration-page-form >/dev/null
+    set_req "$FORMS" "$sub" CONDITIONAL
+    kc create "authentication/flows/$sub/executions/execution" -r "$REALM" -s provider=conditional-level-of-authentication >/dev/null
+    exec_id="$(exec_field "$sub" conditional-level-of-authentication id)"
+    set_req "$sub" conditional-level-of-authentication REQUIRED
+    kc create "authentication/executions/$exec_id/config" -r "$REALM" -s alias="$FLOW-loa-$1" \
+      -s 'config={"loa-condition-level":"'"$1"'","loa-max-age":"'"$2"'"}' >/dev/null
+    kc create "authentication/flows/$sub/executions/execution" -r "$REALM" -s provider="$3" >/dev/null
+    set_req "$sub" "$3" REQUIRED
+  }
+  # Executions are matched by display name (subflows) or providerId (authenticators).
+  exec_field() { # flow match field
+    kc get "authentication/flows/$(jq -rn --arg a "$1" '$a|@uri')/executions" -r "$REALM" \
+      | jq -r --arg m "$2" --arg f "$3" '.[] | select(.providerId==$m or .displayName==$m) | .[$f]' | head -1
+  }
+  set_req() { # flow match requirement
+    kc update "authentication/flows/$(jq -rn --arg a "$1" '$a|@uri')/executions" -r "$REALM" \
+      -b "$(kc get "authentication/flows/$(jq -rn --arg a "$1" '$a|@uri')/executions" -r "$REALM" \
+        | jq -c --arg m "$2" --arg r "$3" '[.[] | select(.providerId==$m or .displayName==$m)][0] | .requirement=$r')" >/dev/null
+  }
+  kc create "authentication/flows/$FLOW/executions/execution" -r "$REALM" -s provider=auth-cookie >/dev/null
+  set_req "$FLOW" auth-cookie ALTERNATIVE
+  kc create "authentication/flows/$FLOW/executions/flow" -r "$REALM" \
+    -s alias="$FORMS" -s type=basic-flow -s provider=registration-page-form >/dev/null
+  set_req "$FLOW" "$FORMS" ALTERNATIVE
+  add_level 1 36000 auth-username-password-form
+  add_level 2 0 auth-otp-form
+fi
+flow_id="$(kc get authentication/flows -r "$REALM" --fields id,alias --format csv --noquotes | awk -F, -v a="$FLOW" '$2==a{print $1}')"
+kc update "clients/$cid" -r "$REALM" \
+  -s 'authenticationFlowBindingOverrides={"browser":"'"$flow_id"'"}' \
+  -s 'attributes."acr.loa.map"="{\"signing\":\"2\"}"' >/dev/null
+echo "$CLIENT: step-up flow $FLOW (acr signing = level 2, TOTP)"
+
 # --- department groups (names and dept_id from the vg_sso department master)
 dept_root="$(kc get groups -r "$REALM" -q search=Departments --fields id,name --format csv --noquotes | awk -F, '$2=="Departments"{print $1}' | head -1)"
 if [[ -z "$dept_root" ]]; then

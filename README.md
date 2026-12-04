@@ -94,6 +94,7 @@ Update them with `git -C reference/<repo> pull`. Never commit to them.
 - **The note template standard:** [plans/note-template-standard.md](plans/note-template-standard.md).
 - **Latest review:** [plans/codex-review-2026-12-04_022243-IST.md](plans/codex-review-2026-12-04_022243-IST.md), with
   its prompt in [plans/codex-review-prompt.md](plans/codex-review-prompt.md).
+- **Sign-in on shared PCs (planning):** [plans/shared-pc-identity.md](plans/shared-pc-identity.md).
 - **Next session:** [plans/next-session-prompt.md](plans/next-session-prompt.md).
 
 **Agents:** `~/workspace/ohc/AGENTS.md` and `~/workspace/ohc/CLAUDE.md` are symlinks to [AGENTS.md](AGENTS.md), so a

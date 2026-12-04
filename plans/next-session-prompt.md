@@ -29,7 +29,8 @@ Leave Codex's last review alone: it is done. Its fixed and deferred findings are
 
 ## Waiting on the owner (ask; don't assume)
 
-1. **Keycloak `/sign/callback`.** Re-running `ohc_plans/dev/seed_vg_sso_care.sh` adds the redirect URI that step-up
+1. ~~Keycloak `/sign/callback`~~: done on 4 Dec 2026, with the authenticator-code step-up
+   (`plans/shared-pc-identity.md`). The old note follows: re-running `ohc_plans/dev/seed_vg_sso_care.sh` adds the redirect URI that step-up
    signing needs. It changes realm security, so get an explicit OK first.
 2. **Anthropic key.** The owner copies it into the git-ignored `ohc_plans/dev/ai.local.env`; never read `.env`
    files. Then add an `env_file` for it to `dev/care.plugins.yml` for `vg_care_ai`.
