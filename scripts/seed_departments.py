@@ -6,7 +6,7 @@ exist, so re-running is safe. Local development only: it logs in with the fixtur
 
     python3 -I ohc_plans/scripts/seed_departments.py \
         --realm ../vg_sso/backups/pre_upgrade_20260225_184853/realm-exports/aiims-new-delhi-realm.json \
-        --facility "FACILITY WITH PATIENTS"
+        --facility "AIIMS New Delhi, Main campus"
 
 Reads only the realm file's groups, never the users export.
 """
@@ -43,7 +43,7 @@ def departments(realm_path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--realm", required=True)
-    ap.add_argument("--facility", default="FACILITY WITH PATIENTS")
+    ap.add_argument("--facility", default="AIIMS New Delhi, Main campus")
     ap.add_argument("--username", default="admin")
     ap.add_argument("--password", default="admin")
     a = ap.parse_args()

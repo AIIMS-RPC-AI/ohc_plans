@@ -40,7 +40,10 @@ The policies in force for the AIIMS CARE work, each with where it is enforced. A
   - Form Editors draft and propose changes.
   - Form Publisher, Admin and Facility Admin can publish, or change who sees an active form.
   - Faculty can also publish, but only at their own level: forms of their own department (facility-organisation
-    forms), not facility-wide ones (owner's decision, 4 Dec 2026; not built yet).
+    forms), not facility-wide ones (owner's decision, 4 Dec 2026). Built: `vg_care_qgov`'s **Faculty** role is
+    every Doctor permission plus edit and publish, and `vg_care_sso` gives it to doctors whose Keycloak
+    `designation` is Professor, Additional, Associate or Assistant Professor (`SSO_DESIGNATION_ROLE_MAP`). Core
+    allows one role per user per department, so Doctor and Form Publisher can't be held side by side.
 - **Which forms it covers:** facility and facility-organisation forms. Personal forms are outside governance.
 - **What it does not cover:** superusers, management commands, the Django shell and raw SQL.
 
@@ -54,8 +57,9 @@ The policies in force for the AIIMS CARE work, each with where it is enforced. A
   someone else.
 - **Policy per record kind**, in `VG_SIGN_POLICY`:
   - the discharge summary needs a co-signature;
-  - the death summary needs a consultant's co-signature (owner's decision, 4 Dec 2026; not in
-    `VG_SIGN_POLICY` yet);
+  - the death summary needs a consultant's co-signature (owner's decision, 4 Dec 2026). It is a report like the
+    discharge summary: `vg_care_sign` registers the `death_summary` report type and `report:death_summary`
+    in `VG_SIGN_POLICY`. A facility still needs a death summary template;
   - MLC registration needs no co-signature.
   - No other note type is signable for now.
 - **Consult targets are clinical departments only.** Hospital administration, NCA and dietetics are deactivated,
@@ -72,15 +76,18 @@ The policies in force for the AIIMS CARE work, each with where it is enforced. A
   at the next sign-in.
 - **Known gap, left as is (owner, 4 Dec 2026):** the sync also gives memberships in inactive departments. A
   Jhajjar-only user therefore gets Main-facility access through the inactive `JHAJJAR …` departments there.
-  The fix is to filter on `active=True` in `vg_care_sso/utils/provision.py` `sync_departments`.
+  The fix is to filter on `active=True` in `vg_care_sso/utils/provision.py` `sync_departments`. Since the
+  Faculty role, a Jhajjar faculty member would also publish forms of those inactive departments.
 - **Production Keycloak:** AIIMS IT applies the `care-stepup` flow to the real realm, from our runbook and seed
   script. We don't change `vg_sso` (owner's decision, 4 Dec 2026).
 - **A signed record is locked.** Changes after signing are made as addenda.
 - **A record marked entered-in-error can't be signed.**
-- **Open gaps, to close before clinical use:**
-  - an addendum doesn't yet need the authenticator code;
-  - no addendum can be added after discharge;
-  - there is no way to supersede a signature made in error.
+- **Addenda are signed:** the authenticator code, with the text and the record's hash bound to that login. They
+  can be added after discharge by anyone with clinical write permission in the encounter's department.
+- **A signature made in error is voided, never deleted:** by its signer or by anyone who may co-sign in the
+  department (a consultant), with the authenticator code and a mandatory reason. It stays on record, marked void.
+  Voiding the author's signature also voids the co-signature and unlocks the record, so the author corrects it
+  and signs again (owner's decisions, 4 Dec 2026).
 
 ## Follow-up tasks (`vg_care_task`)
 

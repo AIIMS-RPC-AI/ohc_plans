@@ -53,6 +53,34 @@ Leave Codex's last review alone: it is done. Its fixed and deferred findings are
 - **Test data left over:** the synthetic note `f5259a31-…` (demo.eye.doctor, `gen-opd-consultation`) was signed
   in the live test, with OPD notes made signable for that one run only, so it is now locked. `demo.eye.doctor`
   has a TOTP credential labelled "test phone".
+### Built later on 4 Dec 2026 (second session; NOT committed, owner to say when)
+
+- **Acuity control** (`vg_eye_va_fe`): one line per row, a chart per row shared by both eyes, one box per eye
+  with logMAR beside it; CF / HM / PL / NPL / NT typed in the box. Storage unchanged. Tests 20.
+- **Faculty role** (`vg_care_qgov`, `vg_care_sso`): see `POLICY.md`. The dev config maps the four Professor
+  grades; `demo.eye.doctor` is "Assistant Professor" and `demo.cardio.doc` "Senior Resident" in local Keycloak,
+  and the CARE client now has the `detail-profile` scope. A real example token carries `designation`.
+  `sync_permissions_roles` was run: Faculty has 86 permissions (Doctor 84 + 2). Tests: sso 10, qgov 23.
+- **Signing** (`vg_care_sign`, `vg_care_sign_fe`): signed addenda, addenda after discharge, voiding a
+  signature, and the `death_summary` report type. Migration `0002` applied to the dev DB. Tests 37.
+- **Runbook:** `ohc_plans/docs/keycloak-care-client-runbook.md`, for AIIMS IT. Untested against production.
+- **Checked live in the in-app browser (owner's phone):** SSO sign-in as `demo.eye.doctor` gave the Faculty
+  role only (the old Doctor membership was soft-deleted); Faculty published an eye-department draft (200) and
+  was refused a facility-wide form (403). Re-enrolling Google Authenticator after deleting the old "test phone"
+  credential (the lost-phone procedure), signing the synthetic note `TEST-MLC-0001` (`2350ae12-…`), a signed
+  addendum, and voiding the signature (unlocked, reason kept) all worked. Found and fixed: addenda were hidden
+  once a voided signature unlocked the note.
+- **Dev facility renamed** "AIIMS New Delhi, Main campus" (was "FACILITY WITH PATIENTS"); `seed_departments.py`
+  defaults to it. Re-loading core fixtures would add a second "FACILITY WITH PATIENTS".
+- **Sign-in helper:** `serve_once.py` (scratchpad) served the env password once to the Keycloak page, so no
+  password passed through the agent. The pane blocks pop-ups from automated clicks: the owner clicks the
+  step-up buttons. The demo password in `dev/sso-test-user.local.env` is now the owner's own value for
+  `demo.eye.doctor` only.
+- **Not checked live:** Switch user, the change-request flow, co-signing by a second user.
+- **Browser checks done:** the acuity badges and logMAR readback, and the history tables keeping BCVA, IOP and BP
+  pairs on one row. The governance page loads, but its change-request flow is untested. Readback with
+  the acuity plugin disabled is still to do (it needs a dev-server restart).
+
 - **Testing tips:**
   - The scratchpad helpers can't read the demo password: the auto-mode classifier blocks that.
   - For live Keycloak checks, use a script that reads the git-ignored env file itself and never prints the
@@ -78,21 +106,10 @@ referral picker.
 
 ## Next work, in order
 
-1. **Check in the browser** what so far has only unit or API tests:
-   - signing a note with a code from Google Authenticator: the popup should ask for the code only;
-   - Switch user handing over to a second demo user;
-   - acuity flag badges, and the logMAR readback in `vg_eye_va_fe`, including with the plugin disabled;
-   - the history table keeping a note's paired OD/OS and BP readings on one row;
-   - the governance UI (`vg_care_qgov_fe`).
-2. **Build the decisions of 4 Dec 2026:**
-   - `vg_care_qgov`: let faculty publish forms of their own department only;
-   - `VG_SIGN_POLICY`: add the death summary, with a consultant's co-signature;
-   - a runbook in `ohc_plans/docs/` for AIIMS IT to add `care-stepup` (with the SMS step at level 1) to the real
-     realm.
-3. **Fix the deferred review items needed before clinical use:**
-   - an addendum should need the authenticator code too (11);
-   - addenda after discharge are blocked (N2);
-   - there is no way to supersede a signature made in error (N3).
+1. **With the owner at the keyboard:** Switch user to a second demo user; co-signing and a consultant voiding;
+   the change-request flow (`vg_care_qgov_fe`) with a second user.
+2. **Readback with `vg_eye_va_fe` disabled** (move it out of `apps/`, restart the dev server).
+3. **A death summary template** for the facility (report type `death_summary`), with the owner's content.
 4. **Back-channel logout** (`shared-pc-identity.md`):
    - a `vg_care_sso` endpoint for Keycloak's back-channel logout URL;
    - map the Keycloak `sid` to CARE refresh tokens and revoke them.

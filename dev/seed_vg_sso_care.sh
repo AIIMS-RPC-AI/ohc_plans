@@ -143,5 +143,17 @@ seed_user demo.eye.nurse   Demo EyeNurse     nurse  "$eye"
 seed_user demo.cardio.doc  Demo CardioDoctor doctor "$cardio"
 seed_user demo.eye.staff   Demo EyeStaff     staff  "$eye"
 seed_user demo.no.role     Demo NoRole       ""     "$cardio"
+# --- designation (vg_sso user attribute, sent in the detail-profile scope): a doctor who is a
+# Professor grade signs in to CARE as Faculty (SSO_DESIGNATION_ROLE_MAP in care.plugins.yml).
+dp="$(kc get client-scopes -r "$REALM" --fields id,name --format csv --noquotes | awk -F, '$2=="detail-profile"{print $1}')"
+[[ -n "$dp" ]] && kc update "clients/$cid/optional-client-scopes/$dp" -r "$REALM" -n >/dev/null
+set_designation() { # username designation
+  local uid
+  uid="$(kc get users -r "$REALM" -q username="$1" -q exact=true --fields id --format csv --noquotes | head -1)"
+  kc update "users/$uid" -r "$REALM" -s "attributes.designation=[\"$2\"]" >/dev/null
+  echo "  $1: $2"
+}
+set_designation demo.eye.doctor "Assistant Professor"
+set_designation demo.cardio.doc "Senior Resident"
 printf 'SSO_DEMO_PASSWORD=%s\n' "$PASS" > "$HERE/sso-test-user.local.env"
 echo "demo password written to $HERE/sso-test-user.local.env"
