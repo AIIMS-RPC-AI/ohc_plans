@@ -81,7 +81,7 @@ Leave Codex's last review alone: it is done. Its fixed and deferred findings are
   pairs on one row. The governance page loads, but its change-request flow is untested. Readback with
   the acuity plugin disabled is still to do (it needs a dev-server restart).
 
-- **Personal forms (third session, 4 Dec 2026; NOT committed):** forms are built in CARE's builder at every
+- **Personal forms (third session, 4 Dec 2026; pushed: care `71e7414`, care_fe `f62a668`, vg_care_qgov `41656cb`, vg_care_qgov_fe `df0922f`):** forms are built in CARE's builder at every
   level; the composer only seeds (`POLICY.md`). Doctors and Faculty get Settings → My questionnaires
   (`vg_can_write_personal_questionnaire` in `vg_care_qgov`; care_fe routes `settings/my_questionnaires`;
   `capabilities` returns `governed`, so the builder keeps its Save). Saved answer sets now name their form by
