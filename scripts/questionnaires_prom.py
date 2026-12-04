@@ -269,7 +269,7 @@ def rand36():
 # 2005;89:621-7, Table 6 and Methods (https://pmc.ncbi.nlm.nih.gov/articles/PMC1772618/). Used with the
 # authors' permission (AIIMS). Each subscale is a simple sum (1-4, general functioning 1-5); the paper says not to
 # sum raw scores across subscales, so there is no total. Item 24 is printed "do you ashamed"; shown here as
-# "are you ashamed" pending the authors' confirmation.
+# "are you ashamed" (corrected; owner's decision, 4 Dec 2026).
 _IND_VFQ_4 = [(1, "Not at all"), (2, "A little"), (3, "Quite a bit"), (4, "A lot")]
 _IND_VFQ_GF_OPTS = _IND_VFQ_4 + [(5, "Cannot do this because of my sight")]
 _IND_VFQ_GF = [
