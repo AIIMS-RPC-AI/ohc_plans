@@ -14,6 +14,7 @@ services:
           "SSO_JWKS_URL":"http://host.docker.internal:8080/realms/org-new-delhi/protocol/openid-connect/certs",
           "SSO_CLIENT_ID":"vg-care-local",
           "SSO_SCOPE":"openid profile email detail-profile",
+          "SSO_ROLE_MAP":{"head":"Facility Admin","doctor":"Doctor","nurse":"Nurse","staff":"Staff"},
           "SSO_DESIGNATION_ROLE_MAP":{"Doctor":{"Professor":"Faculty","Additional Professor":"Faculty","Associate Professor":"Faculty","Assistant Professor":"Faculty"}},
           "SSO_LABEL":"Sign in with AIIMS SSO"}},
         {"name":"vg_care_ai","package_name":"/plugins/vg_care_ai","version":"","configs":{}},

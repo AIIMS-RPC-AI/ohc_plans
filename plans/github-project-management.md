@@ -55,10 +55,12 @@ everyone (people and agents) follows the same mechanism.
    in any repo close them with `Closes AIIMS-RPC-AI/ohc_plans#N`.
 5. **Wiki: decided, off** (owner, 4 Dec 2026). Docs stay as files in `ohc_plans/docs/`, changed through pull
    requests and readable by agents.
-6. **Reviews:** the owner only at first, or named reviewers per area. GitHub never lets an author approve their
-   own pull request, and agents push as the owner, so either way the owner (admin) must be able to merge without
-   an approval (§3.5).
-7. **Two-factor authentication** required for organisation members, before the team joins (recommended).
+6. **Reviews: decided, the owner only for now** (owner, 4 Dec 2026). The owner approves team members' pull
+   requests and merges their own and agents' as admin once checks pass. Area reviewers (CODEOWNERS) may come later.
+7. **Two-factor authentication: decided, required** (owner, 4 Dec 2026). **Not yet switched on:** turning it on
+   removes members without it at once, and `ravi1997` had none on 4 Dec 2026 (members then: `drguptavivek`,
+   `ravi1997`, `thewish10gupta`). Switch it on once every member has enabled two-factor.
+8. **Copyright: decided, "Vivek Gupta and contributors"** on the MIT licences (owner, 4 Dec 2026).
 
 ## 3. The design
 

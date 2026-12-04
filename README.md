@@ -39,6 +39,7 @@ follow symlinks. `care_fe/.git/info/exclude` lists `/apps/`, so they never show 
 | `vg_care_task` | `vg_care_task_fe` | Follow-up tasks with a due date, created from a note's `vg_followup` group |
 | none | `vg_annotation_fe` | Image annotation in the file gallery |
 | none | `vg_eye_va_fe` | Paired OD/OS visual acuity → logMAR, with advisory WHO and LVA flags |
+| none | `care_vision_prescription_fe` | Spectacle and contact-lens prescription (FHIR VisionPrescription). An `ohcnetwork` plugin used as-is: a fork, so not `vg`-prefixed; `upstream` is set |
 
 ## Running locally
 

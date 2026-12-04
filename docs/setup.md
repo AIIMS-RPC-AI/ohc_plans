@@ -21,7 +21,7 @@ gh repo clone AIIMS-RPC-AI/ohc_plans
 ohc_plans/scripts/bootstrap_workspace.sh
 ```
 
-The script clones all 15 repos into this layout, on the right branches, and sets `upstream` for the forks:
+The script clones all 16 repos into this layout, on the right branches, and sets `upstream` for the forks:
 
 ```text
 ~/workspace/ohc/            a plain folder, not a git repo
@@ -30,7 +30,8 @@ The script clones all 15 repos into this layout, on the right branches, and sets
 ├── care/                   backend fork, branch vg/core
 │   └── vg_care_*/          our backend plugs, one repo each
 ├── care_fe/                frontend fork, branch vg/core
-│   └── apps/vg_*/          our frontend plugins, one repo each
+│   └── apps/vg_*/          our frontend plugins, one repo each (plus the
+│                           care_vision_prescription_fe fork)
 └── careui/                 component registry fork
 ```
 

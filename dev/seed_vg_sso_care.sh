@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Register CARE in a LOCAL vg_sso realm, with synthetic test data only:
-#   - public PKCE client vg-care-local (client roles doctor, nurse, staff)
+#   - public PKCE client vg-care-local (client roles head, doctor, nurse, staff)
 #   - department groups /Departments/Cardiology (dept_id 14) and
 #     /Departments/R. P. Centre (Eye Centre) (dept_id 5), as in the department master
-#   - synthetic demo users demo.eye.doctor, demo.eye.nurse, demo.cardio.doc,
-#     demo.eye.staff and demo.no.role (no client role: signs in to CARE with no department access)
+#   - synthetic demo users, one per role (see the seed_user lines below), plus demo.no.role
+#     (no client role: signs in to CARE with no department access)
+# The institute admin is not an SSO user: it is CARE's own fixture superuser `admin`
+# (care/fixtures/context.py), signed in with CARE's username/password form.
 # The demo password is generated and written to dev/sso-test-user.local.env
 # (git-ignored). Safe to re-run. Never point this at a production realm.
 set -euo pipefail
@@ -40,7 +42,7 @@ for uri in "$APP_URL/public/sso/callback" "$APP_URL/sign/callback"; do
          -s "redirectUris[$(printf '%s' "$existing" | tr ',' '\n' | grep -c .)]=$uri" ;;
   esac
 done
-for role in doctor nurse staff; do
+for role in head doctor nurse staff; do
   kc create "clients/$cid/roles" -r "$REALM" -s name="$role" >/dev/null 2>&1 || true
 done
 
@@ -143,6 +145,10 @@ seed_user demo.eye.nurse   Demo EyeNurse     nurse  "$eye"
 seed_user demo.cardio.doc  Demo CardioDoctor doctor "$cardio"
 seed_user demo.eye.staff   Demo EyeStaff     staff  "$eye"
 seed_user demo.no.role     Demo NoRole       ""     "$cardio"
+# head -> Facility Admin of the department only (SSO_ROLE_MAP in care.plugins.yml)
+seed_user demo.eye.head     Demo EyeHead      head   "$eye"
+seed_user demo.eye.faculty  Demo EyeFaculty   doctor "$eye"
+seed_user demo.eye.resident Demo EyeResident  doctor "$eye"
 # --- designation (vg_sso user attribute, sent in the detail-profile scope): a doctor who is a
 # Professor grade signs in to CARE as Faculty (SSO_DESIGNATION_ROLE_MAP in care.plugins.yml).
 dp="$(kc get client-scopes -r "$REALM" --fields id,name --format csv --noquotes | awk -F, '$2=="detail-profile"{print $1}')"
@@ -155,5 +161,8 @@ set_designation() { # username designation
 }
 set_designation demo.eye.doctor "Assistant Professor"
 set_designation demo.cardio.doc "Senior Resident"
+set_designation demo.eye.head     "Professor"
+set_designation demo.eye.faculty  "Professor"
+set_designation demo.eye.resident "Junior Resident"
 printf 'SSO_DEMO_PASSWORD=%s\n' "$PASS" > "$HERE/sso-test-user.local.env"
 echo "demo password written to $HERE/sso-test-user.local.env"

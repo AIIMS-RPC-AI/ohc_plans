@@ -48,6 +48,42 @@ and `~/workspace/ohc/ohc_plans/plans/care-contribution-plan.md` for what is bein
 - `plans/next-session-prompt.md` holds the backlog until it is migrated to issues; after that it becomes a short
   handover that points at issues.
 
+## Signing in to local CARE (browser)
+
+Demo users are synthetic and seeded by `dev/seed_vg_sso_care.sh` into the local Keycloak. They share one generated
+password, kept in the git-ignored `dev/sso-test-user.local.env` (`SSO_DEMO_PASSWORD`). Rerunning the seed changes it.
+
+| User | CARE role | Where |
+| --- | --- | --- |
+| `admin` | Superuser (CARE's own fixture user, `care/fixtures/context.py`) | Whole instance; CARE's username/password form, not SSO |
+| `demo.eye.head` | Facility Admin of the department (client role `head`) | Eye Centre |
+| `demo.eye.faculty`, `demo.eye.doctor` | Faculty (doctor + Professor-grade designation) | Eye Centre |
+| `demo.eye.resident`, `demo.cardio.doc` | Doctor (Junior / Senior Resident) | Eye Centre / Cardiology |
+| `demo.eye.nurse` | Nurse | Eye Centre |
+| `demo.eye.staff`, `demo.no.role` | Staff / no department access | Eye Centre / Cardiology |
+
+To sign in as an SSO user without the password passing through the agent:
+
+1. In the background, from `~/workspace/ohc`, serve the password once to the Keycloak page. It prints nothing and
+   exits after one fetch, or after 10 minutes at most:
+   `python3 -I ohc_plans/dev/serve_once.py ohc_plans/dev/sso-test-user.local.env SSO_DEMO_PASSWORD http://localhost:8080 8765`
+2. Open `http://localhost:4000` and click **Sign in with AIIMS SSO**.
+3. On the Keycloak page (`localhost:8080`), run JavaScript that fills the form and submits:
+   ```js
+   const pw = await (await fetch("http://127.0.0.1:8765/")).text();
+   const set = (el, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, v);
+     el.dispatchEvent(new Event("input", { bubbles: true })); };
+   set(document.querySelector("#username"), "demo.eye.doctor");
+   set(document.querySelector("#password"), pw);
+   document.querySelector("#kc-login").click();
+   "submitted";
+   ```
+   Return only `"submitted"`: never return, log or print `pw`.
+4. Signing asks for an authenticator code (step-up): the owner does that pop-up, not the agent.
+
+Reloading signs you out if the backend is down or restarting (its container restarts after a `care.plugins.yml`
+change). Wait for `http://127.0.0.1:9000/ping/` to answer, then sign in again.
+
 ## Gotchas
 
 - **Plugin buttons must use host Tailwind tokens:** `bg-primary`, `text-primary-foreground`, `hover:bg-primary/90`,

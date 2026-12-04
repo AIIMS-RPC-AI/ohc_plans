@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set up (or repair) the AIIMS CARE workspace: clone the 15 repos into the nested layout, set remotes,
+# Set up (or repair) the AIIMS CARE workspace: clone the 16 repos into the nested layout, set remotes,
 # hide the nested repos from the forks' git status, link AGENTS.md, and install npm packages.
 #
 #   ohc_plans/scripts/bootstrap_workspace.sh [--no-install]
@@ -59,6 +59,9 @@ exclude care_fe "/apps/"
 for p in "${PLUGINS[@]}"; do
   clone "$p" "care_fe/apps/$p" main
 done
+# Upstream CARE plugin we use as-is (a fork, not vg-prefixed): spectacle and contact-lens Rx.
+clone care_vision_prescription_fe care_fe/apps/care_vision_prescription_fe main \
+  https://github.com/ohcnetwork/care_vision_prescription_fe.git
 
 echo "Agent rules:"
 for f in AGENTS.md CLAUDE.md; do
@@ -72,7 +75,7 @@ done
 
 if [[ "$INSTALL" == 1 ]]; then
   echo "npm install:"
-  for d in care_fe "${PLUGINS[@]/#/care_fe/apps/}"; do
+  for d in care_fe "${PLUGINS[@]/#/care_fe/apps/}" care_fe/apps/care_vision_prescription_fe; do
     (cd "$d" && npm install --silent --no-fund --no-audit >/dev/null) && echo "  done    $d"
   done
 fi

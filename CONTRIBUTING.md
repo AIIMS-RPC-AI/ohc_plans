@@ -1,6 +1,6 @@
 # Contributing to AIIMS CARE
 
-This is the one guide for everyone, people and agents, working on any of the 15 repos in
+This is the one guide for everyone, people and agents, working on any of the 16 repos in
 [`AIIMS-RPC-AI`](https://github.com/AIIMS-RPC-AI). Other repos link here; they don't keep their own rules.
 
 | Read first | What it holds |
