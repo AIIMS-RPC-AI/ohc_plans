@@ -11,14 +11,65 @@ inside it is a standalone git repo. Paths below are relative to `~/workspace/ohc
 | Path | What | `origin` | `upstream` | Branch |
 | --- | --- | --- | --- | --- |
 | `ohc_plans/` | This repo: plans, decisions, agent rules | `drguptavivek/ohc_plans` | none | `main` |
-| `care/` | Backend (Django) | `drguptavivek/care` | `ohcnetwork/care` | `develop` |
-| `care_fe/` | Frontend (React, Vite) | `drguptavivek/care_fe` | `ohcnetwork/care_fe` | `develop` |
-| `care_fe/apps/<plugin>/` | **Our plugins**, one git repo each | `drguptavivek/<plugin>` | none | `main` |
+| `care/` | Backend (Django) | `drguptavivek/care` | `ohcnetwork/care` | `vg/core` (our work), `develop` |
+| `care/<plug>/` | **Our backend plugs**, one git repo each | `drguptavivek/<plug>` | none | `main` |
+| `care_fe/` | Frontend (React, Vite) | `drguptavivek/care_fe` | `ohcnetwork/care_fe` | `vg/core` (our work), `develop` |
+| `care_fe/apps/<plugin>/` | **Our frontend plugins**, one git repo each | `drguptavivek/<plugin>` | none | `main` |
 | `careui/` | Shared component registry (`careui.ohc.network`) | `drguptavivek/careui` | `ohcnetwork/careui` | `main` |
 | `reference/` | A plain folder of read-only clones to learn from (see below) | `ohcnetwork/*` | none | default |
 
 **Plugins must be real folders inside `care_fe/apps/`.** The dev server finds plugins only there and does not
 follow symlinks. `care_fe/.git/info/exclude` lists `/apps/`, so they never show up in care_fe's git status.
+
+**Backend plugs** live in `care/<plug>/` and are listed in `care/.git/info/exclude`. The dev overlay mounts them at
+`/plugins/<plug>`. All plugin repos are public.
+
+| Backend plug | Frontend plugin | What |
+| --- | --- | --- |
+| `vg_care_sso` | `vg_care_sso_fe` | Keycloak SSO sign-in |
+| `vg_care_ai` | (in care_fe core) | PDF → draft questionnaire (Claude or Gemini); needs a key in `dev/ai.local.env` |
+| `vg_care_sign` | `vg_care_sign_fe` | Signing and co-signing with step-up SSO, record locks, addenda |
+| `vg_care_qgov` | `vg_care_qgov_fe` | Form Editor and Form Publisher roles, change requests, publishing |
+| `vg_care_task` | `vg_care_task_fe` | Follow-up tasks with a due date, created from a note's `vg_followup` group |
+| none | `vg_annotation_fe` | Image annotation in the file gallery |
+| none | `vg_eye_va_fe` | Paired OD/OS visual acuity → logMAR, with advisory WHO and LVA flags |
+
+## Running locally
+
+```bash
+cd care && docker compose -f docker-compose.yaml -f docker-compose.local.yaml -f ../ohc_plans/dev/care.plugins.yml up -d backend celery
+cd care_fe && npm run dev        # http://localhost:4000, API at http://127.0.0.1:9000
+```
+
+- **Plug tests:**
+  `docker exec -w /app -e PYTHONPATH=/plugins/<plug> care-backend-1 python manage.py test <plug>.tests --keepdb`.
+- **Frontend plugin checks**, in `care_fe/apps/<plugin>`: `npx tsc --noEmit && npm test`.
+- **Dev API token:** see the header of `dev/mint_token.py`.
+- **Keycloak realm and test user:** `dev/seed_vg_sso_care.sh`, `dev/vg_sso.ports.yml` and the git-ignored
+  `dev/sso-test-user.local.env`.
+
+## Questionnaire generators
+
+`scripts/questionnaires*.py` build our forms as JSON in `templates/questionnaires/`. `--load` upserts them through the
+API:
+
+```bash
+python3 scripts/questionnaires.py --load --api http://127.0.0.1:9000 --token "$TOKEN" --facility <uuid>
+```
+
+| Script | Forms |
+| --- | --- |
+| `questionnaires.py` | Entry point, plus OPD and IPD notes |
+| `questionnaires_prom.py` | PROMs: PHQ, AUDIT, RAND-36, IND-VFQ-33 |
+| `questionnaires_safety.py` | Pharmacovigilance and patient-safety incidents |
+| `questionnaires_mlc.py` | Medico-legal cases |
+| `questionnaires_consult.py` | Cross-consults |
+| `questionnaires_carelevel.py` | Care level |
+| `questionnaires_eye.py` | Eye: visual acuity, cataract |
+| `questionnaires_neurosurgery.py` | Neurosurgery notes, anaesthesia and recovery records |
+| `questionnaires_followup.py` | The shared follow-up block |
+
+`answer_templates.py` drafts neurosurgery answer templates, and `seed_departments.py` creates departments from the vg_sso realm export.
 
 ## Reference clones
 
@@ -38,8 +89,12 @@ Update them with `git -C reference/<repo> pull`. Never commit to them.
 - **One branch per pull request.** In care_fe, name it `issues/{#}/{name}` (care_fe `AGENTS.md`).
 - **Before a pull request:** run the plugin's or repo's own `typecheck`, `lint`, `build` and tests, then the
   `care-review` skill.
+- **Policies in force:** [POLICY.md](POLICY.md).
 - **The plan:** [plans/care-contribution-plan.md](plans/care-contribution-plan.md).
 - **The note template standard:** [plans/note-template-standard.md](plans/note-template-standard.md).
+- **Latest review:** [plans/codex-review-2026-12-04_022243-IST.md](plans/codex-review-2026-12-04_022243-IST.md), with
+  its prompt in [plans/codex-review-prompt.md](plans/codex-review-prompt.md).
+- **Next session:** [plans/next-session-prompt.md](plans/next-session-prompt.md).
 
 **Agents:** `~/workspace/ohc/AGENTS.md` and `~/workspace/ohc/CLAUDE.md` are symlinks to [AGENTS.md](AGENTS.md), so a
 session started in `~/workspace/ohc` or any repo below it picks up the workspace rules. On a new machine, recreate
